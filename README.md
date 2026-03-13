@@ -12,11 +12,11 @@ Before you begin, create a new folder to hold your project.
     </tr>
     <tr>
         <td>Git</td>
-        <td><a href="https://github.com/git-for-windows/git/releases/tag/v2.53.0.windows.2" target="_blank">v2.53.0.windows.2</a></td>
+        <td><a href="https://github.com/git-for-windows/git/releases/tag/v2.53.0.windows.2">v2.53.0.windows.2</a></td>
     </tr>
     <tr>
         <td>Node.js</td>
-        <td><a href="https://nodejs.org/en/download" target="_blank">v24.14.0 (LTS)</a></td>
+        <td><a href="https://nodejs.org/en/download">v24.14.0 (LTS)</a></td>
     </tr>
 </table>
 
