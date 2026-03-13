@@ -34,10 +34,3 @@ npm run dev
 ```sh
 npm run build
 ```
-
-## To push commits
-```
-git add .
-git commit -m "<type brief description of commit"
-git push origin main
-```
