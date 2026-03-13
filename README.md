@@ -4,12 +4,12 @@
 
 Before you begin, create a new folder to hold your project.
 
-Ensure Git is installed using this command:
+### Ensure Git is installed using this command:
 ```
 git --version
 ```
 
-Commands to begin:
+### Commands to begin:
 ```
 cd into your new folder
 git init
