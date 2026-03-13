@@ -1,23 +1,21 @@
 # Gusto
 
-This template should help get you started developing with Vue 3 in Vite.
+## For Developers
 
-## Recommended IDE Setup
+Before you begin, create a new folder to hold your project.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Ensure Git is installed using this command:
+```
+git --version
+```
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+Commands to begin:
+```
+cd into your new folder
+git init
+git remote add origin https://github.com/BT3103AppDev1/final-project-group_20.git
+git pull origin main
+```
 
 ## Project Setup
 
@@ -35,4 +33,11 @@ npm run dev
 
 ```sh
 npm run build
+```
+
+## To push commits
+```
+git add .
+git commit -m "<type brief description of commit"
+git push origin main
 ```
