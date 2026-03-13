@@ -1,23 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import HomePage from '../views/HomePage.vue'
+import LoginPage from '../views/LoginPage.vue'
+import MyPantryPage from '../views/MyPantryPage.vue'
+import AddItemsPage from '../views/AddItemsPage.vue'
+import RecipesPage from '../views/RecipesPage.vue'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
-    },
-  ],
+    { path: '/', name: 'home', component: HomeView },
+    { path: '/login', name: 'login', component: LoginPage },
+    { path: '/pantry', name: 'pantry', component: MyPantryPage },
+    { path: '/add', name: 'add', component: AddItemsPage },
+    { path: '/recipes', name: 'recipes', component: RecipesPage },
+  ]
 })
 
 export default router
