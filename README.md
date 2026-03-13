@@ -20,7 +20,7 @@ Before you begin, create a new folder to hold your project.
     </tr>
 </table>
 
-### Ensure Git & Node.js is installed using this command:
+### Ensure Git & Node.js is installed using this command
 ```sh
 git --version
 # git version 2.53.0.windows.2
@@ -29,7 +29,7 @@ node --version
 # v24.14.0
 ```
 
-### Commands to set up connection between Local and Remote Git Repository:
+### Commands to set up connection between Local and Remote Git Repository
 ```sh
 cd insert/your/path/to/the/folder/here
 git init
