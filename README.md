@@ -35,9 +35,15 @@ npm run dev
 npm run build
 ```
 
+## Before pushing commits
+```
+git branch -M main      // To ensure you're in main branch
+git pull origin main    // Pull any recent commits from other developers
+```
+
 ## To push commits
 ```
-git add .
-git commit -m "<type brief description of commit"
-git push origin main
+git add .                                              // To stage recent edits
+git commit -m "<type brief description of commit"      // To commit edits with description
+git push origin main                                   // Push to remote git repo
 ```
