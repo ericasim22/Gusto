@@ -17,6 +17,12 @@ git remote add origin https://github.com/BT3103AppDev1/final-project-group_20.gi
 git pull origin main
 ```
 
+Register Github account
+```
+git config --global user.email "you@example.com"
+git config --global user.name "github username"
+```
+
 ## Project Setup
 
 ```sh
@@ -44,6 +50,6 @@ git pull origin main    // Pull any recent commits from other developers
 ## To push commits
 ```
 git add .                                              // To stage recent edits
-git commit -m "<type brief description of commit"      // To commit edits with description
+git commit -m "brief description of commit"      // To commit edits with description
 git push origin main                                   // Push to remote git repo
 ```
