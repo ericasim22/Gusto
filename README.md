@@ -1,17 +1,25 @@
 # Gusto
 
-## For Developers
+## Development
 
 Before you begin, create a new folder to hold your project.
 
-### Ensure Git is installed using this command:
+### File Dependencies
+Git: <a href="https://github.com/git-for-windows/git/releases/tag/v2.53.0.windows.2" target="_blank">v2.53.0.windows.2</a>
+Node.js: <a href="https://nodejs.org/en/download" target="_blank">v24.14.0 (LTS)</a>
+
+### Ensure Git & Node.js is installed using this command:
 ```
 git --version
+# git version 2.53.0.windows.2
+
+node --version
+# v24.14.0
 ```
 
-### Commands to begin:
+### Commands to set up connection between Local and Remote Git Repository:
 ```
-cd into your new folder
+cd insert/your/path/to/the/folder/here
 git init
 git remote add origin https://github.com/BT3103AppDev1/final-project-group_20.git
 git pull origin main
@@ -24,32 +32,23 @@ git config --global user.name "github username"
 ```
 
 ## Project Setup
-
-```sh
-npm install
 ```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
+npm install         # Install dependencies
+npm run dev         # Start development server
+npm run build       # Build for production
 ```
 
 ## Before pushing commits
+
+### Ensure Local Git Repository is in sync with Remote Git Repository
 ```
-git branch -M main      // To ensure you're in main branch
-git pull origin main    // Pull any recent commits from other developers
+git branch -M main      # To ensure you're in main branch
+git pull origin main    # Pull any recent commits from other developers
 ```
 
-### To push commits
+### Pushing commits
 ```
-git add .                                              // To stage recent edits
-git commit -m "brief description of commit"      // To commit edits with description
-git push origin main                                   // Push to remote git repo
+git add .                                              # To stage recent edits
+git commit -m "brief description of commit"            # To commit edits with description
+git push origin main                                   # Push to remote git repo
 ```
