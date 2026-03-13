@@ -1,8 +1,3 @@
-<script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import NavBar from './components/NavBar.vue';
-</script>
-
 <template>
   <header>
     <NavBar />
@@ -13,6 +8,11 @@ import NavBar from './components/NavBar.vue';
 
   <RouterView />
 </template>
+
+<script setup>
+import { RouterLink, RouterView } from 'vue-router'
+import NavBar from './components/NavBar.vue';
+</script>
 
 <style scoped>
 nav {
@@ -26,6 +26,6 @@ nav a {
   color: #2c3e50;
 }
 nav a.router-link-active {
-  color: #42b983; /* Highlights the current page link */
+  color: #42b983;
 }
 </style>
