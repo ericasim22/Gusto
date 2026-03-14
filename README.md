@@ -1,7 +1,6 @@
-# Gusto
+# 🍳 Gusto
 
 ## Development
-
 Before you begin, create a new folder to hold your project.
 
 ### Dependencies
