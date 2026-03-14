@@ -1,37 +1,61 @@
 <template>
-  <nav class="navbar">
-    <div class="logo">PantryPal</div>
-    <div class="links">
-      <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/pantry">My Pantry</RouterLink>
-      <RouterLink to="/add">Add Items</RouterLink>
-      <RouterLink to="/recipes">Recipes</RouterLink>
-      <RouterLink to="/login" class="login-btn">Login</RouterLink>
+  <div class="sidebar d-flex flex-column flex-shrink-0">
+    <div class="logo-section p-4">
+      <h1 class="logo-text">Gusto</h1>
     </div>
-  </nav>
+    
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <RouterLink to="/" class="nav-link">Home</RouterLink>
+      </li>
+      <li class="nav-item">
+        <RouterLink to="/pantry" class="nav-link">My Pantry</RouterLink>
+      </li>
+      <li class="nav-item">
+        <RouterLink to="/add" class="nav-link">Add Items</RouterLink>
+      </li>
+      <li class="nav-item">
+        <RouterLink to="/recipes" class="nav-link">Recipes</RouterLink>
+      </li>
+      <li class="nav-item">
+        <RouterLink to="/settings" class="nav-link">Settings</RouterLink>
+      </li>
+    </ul>
+  </div>
 </template>
 
-<style scoped>
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #333;
-  color: white;
+<style lang="scss" scoped>
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: $clay;
+  color: $true-white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
 }
-.links a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
+
+.logo-text {
+  color: $gusto-green;
+  font-weight: bold;
+  font-size: 2.5rem;
 }
-.links a.router-link-active {
-  color: #42b983; /* Green highlight for active page */
-  border-bottom: 2px solid #42b983;
+
+.nav-link {
+  color: $tan !important;
+  padding: 1.5rem 2rem;
+  font-weight: 500;
+  border-radius: 0;
 }
-.login-btn {
-  background: #42b983;
-  padding: 5px 15px;
-  border-radius: 4px;
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: $true-white;
+}
+
+.router-link-active {
+  background-color: $terracotta !important;
+  color: white !important;
 }
 </style>

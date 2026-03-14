@@ -4,6 +4,7 @@ import LoginPage from '../views/LoginPage.vue'
 import MyPantryPage from '../views/MyPantryPage.vue'
 import AddItemsPage from '../views/AddItemsPage.vue'
 import RecipesPage from '../views/RecipesPage.vue'
+import SettingsPage from '../views/SettingsPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -13,6 +14,7 @@ const router = createRouter({
     { path: '/pantry', name: 'pantry', component: MyPantryPage },
     { path: '/add', name: 'add', component: AddItemsPage },
     { path: '/recipes', name: 'recipes', component: RecipesPage },
+    { path: '/settings', name: 'settings', component: SettingsPage },
   ]
 })
 

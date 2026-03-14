@@ -1,12 +1,11 @@
 <template>
-  <header>
+  <div class="app-container d-flex">
     <NavBar />
-    <main>
+
+    <main class="content-area flex-grow-1">
       <RouterView />
     </main>
-  </header>
-
-  <RouterView />
+  </div>
 </template>
 
 <script setup>
@@ -15,17 +14,9 @@ import NavBar from './components/NavBar.vue';
 </script>
 
 <style scoped>
-nav {
-  padding: 1rem;
-  background: #f4f4f4;
-}
-nav a {
-  margin-right: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  color: #2c3e50;
-}
-nav a.router-link-active {
-  color: #42b983;
+.content-area {
+  margin-left: 250px;
+  min-height: 100vh;
+  background-color: #ffffff;
 }
 </style>

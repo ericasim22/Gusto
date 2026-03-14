@@ -63,3 +63,25 @@ git add .                                              # To stage recent edits
 git commit -m "brief description of commit"            # To commit edits with description
 git push origin main                                   # Push to remote git repo
 ```
+
+## FrontEnd Development
+
+### 🎨 Global Styles & Colors
+This project uses Sass (SCSS) with a modular variable system. Branding colors are centralized to ensure consistency across the pantry interface.
+
+1. All brand colours are defined in `src/assets/variables.scss`. \n The primary colour palette consists of `$tan`, `$light-green`, `$green`, `$terracotta`, and `$clay`.
+
+2. Variables have been imported into every component via `vite.config.js`:
+```js
+scss: {
+  additionalData: \`@use "@/assets/variables.scss" as \*;\`
+}
+```
+To use a variable in a component, specify the SCSS in the style tag:
+```vue
+<style lang="scss" scoped>
+.my-component {
+  background-color: $gusto-brown;
+}
+</style>
+```
