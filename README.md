@@ -33,7 +33,7 @@ node --version
 ```sh
 cd insert/your/path/to/the/folder/here
 git init
-git remote add origin https://github.com/BT3103AppDev1/final-project-group_20.git
+git remote add origin https://github.com/BT3103AppDev1/L1_Group_20.git
 git pull origin main
 ```
 
