@@ -9,6 +9,7 @@ Before you begin, create a new folder to hold your project.
     <tr>
         <td>Dependency</td>
         <td>Link</td>
+        <>
     </tr>
     <tr>
         <td>Git</td>
@@ -17,6 +18,26 @@ Before you begin, create a new folder to hold your project.
     <tr>
         <td>Node.js</td>
         <td><a href="https://nodejs.org/en/download">v24.14.0 (LTS)</a></td>
+    </tr>
+    <tr>
+        <td>Vue.js 3</td>
+        <td><a href="https://vuejs.org/">v3.x</a></td>
+    </tr>
+    <tr>
+        <td>Vite</td>
+        <td><a href="https://vitejs.dev/">v5.x</a></td>
+    </tr>
+    <tr>
+        <td>Vue Router</td>
+        <td><a href="https://router.vuejs.org/">v4.x</a></td>
+    </tr>
+    <tr>
+        <td>Bootstrap</td>
+        <td><a href="https://getbootstrap.com/">v5.3+</a></td>
+    </tr>
+    <tr>
+        <td>Sass (Dart Sass)</td>
+        <td><a href="https://sass-lang.com/">v1.x</a></td>
     </tr>
 </table>
 
@@ -77,7 +98,7 @@ scss: {
   additionalData: \`@use "@/assets/variables.scss" as \*;\`
 }
 ```
-To use a variable in a component, specify the SCSS in the style tag:
+To use a variable in a component, specify SCSS in the style tag:
 ```vue
 <style lang="scss" scoped>
 .my-component {
