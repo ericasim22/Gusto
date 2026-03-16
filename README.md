@@ -8,7 +8,6 @@ Before you begin, create a new folder to hold your project.
     <tr>
         <td>Dependency</td>
         <td>Link</td>
-        <>
     </tr>
     <tr>
         <td>Git</td>
@@ -70,7 +69,7 @@ npm run dev         # Start development server
 npm run build       # Build for production
 ```
 
-## Before pushing commits
+## Before pushing commits (IMPORTANT!)
 ### Ensure Local Git Repository is in sync with Remote Git Repository
 ```sh
 git branch -M main          # To ensure you're in main branch
