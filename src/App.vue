@@ -1,11 +1,13 @@
 <template>
-  <div class="app-container d-flex">
+  <div v-if="!$route.meta.hideLayout" class="app-container d-flex">
     <NavBar />
 
     <main class="content-area flex-grow-1">
       <RouterView />
     </main>
   </div>
+
+  <RouterView v-else />
 </template>
 
 <script setup>

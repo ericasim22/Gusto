@@ -1,0 +1,155 @@
+<template>
+  <div class="signup-container">
+    <div class="logo-section p-4">
+      <h1 class="logo-text">Gusto</h1>
+    </div>
+    <div class="field-container">
+      <div class="signup-header">
+        <h1><b>Create An Account</b></h1>
+      </div>
+      <div id="signup-fields">
+        <form @submit.prevent="register" id="userform">
+            <div class="labelInputWrap">
+                <label>Email</label>
+                <input type="text" id="email" v-model="email" placeholder="">
+            </div> 
+
+            <div class="labelInputWrap">
+                <label>Password</label>
+                <input type="password" id="password" v-model="password" placeholder="">
+            </div>
+
+            <div class="labelInputWrap">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmpassword" v-model="confirmPassword" placeholder="">
+            </div>
+            <div class="back-to-login">
+              <RouterLink to="/login">Back to Login</RouterLink>
+            </div>
+            <div class="d-grid gap-2 col-6 mx-auto">
+                <button id="saveButton" class="btn" type="submit">Sign Up</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+  import { ref } from "vue";
+  import { useRouter } from "vue-router";
+  import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+
+  const email = ref("");
+  const password = ref("");
+  const confirmPassword = ref("");
+  const router = useRouter();
+
+  const register = () => {
+    if(password.value !== confirmPassword.value) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    const auth = getAuth();
+
+    createUserWithEmailAndPassword(auth, email.value, password.value)
+      .then((data) => {
+        console.log("Successfully registered!");
+        router.push("/");
+      })
+      .catch((error) => {
+        console.log(error.code);
+        alert(error.message);
+      })
+  }
+</script>
+
+<style lang="scss" scoped>
+@use "sass:color";
+
+.logo-text {
+  color: $gusto-green;
+  font-weight: bold;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.signup-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.field-container {
+  width: 45em;
+  height: 27em;
+  background-color: $tan;
+  border-radius: 40px 40px;
+}
+
+.signup-header {
+  margin: 5% 0% 0% 7.5%;
+  color: $clay;
+}
+
+#signup-fields {
+  display: flex;
+  justify-content: center;
+}
+
+#userform {
+  display: block;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 15px;
+}
+
+.labelInputWrap {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1em;
+}
+
+.labelInputWrap label {
+  width: 9em;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: $darker-grey;
+  text-align: left;
+  margin-right: 1rem;
+}
+
+.labelInputWrap input {
+  width: 20em;
+  height: 2.5em;
+  font-size: 1.25em;
+  border-radius: 25px 25px;
+  border: solid $dark-grey;
+}
+
+input:hover {
+  box-shadow: 0.1em 0.1em $dark-grey;
+}
+
+.back-to-login {
+  width: 100%;
+  text-align: right;
+}
+
+#saveButton {
+  background-color: $green;
+  color: $black;
+  font-size: 1.5em;
+  font-weight: bold;
+  border-radius: 30px 30px;
+  margin-top: 10px;
+}
+
+#saveButton:hover {
+  background-color: color.adjust($green, $lightness: -10%);
+}
+</style>
