@@ -48,19 +48,7 @@ export default {
 };
 </script>
 
-<style scoped>
-.home-page {
-  padding: 32px;
-  background-color: #f3f3f3;
-  min-height: 100vh;
-}
-
-.page-title {
-  font-size: 56px;
-  font-weight: 800;
-  color: #766052;
-  margin-bottom: 18px;
-}
+<style lang="scss" scoped>
 
 .expiring-section {
   width: 100%;
@@ -68,8 +56,7 @@ export default {
 
 .section-pill {
   display: inline-block;
-  background-color: #f48d79;
-  color: #1f1f1f;
+  background-color: $red;
   font-weight: 700;
   font-size: 20px;
   padding: 10px 26px;
@@ -78,7 +65,7 @@ export default {
 }
 
 .table-card {
-  background-color: #ded8bf;
+  background-color: $tan;
   border-radius: 22px;
   padding: 18px 20px;
   width: 380px;
@@ -93,7 +80,7 @@ export default {
   text-align: left;
   font-size: 16px;
   font-weight: 700;
-  color: #2b211d;
+  color: $black;
 }
 
 .expiry-table td {
@@ -103,11 +90,11 @@ export default {
 }
 
 .expiry-table tbody tr.expired td {
-  color: #ff5a2f;
+  color: $red;
 }
 
 .expiry-table tbody tr.warning td {
-  color: #ff7a2f;
+  color: $yellow;
 }
 
 .expiry-table td:nth-child(2),

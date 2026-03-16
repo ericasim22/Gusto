@@ -49,7 +49,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .dashboard-section {
   width: 100%;
   display: flex;
@@ -60,8 +60,8 @@ export default {
 .dashboard-mainTitle {
   display: inline-block;
   align-self: flex-start;
-  background-color: #a8b866;
-  color: #1f1f1f;
+  background-color: $green;
+  color: $black;
   font-weight: 700;
   font-size: 20px;
   padding: 10px 26px;
@@ -72,7 +72,7 @@ export default {
 .chart-card {
   width: 100%;
   box-sizing: border-box;
-  background-color: #ded8bf;
+  background-color: $tan;
   border-radius: 22px;
   padding: 20px;
 }
@@ -80,7 +80,7 @@ export default {
 .chart-title {
   font-size: 18px;
   font-weight: 700;
-  color: #2b211d;
+  color: $black;
   margin: 0 0 16px 0;
 }
 </style>

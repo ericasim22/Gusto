@@ -21,7 +21,7 @@ export default {
   </div>
 </template>
 
-<style scoped>
+<style lang='scss'scoped>
 .layout{
   display: grid;
   grid-template-columns: 0.9fr 1.6fr;
@@ -37,7 +37,7 @@ export default {
 h1{
   font-size: 48px;
   font-weight: 800;
-  color: #5b4a3f;
+  color: $clay;
   margin: 40px;
 
 }
