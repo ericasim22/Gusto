@@ -30,10 +30,30 @@ const router = createRouter({
       component: LoginPage,
       meta: {hideLayout: true}
     },
-    { path: '/pantry', name: 'pantry', component: MyPantryPage },
-    { path: '/add', name: 'add', component: AddItemsPage },
-    { path: '/recipes', name: 'recipes', component: RecipesPage },
-    { path: '/settings', name: 'settings', component: SettingsPage },
+    {
+      path: '/pantry',
+      name: 'pantry',
+      component: MyPantryPage,
+      meta: {requiresAuth: true}
+    },
+    {
+      path: '/add',
+      name: 'add',
+      component: AddItemsPage,
+      meta: {requiresAuth: true}
+    },
+    {
+      path: '/recipes',
+      name: 'recipes',
+      component: RecipesPage,
+      meta: {requiresAuth: true}
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: SettingsPage,
+      meta: {requiresAuth: true}
+    },
   ]
 })
 

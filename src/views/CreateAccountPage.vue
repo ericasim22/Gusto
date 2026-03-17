@@ -26,6 +26,7 @@
             <div class="back-to-login">
               <RouterLink to="/login">Back to Login</RouterLink>
             </div>
+            <p class="errorMsg" v-if="errorMsg">{{ errorMsg }}</p>
             <div class="d-grid gap-2 col-6 mx-auto">
                 <button id="saveButton" class="btn" type="submit">Sign Up</button>
             </div>
@@ -43,11 +44,12 @@
   const email = ref("");
   const password = ref("");
   const confirmPassword = ref("");
+  const errorMsg = ref();
   const router = useRouter();
 
   const register = () => {
     if(password.value !== confirmPassword.value) {
-      alert("Passwords do not match.");
+      errorMsg.value = "Passwords do not match.";
       return;
     }
 
@@ -60,7 +62,16 @@
       })
       .catch((error) => {
         console.log(error.code);
-        alert(error.message);
+        switch(error.code) {
+          case "auth/invalid-email":
+            errorMsg.value = "Invalid email.";
+            break;
+          case "auth/email-already-in-use":
+            errorMsg.value = "An account with that email already exists.";
+            break;
+          default:
+            errorMsg.value = "Invalid email and/or password."
+        }
       })
   }
 </script>
@@ -151,5 +162,13 @@ input:hover {
 
 #saveButton:hover {
   background-color: color.adjust($green, $lightness: -10%);
+}
+
+.errorMsg {
+  width: 100%;
+  font-size: 1.5em;
+  margin-bottom: 0;
+  color: color.adjust($red, $lightness: -20%);
+  text-align: center;
 }
 </style>
