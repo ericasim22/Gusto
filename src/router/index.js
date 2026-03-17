@@ -4,7 +4,6 @@ import { getAuth, onAuthStateChanged } from "firebase/auth"
 import HomePage from '../views/HomePage.vue'
 import CreateAccountPage from '../views/CreateAccountPage.vue'
 import LoginPage from '../views/LoginPage.vue'
-import MyPantryPage from '../views/MyPantryPage.vue'
 import MyPantryView from '../views/MyPantryView.vue'
 import AddItemsPage from '../views/AddItemsPage.vue'
 import RecipesPage from '../views/RecipesPage.vue'
@@ -34,7 +33,7 @@ const router = createRouter({
     {
       path: '/pantry',
       name: 'pantry',
-      component: MyPantryPage,
+      component: MyPantryView,
       meta: {requiresAuth: true}
     },
     {
