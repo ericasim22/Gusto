@@ -122,6 +122,7 @@ $grey: #F1F1F1;
   margin-top: 2.5rem;
 }
 
+
 .btn-danger {
   background-color: $red;
   color: $black;

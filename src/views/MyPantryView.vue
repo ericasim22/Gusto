@@ -114,6 +114,7 @@ const handleConfirmDelete = () => {
 };
 </script>
 
+
 <style scoped>
 .app-layout {
   display: flex;
