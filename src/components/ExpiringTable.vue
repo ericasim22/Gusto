@@ -1,9 +1,9 @@
 <template>
     <div class="expiring-section">
-      <div class="section-pill">Expiring / Expired</div>
+      <div class="expiring-mainTitle">Expiring / Expired</div>
 
       <div class="table-card">
-        <table class="expiry-table">
+        <table class="expiry-table" v-if="ExpiringItems.length > 0">
           <thead>
             <tr>
               <th>Item Name</th>
@@ -17,37 +17,90 @@
               v-for="item in ExpiringItems"
               :key="item.id"
               :class="{
-                expired: item.daysToExpiry <= 0,
-                warning: item.daysToExpiry > 0
+                expired: item.daysToExpiry < 0,
+                warning: item.daysToExpiry >= 0
               }"
             >
-              <td>{{ item.name }}</td>
-              <td>{{ item.quantity }}</td>
+              <td>{{ item.itemName }}</td>
+              <td>{{ item.quantity }} {{ item.unit }}</td>
               <td>
-                {{ item.daysToExpiry <= 0 ? 'Expired' : item.daysToExpiry }}
+                {{ item.daysToExpiry < 0 ? 'Expired' : item.daysToExpiry }}
               </td>
             </tr>
           </tbody>
         </table>
+        <div v-else class="emptyTable">
+          No Expiring Items
+        </div>
       </div>
     </div>
 </template>
 
 <script>
 import firebaseApp from '../firebase.js';
-import {getFirestore} from "firebase/firestore";
+import { getFirestore, collection, getDocs, getDoc, doc, query, orderBy, limit } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
+import { getDaysToExpiry, isExpired, isExpiringSoon } from '@/utils/dateToExpiry.js';
+
+const db = getFirestore(firebaseApp);
+
 export default {
   name: "ExpiringTable",
+  
   data() {
     return {
-      ExpiringItems: [
-        { id: 1, name: "Eggs", quantity: 4, daysToExpiry: 0 },
-        { id: 2, name: "Milk", quantity: 2, daysToExpiry: 4 },
-        { id: 3, name: "Cauliflower", quantity: 5, daysToExpiry: 7 }
-      ]
+      ExpiringItems: [],
+      topKItems: 10,
+      getLimit: 20,
     };
+  },
+
+  methods: {
+    async displayExpiring() {
+      try{
+        const auth = getAuth();
+        const user = auth.currentUser;
+        const userDoc = doc(db, "users", user.uid)
+        const userDetails = await getDoc(userDoc);
+        const threshold = userDetails.data().expiryAlert;
+        const pantryDetails = collection(db, "users", user.uid, "pantryItems");
+        const allDocuments = await getDocs(query(pantryDetails, orderBy("expiryDate", "asc"), limit(this.getLimit)));
+
+        let currentItems = []
+
+        allDocuments.forEach((docs) => {
+          let documentData = docs.data();
+          let daysToExpiry = getDaysToExpiry(documentData.expiryDate.toDate());
+          //debug
+          console.log("Item:", documentData.itemName);
+          console.log("Expiry Date:", documentData.expiryDate);
+          console.log("days to expiry:", daysToExpiry)
+          let expired = isExpired(documentData.expiryDate.toDate());
+          let isExpiring = isExpiringSoon(documentData.expiryDate.toDate(), threshold);
+          if (expired || isExpiring) {
+            currentItems.push({
+              id: docs.id,
+              itemName: documentData.itemName,
+              quantity: documentData.quantity,
+              unit: documentData.unit,
+              daysToExpiry: daysToExpiry
+            });
+          }
+        });
+
+        this.ExpiringItems = currentItems.slice(0,this.topKItems);
+      } catch (error) {
+        console.log("Error Displaying", error);
+        this.ExpiringItems = [];
+      }
+    }
+  },
+
+  mounted(){
+    this.displayExpiring();
   }
-};
+}
+
 </script>
 
 <style lang="scss" scoped>
@@ -56,7 +109,7 @@ export default {
   width: 100%;
 }
 
-.section-pill {
+.expiring-mainTitle {
   display: inline-block;
   background-color: $red;
   font-weight: 700;

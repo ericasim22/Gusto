@@ -40,6 +40,7 @@
   import { ref } from "vue";
   import { useRouter } from "vue-router";
   import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+  import { getFirestore, doc, setDoc, Firestore } from "firebase/firestore";
 
   const email = ref("");
   const password = ref("");
@@ -54,10 +55,18 @@
     }
 
     const auth = getAuth();
+    const db = getFirestore()
 
     createUserWithEmailAndPassword(auth, email.value, password.value)
-      .then((data) => {
+      .then(async (data) => {
         console.log("Successfully registered!");
+        const user = data.user;
+
+        await setDoc(doc(db, "users", user.uid), {
+          email: user.email,
+          expiryAlert: 7,
+          dietaryPreference: []
+        });
         router.push("/");
       })
       .catch((error) => {
@@ -70,10 +79,10 @@
             errorMsg.value = "An account with that email already exists.";
             break;
           default:
-            errorMsg.value = "Invalid email and/or password."
+            errorMsg.value = "Invalid email and/or password.";
         }
-      })
-  }
+      });
+  };
 </script>
 
 <style lang="scss" scoped>
