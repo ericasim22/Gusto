@@ -161,5 +161,13 @@ export default {
 .expiry-table th:nth-child(3) {
   text-align: center;
 }
+
+.emptyTable {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 40px 0;
+
+}
 </style>
 
