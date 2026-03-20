@@ -61,7 +61,7 @@
             errorMsg.value = "Incorrect password.";
             break;
           default:
-            errorMsg.value = "Email of password was incorrect.";
+            errorMsg.value = "Email or password was incorrect.";
             break;
         }
       })
@@ -114,13 +114,13 @@
 .labelInputWrap {
   display: flex;
   align-items: center;
-  margin-bottom: 1em;
+  margin-bottom: 1.5em;
 }
 
 .labelInputWrap label {
-  width: 9em;
+  width: 100px;
   font-size: 1.25em;
-  font-weight: 600;
+  font-weight: bold;
   color: $darker-grey;
   text-align: left;
   margin-right: 1rem;
@@ -128,11 +128,13 @@
 
 .labelInputWrap input {
   width: 20em;
+  max-width: 400px;
   height: 2.5em;
   font-size: 1.25em;
   margin-right: 1rem;
   border-radius: 25px 25px;
   border: solid $dark-grey;
+  padding: 0.8em;
 }
 
 input:hover {

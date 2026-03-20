@@ -195,21 +195,6 @@ const displayedItems = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-$true-white: #FFFFFF;
-$white: #FDFDFD;
-$light-beige: #F5F2E8;
-$tan: #F0EAD2;
-$light-green: #DDE5B6;
-$green: #ADC178;
-$terracotta: #A98467;
-$clay: #6C584C;
-$yellow: #FFD970;
-$red: #FF8E7F;
-$blue: #338CF6;
-$grey: #F1F1F1;
-$dark-grey: #C7C7C7;
-$black: #262626;
-
 .pantry-container {
   margin-left: 50px;
   padding: 1rem 3rem;
