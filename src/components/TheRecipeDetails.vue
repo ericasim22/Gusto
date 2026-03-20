@@ -48,6 +48,8 @@ defineEmits(['close']);
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
+
 .modal-overlay {
   position: fixed;
   top: 0; left: 0;
@@ -97,14 +99,14 @@ defineEmits(['close']);
   transition: background-color 0.3s ease, transform 0.2s ease;
 
   &:hover {
-    background-color: darken($green, 10%) !important; 
+    background-color: color.adjust($green, $lightness: -10%);
     color: $black;
     cursor: pointer;
   }
 
   &:active {
     transform: scale(0.98);
-    background-color: darken($green, 15%);
+    background-color: color.adjust($green, $lightness: -15%);
   }
 }
 
