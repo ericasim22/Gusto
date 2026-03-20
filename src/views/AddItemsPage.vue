@@ -1,7 +1,7 @@
 <template>
   <div class="add-items-container">
     <div class="header-section">
-      <h1 class="page-title">Add Items</h1>
+      <PageTitle>Add Items</PageTitle>
       <p class="description">Enter the details of the items you wish to add to your pantry below:</p>
     </div>
 
@@ -59,6 +59,7 @@ import { ref, computed } from 'vue';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import firebaseApp from '../firebase.js'; // Adjust this path if firebase.js is in a different folder
+import PageTitle from '../components/PageTitle.vue';
 
 // Initialize Firebase services
 const db = getFirestore(firebaseApp);
@@ -162,6 +163,26 @@ const saveToDatabase = async () => {
   padding: 40px;
   max-width: 1200px;
   margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; 
+    height: 150vh;
+    z-index: -1; 
+    
+    background-image: url('@/assets/green_field.png');
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: cover; 
+    
+    pointer-events: none;
+  }
 }
 
 .header-section {

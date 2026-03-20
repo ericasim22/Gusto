@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h1>Settings Page</h1>
+    <PageTitle>Settings Page</PageTitle>
     <button @click="handleSignOut" v-if="isLoggedIn">Sign Out</button>
   </div>
 </template>
@@ -8,6 +8,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import PageTitle from '../components/PageTitle.vue';
 
 const isLoggedIn = ref(false);
 

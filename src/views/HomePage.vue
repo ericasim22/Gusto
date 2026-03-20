@@ -1,18 +1,5 @@
-<script>
-import ExpiringTable from '@/components/ExpiringTable.vue';
-import Dashboard from '@/components/Dashboard.vue';
-export default {
-  name: "HomeView",
-  components: {
-    ExpiringTable,
-    Dashboard
-  }
-};
-
-</script>
-
 <template>
-  <h1>Home Page</h1>
+  <PageTitle>Home Page</PageTitle>
   <div class="home-page">
     <div class = 'layout'>
       <ExpiringTable />
@@ -20,6 +7,22 @@ export default {
     </div>
   </div>
 </template>
+
+<script>
+import PageTitle from '@/components/PageTitle.vue';
+import ExpiringTable from '@/components/ExpiringTable.vue';
+import Dashboard from '@/components/Dashboard.vue';
+
+export default {
+  name: "HomeView",
+  components: {
+    PageTitle,
+    ExpiringTable,
+    Dashboard
+  }
+};
+
+</script>
 
 <style lang='scss'scoped>
 .layout{
@@ -32,14 +35,6 @@ export default {
 .layout > *{
   flex: 1;
   min-width: 0;
-}
-
-h1{
-  font-size: 48px;
-  font-weight: 800;
-  color: $clay;
-  margin: 40px;
-
 }
 
 .home-page{

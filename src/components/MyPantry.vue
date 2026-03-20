@@ -1,6 +1,6 @@
 <template>
   <div class="pantry-container">
-    <h1 class="page-title">My Pantry</h1>
+    <PageTitle class="page-title">My Pantry</PageTitle>
 
     <div class="controls-container">
       <div class="search-bar">
@@ -126,6 +126,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+import PageTitle from '../components/PageTitle.vue';
 
 const props = defineProps({
   items: {

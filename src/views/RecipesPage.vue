@@ -2,7 +2,7 @@
   <div class="recipes-page-wrapper p-4 p-lg-5">
     <div class="row g-4">
       <div class="col-lg-8">
-        <h1 class="display-4 fw-bold mb-4">Recipes</h1>
+        <PageTitle>Recipes</PageTitle>
         <div class="recipe-box p-4 rounded-4 shadow-sm">
           <div class="row mb-3 fw-bold text-muted px-3">
             <div class="col-4">Recipe</div>
@@ -68,11 +68,12 @@
 
 <script setup>
 import { ref, watch, onMounted } from 'vue';
-import SearchBar from '../components/SearchBar.vue';
-import DropdownCheckbox from '../components/DropdownCheckbox.vue';
-import RecipeDetails from '../components/TheRecipeDetails.vue';
-import DownloadPdf from '../components/TheDownloadPdf.vue';
 import { useRouter } from 'vue-router';
+import PageTitle from '@/components/PageTitle.vue';
+import SearchBar from '@/components/SearchBar.vue';
+import DropdownCheckbox from '@/components/DropdownCheckbox.vue';
+import RecipeDetails from '@/components/TheRecipeDetails.vue';
+import DownloadPdf from '@/components/TheDownloadPdf.vue';
 
 // State
 const router = useRouter();

@@ -67,7 +67,7 @@ export default {
 }
 
 .table-card {
-  background-color: $tan;
+  background-color: $light-beige;
   border-radius: 22px;
   padding: 18px 20px;
   width: 380px;

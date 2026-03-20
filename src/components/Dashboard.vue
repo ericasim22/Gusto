@@ -74,7 +74,7 @@ export default {
 .chart-card {
   width: 100%;
   box-sizing: border-box;
-  background-color: $tan;
+  background-color: $light-beige;
   border-radius: 22px;
   padding: 20px;
 }
