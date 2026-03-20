@@ -57,6 +57,7 @@ const router = createRouter({
   ]
 })
 
+// to identify if user is currently logged in
 const getCurrentUser = () => {
   return new Promise((resolve, reject) => {
     const removeListener = onAuthStateChanged(
@@ -70,6 +71,7 @@ const getCurrentUser = () => {
   });
 };
 
+// only allow logged in users to access features
 router.beforeEach(async (to, from, next) => {
   if(to.matched.some((record) => record.meta.requiresAuth)) {
     if(await getCurrentUser()) {

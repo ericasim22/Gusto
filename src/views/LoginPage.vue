@@ -38,11 +38,15 @@
   const password = ref("");
   const router = useRouter();
 
+  // link var to html component
   const errorMsg = ref();
 
   const login = () => {
     const auth = getAuth();
 
+    // sign in with email and password,
+    // if inputs by user is correct, route them to <home>,
+    // else reflect errorMsg based on errors provided by firebase auth
     signInWithEmailAndPassword(auth, email.value, password.value)
       .then((data) => {
         console.log("Successfully Logged In!");

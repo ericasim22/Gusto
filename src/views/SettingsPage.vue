@@ -12,6 +12,8 @@ import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 const isLoggedIn = ref(false);
 
 let auth;
+
+// to check if user is logged in during onMounted state
 onMounted(() => {
   auth = getAuth();
   onAuthStateChanged(auth, (user) => {
@@ -23,6 +25,7 @@ onMounted(() => {
   });
 });
 
+// sign out user
 const handleSignOut = () => {
   signOut(auth).then(() => {
     router.push("/login");

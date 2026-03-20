@@ -48,6 +48,7 @@
   const router = useRouter();
 
   const register = () => {
+    // password confirmation check
     if(password.value !== confirmPassword.value) {
       errorMsg.value = "Passwords do not match.";
       return;
@@ -55,6 +56,9 @@
 
     const auth = getAuth();
 
+    // create user account with email and password,
+    // if user inputs credentials that are valid, route them to <home>
+    // else reflect errorMsg based on errors provided by firebase auth
     createUserWithEmailAndPassword(auth, email.value, password.value)
       .then((data) => {
         console.log("Successfully registered!");

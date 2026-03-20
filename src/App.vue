@@ -1,4 +1,5 @@
 <template>
+  <!-- hide navbar for certain features where needed -->
   <div v-if="!$route.meta.hideLayout" class="app-container d-flex">
     <NavBar />
 
