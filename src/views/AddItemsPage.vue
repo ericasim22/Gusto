@@ -28,7 +28,7 @@
               <select v-model="item.unit" class="form-select custom-input">
                 <option value="g">g</option>
                 <option value="ml">ml</option>
-                <option value="pc">pc</option>
+                <option value="pc">pcs</option>
               </select>
             </td>
             <td>
@@ -74,7 +74,7 @@ const getTodayDate = () => {
 const createEmptyRow = () => ({
   name: '',
   quantity: '',
-  unit: 'pc',
+  unit: 'pcs',
   purchaseDate: getTodayDate(),
   expiryDate: ''
 });

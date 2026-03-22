@@ -1,6 +1,6 @@
 <template>
-  <PageTitle>Home Page</PageTitle>
   <div class="home-page">
+    <PageTitle>Home Page</PageTitle>
     <div class = 'layout'>
       <ExpiringTable />
       <Dashboard />
