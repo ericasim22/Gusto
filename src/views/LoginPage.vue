@@ -21,7 +21,7 @@
             </div>
             <p class="errorMsg" v-if="errorMsg">{{ errorMsg }}</p>
             <div class="d-grid gap-2 col-6 mx-auto">
-                <button id="saveButton" class="btn" type="submit">Login</button>
+                <button id="saveButton" class="btn" type="submit" :disabled="!email || !password">Login</button>
             </div>
         </form>
       </div>
@@ -39,9 +39,10 @@
   const router = useRouter();
 
   // link var to html component
-  const errorMsg = ref();
+  const errorMsg = ref("");
 
   const login = () => {
+    errorMsg.value = ""
     const auth = getAuth();
 
     // sign in with email and password,
@@ -58,14 +59,11 @@
           case "auth/invalid-email":
             errorMsg.value = "Invalid email.";
             break;
-          case "auth/user-not-found":
-            errorMsg.value = "No account with that email was found.";
-            break;
-          case "auth/wrong-password":
-            errorMsg.value = "Incorrect password.";
+          case "auth/invalid-credential":
+            errorMsg.value = "Email or password was incorrect.";
             break;
           default:
-            errorMsg.value = "Email or password was incorrect.";
+            errorMsg.value = "Unable to sign in.";
             break;
         }
       })
@@ -151,17 +149,23 @@ input:hover {
   font-size: 1.5em;
   font-weight: bold;
   border-radius: 30px 30px;
-  margin-top: 30px;
+  margin-top: 1.25em;
 }
 
 #saveButton:hover {
   background-color: color.adjust($green, $lightness: -10%);
 }
 
+#saveButton:disabled {
+  opacity: 0.5;
+  border: 0;
+  cursor: not-allowed;
+}
+
 .errorMsg {
   width: 100%;
-  font-size: 1.5em;
-  margin-bottom: 0;
+  font-size: 1em;
+  margin-bottom: -1.5em;
   color: color.adjust($red, $lightness: -20%);
   text-align: center;
 }

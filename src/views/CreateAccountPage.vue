@@ -28,7 +28,7 @@
             </div>
             <p class="errorMsg" v-if="errorMsg">{{ errorMsg }}</p>
             <div class="d-grid gap-2 col-6 mx-auto">
-                <button id="saveButton" class="btn" type="submit">Sign Up</button>
+                <button id="saveButton" class="btn" type="submit" :disabled="!email || !password || !confirmPassword">Sign Up</button>
             </div>
         </form>
       </div>
@@ -41,14 +41,21 @@
   import { useRouter } from "vue-router";
   import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
   import { getFirestore, doc, setDoc, Firestore } from "firebase/firestore";
+  import { computed } from "vue";
 
   const email = ref("");
   const password = ref("");
   const confirmPassword = ref("");
-  const errorMsg = ref();
+  const errorMsg = ref("");
   const router = useRouter();
 
+  const passwordValid = computed(() => {
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    return passwordRegex.test(password.value);
+  });
+
   const register = () => {
+    errorMsg.value = ""
     // password confirmation check
     if(password.value !== confirmPassword.value) {
       errorMsg.value = "Passwords do not match.";
@@ -56,7 +63,7 @@
     }
 
     const auth = getAuth();
-    const db = getFirestore()
+    const db = getFirestore();
 
     // create user account with email and password,
     // if user inputs credentials that are valid, route them to <home>
@@ -81,6 +88,9 @@
             break;
           case "auth/email-already-in-use":
             errorMsg.value = "An account with that email already exists.";
+            break;
+          case "auth/weak-password":
+            errorMsg.value = "Password must be at least 8 characters with 1 uppercase, lowercase, and a number."
             break;
           default:
             errorMsg.value = "Invalid email and/or password.";
@@ -141,7 +151,7 @@
 .labelInputWrap label {
   width: 9em;
   font-size: 1.25em;
-  font-weight: 600;
+  font-weight: bold;
   color: $darker-grey;
   text-align: left;
   margin-right: 1rem;
@@ -170,17 +180,23 @@ input:hover {
   font-size: 1.5em;
   font-weight: bold;
   border-radius: 30px 30px;
-  margin-top: 10px;
+  margin-top: 1.25em;
 }
 
 #saveButton:hover {
   background-color: color.adjust($green, $lightness: -10%);
 }
 
+#saveButton:disabled {
+  opacity: 0.5;
+  border: 0;
+  cursor: not-allowed;
+}
+
 .errorMsg {
   width: 100%;
-  font-size: 1.5em;
-  margin-bottom: 0;
+  font-size: 1em;
+  margin-bottom: -1.5em;
   color: color.adjust($red, $lightness: -20%);
   text-align: center;
 }
