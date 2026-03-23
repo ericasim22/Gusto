@@ -28,7 +28,8 @@ import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
 import RemoveItem from '../components/RemoveItem.vue';
 import { db } from '../firebase';
-import { collection, onSnapshot, doc, updateDoc } from 'firebase/firestore';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp } from 'firebase/firestore';
 
 
 const getExpiryDetails = (expiryDateString) => {
@@ -57,20 +58,44 @@ const getExpiryDetails = (expiryDateString) => {
 
 // Initialise empty array
 const pantryItems = ref([]);
+const auth = getAuth();
 
 onMounted(() => {
-  const pantryCollection = collection(db, 'pantry');
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
 
-  onSnapshot(pantryCollection, (snapshot) => { // auto update pantryItems whenever database changes
-  pantryItems.value = snapshot.docs.map(doc => {
-    const data = doc.data();
-    return {
-      id: doc.id, 
-      name: data.name || 'Unnamed Item',
-      subItems: data.subItems || [],
-      ...data
-      };
-    });
+      onSnapshot(pantryCollection, (snapshot) => {
+        const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+        const grouped = {};
+        
+        rawItems.forEach(item => {
+          const name = item.itemName;
+          
+          if (!grouped[name]) {
+            grouped[name] = { id: name, name: name, expanded: true, subItems: [] };
+          }
+
+          const pDate = item.purchaseDate.toDate().toISOString().split('T')[0];
+          const eDate = item.expiryDate.toDate().toISOString().split('T')[0];
+          const { days, status } = getExpiryDetails(eDate);
+
+          grouped[name].subItems.push({
+            id: item.id, 
+            qty: item.quantity,
+            unit: item.unit,
+            purchase: pDate,
+            expiry: eDate,
+            days: days,
+            status: status,
+            category: item.category 
+          });
+        });
+
+        pantryItems.value = Object.values(grouped);
+      });
+    }
   });
 });
 
@@ -113,22 +138,29 @@ const handleSave = async (updatedItemData) => {
 };
 
 const handleConfirmDelete = async () => {
-  const parent = pantryItems.value.find(p => 
-    p.subItems.some(sub => sub.id === selectedItem.value.id)
-  );
+  const user = auth.currentUser;
+    if (!user || !selectedItem.value) return;
 
-  if (parent) {
-    // filter deleted item
-    const remainingSubItems = parent.subItems.filter(
-      sub => sub.id !== selectedItem.value.id
-    );
+    try {
+      const logsRef = collection(db, `users/${user.uid}/inventoryLogs`);
+      
+      await addDoc(logsRef, {
+        type: 'Wastage', 
+        category: selectedItem.value.category || 'General',
+        itemName: selectedItem.value.name || 'Unnamed Item', 
+        unit: selectedItem.value.unit,
+        dateOfAction: Timestamp.fromDate(new Date()), 
+        quantity: parseInt(selectedItem.value.qty)
+      });
 
-    // update firestore with the new array
-    const docRef = doc(db, 'pantry', parent.id);
-    await updateDoc(docRef, { subItems: remainingSubItems });
-  }
-  
-  showDeleteModal.value = false;
+      const itemRef = doc(db, `users/${user.uid}/pantryItems`, selectedItem.value.id);
+      await deleteDoc(itemRef);
+
+    } catch (error) {
+      console.error("Error logging or deleting item:", error);
+    }
+    
+    showDeleteModal.value = false;
 };
 </script>
 

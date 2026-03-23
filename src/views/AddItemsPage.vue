@@ -56,7 +56,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, addDoc, Timestamp, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import firebaseApp, { db } from '../firebase.js'; // Adjust this path if firebase.js is in a different folder
 import PageTitle from '../components/PageTitle.vue';
@@ -119,39 +119,36 @@ const calculateDaysToExpiry = (expiryDateString) => {
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
 
+  const user = auth.currentUser;
+  if (!user) {
+    alert("Please log in to save items to your pantry.");
+    return;
+  }
+
   try {
+    const userRef = doc(db, 'users', user.uid);
+    await setDoc(userRef, {
+      email: user.email,
+      dietpref: 'None',      // default 
+      expiryAlert: 3         // alert 3 days before
+    }, { merge: true });
+
+    const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
+
     for (const item of inventoryBatch.value) {
-      const daysToExpiry = calculateDaysToExpiry(item.expiryDate);
+      const pDate = new Date(item.purchaseDate);
+      const eDate = new Date(item.expiryDate);
 
-      const newSubItem = {
-        id: Date.now() + Math.random().toString(16).slice(2), 
-        qty: item.quantity,
+      await addDoc(pantryRef, {
+        category: 'General', // TODO: Add a category dropdown to your HTML form later
+        itemName: item.name,
+        quantity: parseInt(item.quantity),
         unit: item.unit,
-        purchase: item.purchaseDate,
-        expiry: item.expiryDate,
-        days: daysToExpiry,
-        status: daysToExpiry <= 0 ? 'red' : daysToExpiry <= 3 ? 'yellow' : 'green'
-      };
-
-      const docId = item.name.trim().toLowerCase().replace(/\s+/g, '-');
-      const docRef = doc(db, 'pantry', docId);
-
-      const docSnap = await getDoc(docRef);
-
-      if (docSnap.exists()) {
-        const currentSubItems = docSnap.data().subItems || [];
-        await setDoc(docRef, {
-          subItems: [...currentSubItems, newSubItem]
-        }, { merge: true });
-      } else {
-        await setDoc(docRef, {
-          name: item.name, 
-          expanded: true,
-          subItems: [newSubItem]
-        });
-      }
+        purchaseDate: Timestamp.fromDate(pDate),
+        expiryDate: Timestamp.fromDate(eDate)
+      });
     }
-    
+
     alert("Items successfully added to your Gusto pantry!");
     inventoryBatch.value = [createEmptyRow()];
 
