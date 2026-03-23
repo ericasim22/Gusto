@@ -49,16 +49,17 @@
   const errorMsg = ref("");
   const router = useRouter();
 
-  const passwordValid = computed(() => {
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-    return passwordRegex.test(password.value);
-  });
-
   const register = () => {
     errorMsg.value = ""
     // password confirmation check
     if(password.value !== confirmPassword.value) {
       errorMsg.value = "Passwords do not match.";
+      return;
+    }
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passwordRegex.test(password.value)) {
+      errorMsg.value = "Password must be at least 8 characters with 1 uppercase, lowercase, and a number.";
       return;
     }
 
@@ -88,9 +89,6 @@
             break;
           case "auth/email-already-in-use":
             errorMsg.value = "An account with that email already exists.";
-            break;
-          case "auth/weak-password":
-            errorMsg.value = "Password must be at least 8 characters with 1 uppercase, lowercase, and a number."
             break;
           default:
             errorMsg.value = "Invalid email and/or password.";
