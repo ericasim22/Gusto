@@ -56,13 +56,12 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { getFirestore, collection, addDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
-import firebaseApp from '../firebase.js'; // Adjust this path if firebase.js is in a different folder
+import firebaseApp, { db } from '../firebase.js'; // Adjust this path if firebase.js is in a different folder
 import PageTitle from '../components/PageTitle.vue';
 
 // Initialize Firebase services
-const db = getFirestore(firebaseApp);
 const auth = getAuth(firebaseApp);
 
 // Helper to get today's date in YYYY-MM-DD format for default values
@@ -116,37 +115,45 @@ const calculateDaysToExpiry = (expiryDateString) => {
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 };
 
-// Save logic
+
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
-
-  const user = auth.currentUser;
-  
-  // NOTE: For local testing without login, you can comment out this user check
-  // and hardcode a generic collection path like collection(db, 'test_pantry')
-  if (!user) {
-    alert("Please log in to save items to your pantry.");
-    return;
-  }
 
   try {
     for (const item of inventoryBatch.value) {
       const daysToExpiry = calculateDaysToExpiry(item.expiryDate);
 
-      // Write to Firestore under the specific user's pantry collection
-      await addDoc(collection(db, `users/${user.uid}/pantry`), {
-        name: item.name,
-        quantity: item.quantity,
+      const newSubItem = {
+        id: Date.now() + Math.random().toString(16).slice(2), 
+        qty: item.quantity,
         unit: item.unit,
-        purchaseDate: item.purchaseDate,
-        expiryDate: item.expiryDate,
-        daysToExpiry: daysToExpiry,
-        status: daysToExpiry <= 3 ? 'red' : daysToExpiry <= 7 ? 'yellow' : 'green' 
-      });
+        purchase: item.purchaseDate,
+        expiry: item.expiryDate,
+        days: daysToExpiry,
+        status: daysToExpiry <= 0 ? 'red' : daysToExpiry <= 3 ? 'yellow' : 'green'
+      };
+
+      const docId = item.name.trim().toLowerCase().replace(/\s+/g, '-');
+      const docRef = doc(db, 'pantry', docId);
+
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const currentSubItems = docSnap.data().subItems || [];
+        await setDoc(docRef, {
+          subItems: [...currentSubItems, newSubItem]
+        }, { merge: true });
+      } else {
+        await setDoc(docRef, {
+          name: item.name, 
+          expanded: true,
+          subItems: [newSubItem]
+        });
+      }
     }
     
     alert("Items successfully added to your Gusto pantry!");
-    inventoryBatch.value = [createEmptyRow()]; // Reset the table after saving
+    inventoryBatch.value = [createEmptyRow()];
 
   } catch (error) {
     console.error("Error saving to Firebase: ", error);
