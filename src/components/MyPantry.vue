@@ -196,6 +196,7 @@ const displayedItems = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 .pantry-container {
   margin-left: 50px;
   padding: 1rem 3rem;
@@ -293,7 +294,7 @@ const displayedItems = computed(() => {
   cursor: pointer;
   transition: background-color 0.2s;
   
-  &:hover { background-color: darken($light-green, 5%); }
+  &:hover { background-color: color.adjust($light-green, $lightness: -5%); }
 }
 
 .child-rows-container {

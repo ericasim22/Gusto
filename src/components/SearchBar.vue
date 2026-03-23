@@ -64,7 +64,7 @@ const handleBlur = () => {
 </script>
 
 <style lang="scss" scoped>
-
+@use "sass:color";
 .search-bar {
   flex: 1;
   max-width: 800px;
@@ -96,7 +96,7 @@ const handleBlur = () => {
     color: $black;
 
     &::placeholder {
-      color: lighten($black, 30%);
+      color: color.adjust($black, $lightness: 30%);
     }
   }
 }

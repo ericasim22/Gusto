@@ -43,6 +43,7 @@ defineEmits(['close', 'confirm']);
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 $true-white: #FFFFFF;
 $terracotta: #A98467;
 $clay: #6C584C;
@@ -133,6 +134,6 @@ $grey: #F1F1F1;
   font-size: 1.1rem;
   cursor: pointer;
   
-  &:hover { background-color: darken($red, 10%); }
+  &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }
 </style>

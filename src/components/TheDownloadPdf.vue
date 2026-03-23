@@ -96,6 +96,8 @@ const handleCook = () => {
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
+
 .modal-overlay {
   position: fixed;
   top: 0; left: 0;
@@ -134,7 +136,7 @@ const handleCook = () => {
     cursor: not-allowed;
     }
   &:hover:not(:disabled) {
-    background-color: darken($orange, 10%);
+    background-color: color.adjust($orange, $lightness: -10%);
     }
 }
 
@@ -143,7 +145,7 @@ const handleCook = () => {
   color: $brown;
   font-size: 1.5rem;
   border: none;
-  &:hover { background-color: darken($green, 10%); }
+  &:hover { background-color: color.adjust($green, $lightness: -10%); }
 }
 
 /* Custom Toast */
