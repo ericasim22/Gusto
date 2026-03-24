@@ -164,6 +164,8 @@ const saveToDatabase = async () => {
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
+
 /* Local color variables mapped from your project */
 $true-white: #FFFFFF;
 $light-beige: #F5F2E8;
@@ -246,7 +248,7 @@ $black: #262626;
   border-radius: 8px;
   overflow: hidden; 
   margin-bottom: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Added slight shadow to ground the white table */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
 }
 
 .custom-table {
@@ -266,7 +268,6 @@ $black: #262626;
   border: none;
 }
 
-/* Changed row background to white and added a soft divider line */
 .custom-table tbody tr {
   background-color: $true-white;
   border-bottom: 2px solid $light-beige;
@@ -282,7 +283,6 @@ $black: #262626;
   padding: 0.75rem 1.5rem;
 }
 
-/* Styled inputs to have a slight grey tint so they stand out from the white background */
 .custom-input {
   background-color: #f8f9fa; 
   border: 1px solid #e9ecef;
@@ -332,7 +332,7 @@ $black: #262626;
 }
 
 .add-row-btn:hover {
-  background-color: darken($tan, 5%);
+  background-color: color.adjust($tan, $lightness: -5%);
 }
 
 .save-btn {
@@ -346,7 +346,7 @@ $black: #262626;
 }
 
 .save-btn:hover:not(:disabled) {
-  background-color: darken($green, 5%);
+  background-color: color.adjust($green, $lightness: -5%);
 }
 
 .save-btn:disabled {
