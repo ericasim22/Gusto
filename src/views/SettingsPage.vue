@@ -173,7 +173,7 @@ const handleSignOut = () => {
 .settings-page {
   padding: 2rem 2.5rem;
   min-height: 100vh;
-  background-color: $light-beige;
+  background-color: $white;
 }
 
 .settings-header {
@@ -195,8 +195,7 @@ const handleSignOut = () => {
 }
 
 .edit-btn:hover {
-  background-color: $terracotta;
-  color: $true-white;
+  background-color: color.adjust($green, $lightness: -15%);
 }
 
 .two-col {
@@ -211,10 +210,8 @@ const handleSignOut = () => {
   padding: 1.75rem 2rem;
 }
 
-
-
 .section-title {
-  color: $clay;
+  color: $brown;
   font-weight: bold;
   font-size: 1.2rem;
   margin-bottom: 1rem;
@@ -230,7 +227,7 @@ const handleSignOut = () => {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background-color: $green;
+  background-color: $gusto-green;
   color: $true-white;
   font-size: 2rem;
   font-weight: bold;
@@ -249,7 +246,7 @@ const handleSignOut = () => {
 .label-input-wrap label {
   font-size: 1rem;
   font-weight: 600;
-  color: $clay;
+  color: $brown;
 }
 
 .label-input-wrap input {
@@ -258,12 +255,12 @@ const handleSignOut = () => {
   border-radius: 25px;
   border: solid 1px $dark-grey;
   padding: 0 0.8rem;
-  background-color: $true-white;
+  background-color: $white;
 }
 
 .label-input-wrap input:disabled {
-  background-color: $grey;
-  color: $darker-grey;
+  background-color: $white;
+  color: $dark-grey;
 }
 
 
@@ -272,7 +269,7 @@ const handleSignOut = () => {
 }
 
 .change-password-link {
-  color: $terracotta;
+  color: $blue;
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: underline;
@@ -287,7 +284,7 @@ const handleSignOut = () => {
 .dietary-heading {
   font-size: 1rem;
   font-weight: 600;
-  color: $clay;
+  color: $brown;
 }
 
 .checkbox-label {
@@ -302,13 +299,13 @@ const handleSignOut = () => {
 .checkbox-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: $gusto-green;
+  accent-color: $green;
   cursor: pointer;
 }
 
 .checkbox-label span.checked {
   font-weight: 600;
-  color: $gusto-green;
+  color: color.adjust($gusto-green, $lightness: -5%);
 }
 
 

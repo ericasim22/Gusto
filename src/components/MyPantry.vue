@@ -56,50 +56,40 @@
 
       <div v-for="item in displayedItems" :key="item.id" class="table-body">
         <div class="table-row parent-row" @click="item.expanded = !item.expanded">
-            <div class="font-bold">{{ item.name }}</div>
+          <div class="font-bold">{{ item.name }}</div>
 
-            <template v-if="!item.expanded">
-                <div>{{ getUrgentDetails(item).qty }}</div>
-                <div>{{ getUrgentDetails(item).purchase }}</div>
-                <div>{{ getUrgentDetails(item).expiry }}</div>
-                <div>{{ getUrgentDetails(item).days }}</div>
-                <div>
-                    <span class="status-dot" :class="getUrgentDetails(item).status"></span>
-                </div>
-            </template>
+          <template v-for="(field, index) in 5" :key="index">
+              <div>
+                  <span v-if="!item.expanded">
+                      {{ 
+                        index === 0 ? getUrgentDetails(item).qty : 
+                        index === 1 ? getUrgentDetails(item).purchase : 
+                        index === 2 ? getUrgentDetails(item).expiry : 
+                        index === 3 ? getUrgentDetails(item).days : ''
+                      }}
+                      <span v-if="index === 4" class="status-dot" :class="getUrgentDetails(item).status"></span>
+                  </span>
+              </div>
+          </template>
 
-            <template v-else>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-            </template>
-
-            <div class="action-col">
-            <svg 
-              class="chevron-svg" 
-              :class="{ 'rotated': item.expanded }" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              stroke-width="2" 
-              stroke-linecap="round" 
-              stroke-linejoin="round"
-            >
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
+          <div class="action-col">
+              <svg 
+                  class="chevron-svg"
+                  :class="{ 'rotated': item.expanded }"
+                  viewBox="0 0 24 24"
+                  fill="none" 
+                  stroke="currentColor" 
+                  stroke-width="2" 
+                  stroke-linecap="round" 
+                  stroke-linejoin="round"
+              >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
           </div>
-        </div>
+      </div>
         <div v-if="item.expanded" class="child-rows-container">
           <div v-for="subItem in item.subItems" :key="subItem.id" class="table-row child-row">
             <div class="flex-align">
-              <button class="icon-btn" @click="emitEdit(subItem)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
-              </button>
               {{ item.name }}
             </div>
             <div>{{ subItem.qty }}</div>
@@ -110,7 +100,13 @@
               <span class="status-dot" :class="subItem.status"></span>
             </div>
             <div class="action-col">
-              <button class="icon-btn delete-btn" @click="emitDelete(subItem)">
+              <button class="icon-btn" @click.stop="emitEdit(subItem)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button class="icon-btn delete-btn" @click.stop="emitDelete(subItem)">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="3 6 5 6 21 6"></polyline>
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -276,7 +272,34 @@ const displayedItems = computed(() => {
   grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 0.5fr;
   align-items: center;
   padding: 1rem 1.5rem;
-  text-align: left;
+  text-align: center;
+  
+  /* Critical: Ensure every column has a consistent min-height 
+     so rows don't "jump" when content is empty */
+  & > div {
+    min-height: 1.5rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & > div:first-child {
+    justify-content: flex-start;
+    text-align: left;
+    /* Match the gap of flex-align so text starts at the same pixel */
+    padding-left: 0; 
+  }
+}
+
+.flex-align {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /* Ensure the button doesn't shrink and shift the text */
+  .icon-btn {
+    flex-shrink: 0;
+    width: 24px; 
+  }
 }
 
 .table-header {
@@ -319,14 +342,20 @@ const displayedItems = computed(() => {
 }
 
 .action-col {
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .icon-btn {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
   color: $dark-grey;
   
   &:hover { color: $black; }

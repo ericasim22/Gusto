@@ -89,7 +89,7 @@ const downloadPdf = () => {
 };
 
 const handleCook = () => {
-  if (confirm("Are you sure you want to cook this? This will update your Pantry inventory.")) {
+  if (confirm("Confirm to cook and remove items from Your Pantry?")) {
     emit('confirm-cook', props.recipe);
   }
 };

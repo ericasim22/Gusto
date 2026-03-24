@@ -24,8 +24,8 @@
         </div>
       </div>
 
-      <div class="col-lg-4">
-        <div class="filter-card ingredient-box p-4 mb-4 rounded-4 shadow-sm">
+      <div class="col-lg-4 mt-lg-5 pt-lg-5">
+        <div class="filter-card ingredient-box p-4 mt-4 mb-4 rounded-4 shadow-sm">
           <h5 class="fw-bold mb-3">Ingredient(s)</h5>
           <SearchBar @selected="addIngredient" />
           <ul class="list-unstyled mt-3 mb-1 overflow-auto" style="max-height: 200px;">
@@ -46,9 +46,6 @@
       </div>
     </div>
 
-    <RecipeDetails v-if="activeRecipe" :recipe="activeRecipe" @close="activeRecipe = null" />
-  </div>
-  <div class="recipes-page-wrapper p-4 p-lg-5">
     <RecipeDetails 
       v-if="activeRecipe && !showDownload" 
       :recipe="activeRecipe" 
@@ -91,7 +88,7 @@ const selectedTime = ref([]);
 // should be auto-filled from user preferences
 const cuisines = ['Chinese', 'French', 'Malaysian', 'Mediterranean', 'Mexican', 'Indian', 'Italian', 'Japanese', 'Thai', 'Vietnamese'];
 const dietary = ['Halal', 'Vegetarian', 'Vegan', 'No Gluten', 'No Nuts', 'No Dairy', 'No Shellfish', 'No Soy'];
-const times = ['0–15', '15–30', '30–45', '45–60', '60-90', '90-120'];
+const times = ['0–15', '15–30', '30–45', '45–60', '>60'];
 
 const addIngredient = (item) => {
   if (!selectedIngredients.value.find(i => i.name === item.name)) {
@@ -173,7 +170,7 @@ watch(
   align-items: center;
   justify-content: center;
   padding-bottom: 0.5em;
-  padding-right: 2em;
+  padding-right: 2.5em;
   
   &:hover {
     filter: brightness(95%);
@@ -195,6 +192,6 @@ watch(
   background-repeat: no-repeat;
   background-position: right center;
   background-size: auto 100%;
-  background-attachment: local; 
+  background-attachment: fixed; 
 }
 </style>
