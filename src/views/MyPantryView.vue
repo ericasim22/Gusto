@@ -74,11 +74,19 @@ onAuthStateChanged(auth, (user) => {
           const name = item.itemName;
           
           if (!grouped[name]) {
-            grouped[name] = { id: name, name: name, expanded: true, subItems: [] };
+            grouped[name] = { id: name, name: name, expanded: false, subItems: [] };
           }
 
-          const pDate = item.purchaseDate.toDate().toISOString().split('T')[0];
-          const eDate = item.expiryDate.toDate().toISOString().split('T')[0];
+          const formatLocal = (timestamp) => {
+          const d = timestamp.toDate();
+          const year = d.getFullYear();
+          const month = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${year}-${month}-${day}`;
+          };
+
+          const pDate = formatLocal(item.purchaseDate);
+          const eDate = formatLocal(item.expiryDate);
           const { days, status } = getExpiryDetails(eDate);
 
           grouped[name].subItems.push({
@@ -114,24 +122,28 @@ const openDeleteModal = (item) => {
 };
 
 const handleSave = async (updatedItemData) => {
-  // finding parent
-  const parent = pantryItems.value.find(p => 
-    p.subItems.some(sub => sub.id === updatedItemData.id)
-  );
-  
-  if (parent) {
-    const expiryDetails = getExpiryDetails(updatedItemData.expiry);
-    
-    // create new, updated subItems array
-    const updatedSubItems = parent.subItems.map(sub => 
-      sub.id === updatedItemData.id 
-        ? { ...updatedItemData, days: expiryDetails.days, status: expiryDetails.status }
-        : sub
-    );
+  const user = auth.currentUser;
+  if (!user) return;
 
-    // updated array send firestore
-    const docRef = doc(db, 'pantry', parent.id);
-    await updateDoc(docRef, { subItems: updatedSubItems });
+  try {
+    const docRef = doc(db, `users/${user.uid}/pantryItems`, updatedItemData.id);
+
+    const [pYear, pMonth, pDay] = updatedItemData.purchase.split('-');
+    const pDate = new Date(pYear, pMonth - 1, pDay);
+    
+    const [eYear, eMonth, eDay] = updatedItemData.expiry.split('-');
+    const eDate = new Date(eYear, eMonth - 1, eDay);
+
+    await updateDoc(docRef, {
+      itemName: updatedItemData.name,
+      quantity: parseInt(updatedItemData.qty),
+      unit: updatedItemData.unit,
+      purchaseDate: Timestamp.fromDate(pDate),
+      expiryDate: Timestamp.fromDate(eDate)
+    });
+    
+  } catch (error) {
+    console.error("Error updating item:", error);
   }
   
   showEditModal.value = false;

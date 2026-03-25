@@ -78,7 +78,11 @@ const auth = getAuth(firebaseApp);
 
 // Helper to get today's date in YYYY-MM-DD format for default values
 const getTodayDate = () => {
-  return new Date().toISOString().split('T')[0];
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 // Function to generate a fresh, empty row
@@ -140,8 +144,11 @@ const saveToDatabase = async () => {
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
 
     for (const item of inventoryBatch.value) {
-      const pDate = new Date(item.purchaseDate);
-      const eDate = new Date(item.expiryDate);
+      const [pYear, pMonth, pDay] = item.purchaseDate.split('-');
+      const pDate = new Date(pYear, pMonth - 1, pDay);
+
+      const [eYear, eMonth, eDay] = item.expiryDate.split('-');
+      const eDate = new Date(eYear, eMonth - 1, eDay);
 
       await addDoc(pantryRef, {
         category: 'General',

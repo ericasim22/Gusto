@@ -62,7 +62,7 @@
               <div>
                   <span v-if="!item.expanded">
                       {{ 
-                        index === 0 ? getUrgentDetails(item).qty : 
+                        index === 0 ? `${getUrgentDetails(item).qty} ${getUrgentDetails(item).unit || ''}` :
                         index === 1 ? getUrgentDetails(item).purchase : 
                         index === 2 ? getUrgentDetails(item).expiry : 
                         index === 3 ? getUrgentDetails(item).days : ''
@@ -92,7 +92,7 @@
             <div class="flex-align">
               {{ item.name }}
             </div>
-            <div>{{ subItem.qty }}</div>
+            <div>{{ subItem.qty }} {{ subItem.unit }}</div>
             <div>{{ subItem.purchase }}</div>
             <div>{{ subItem.expiry }}</div>
             <div>{{ subItem.days }}</div>
@@ -137,7 +137,7 @@ const emitEdit = (item) => emit('open-edit', item);
 const emitDelete = (item) => emit('open-delete', item);
 
 const searchQuery = ref('');
-const sortMode = ref(null);
+const sortMode = ref('expiry');
 const sortAscending = ref(true);
 
 const toggleSort = (mode) => {
@@ -151,7 +151,7 @@ const toggleSort = (mode) => {
 
 const getUrgentDetails = (item) => {
   if (!item.subItems || item.subItems.length === 0) {
-    return { qty: '-', purchase: '-', expiry: '-', days: '-', status: 'grey' };
+    return { qty: '-', unit: '', purchase: '-', expiry: '-', days: '-', status: 'grey' };
   }
 
   return item.subItems.reduce((mostUrgent, current) => {
