@@ -67,6 +67,7 @@ export default {
         return 0;
       }
     },
+
     async displayCategoryData() {
       try{
         const auth = getAuth();
@@ -106,8 +107,19 @@ export default {
         console.log("Error loading category data", error)
         this.categoryData = [];
       }
+    },
+    
+    prev7Days() {
+      let days = [];
+      for(let x = 6; x >= 0; x--){
+        let newDate = new Date();
+        newDate.setDate(newDate.getDate() - x);
+        days.push(newDate.toLocaleDateString("en-GB", { day: "numeric", month: "short" }));
+      }
+      return days;
     }
   },
+
   mounted(){
     this.displayCategoryData();
   }

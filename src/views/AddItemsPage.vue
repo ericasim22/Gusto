@@ -126,13 +126,7 @@ const saveToDatabase = async () => {
   }
 
   try {
-    const userRef = doc(db, 'users', user.uid);
-    await setDoc(userRef, {
-      email: user.email,
-      dietpref: 'None',      // default 
-      expiryAlert: 3         // alert 3 days before
-    }, { merge: true });
-
+    
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
 
     for (const item of inventoryBatch.value) {
