@@ -37,7 +37,7 @@
 
 <script>
 import firebaseApp from '../firebase.js';
-import {getFirestore, collection, getDocs} from "firebase/firestore";
+import { getFirestore, collection, getDocs } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const db = getFirestore(firebaseApp);
