@@ -1,12 +1,23 @@
 <template>
   <div class="add-items-container">
-    <div class="header-section">
-      <PageTitle>Add Items</PageTitle>
-      <p class="description">Enter the details of the items you wish to add to your pantry below:</p>
+    
+    <div class="header-container">
+      <div class="header-text">
+        <PageTitle>Add Items</PageTitle>
+        <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
+      </div>
+      
+      <button class="btn scan-btn">
+        <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        Scan Receipt
+      </button>
     </div>
 
     <div class="table-container">
-      <table class="table custom-table">
+      <table class="custom-table">
         <thead>
           <tr>
             <th>Item Name</th>
@@ -14,7 +25,8 @@
             <th>Units</th>
             <th>Date of Purchase</th>
             <th>Date of Expiry</th>
-            <th></th> </tr>
+            <th></th> 
+          </tr>
         </thead>
         <tbody>
           <tr v-for="(item, index) in inventoryBatch" :key="index">
@@ -56,9 +68,9 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { collection, addDoc, Timestamp, doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
-import firebaseApp, { db } from '../firebase.js'; // Adjust this path if firebase.js is in a different folder
+import firebaseApp, { db } from '../firebase.js'; 
 import PageTitle from '../components/PageTitle.vue';
 
 // Initialize Firebase services
@@ -66,7 +78,11 @@ const auth = getAuth(firebaseApp);
 
 // Helper to get today's date in YYYY-MM-DD format for default values
 const getTodayDate = () => {
-  return new Date().toISOString().split('T')[0];
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 // Function to generate a fresh, empty row
@@ -115,7 +131,6 @@ const calculateDaysToExpiry = (expiryDateString) => {
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 };
 
-
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
 
@@ -130,11 +145,14 @@ const saveToDatabase = async () => {
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
 
     for (const item of inventoryBatch.value) {
-      const pDate = new Date(item.purchaseDate);
-      const eDate = new Date(item.expiryDate);
+      const [pYear, pMonth, pDay] = item.purchaseDate.split('-');
+      const pDate = new Date(pYear, pMonth - 1, pDay);
+
+      const [eYear, eMonth, eDay] = item.expiryDate.split('-');
+      const eDate = new Date(eYear, eMonth - 1, eDay);
 
       await addDoc(pantryRef, {
-        category: 'General', // TODO: Add a category dropdown to your HTML form later
+        category: 'General',
         itemName: item.name,
         quantity: parseInt(item.quantity),
         unit: item.unit,
@@ -154,8 +172,17 @@ const saveToDatabase = async () => {
 </script>
 
 <style lang="scss" scoped>
-/* Using your project's color scheme assuming these variables exist globally. 
-   If they don't, replace $clay with '#A47E64' and $gusto-green with '#4A7c59' etc. */
+@use "sass:color";
+
+/* Local color variables mapped from your project */
+$true-white: #FFFFFF;
+$light-beige: #F5F2E8;
+$tan: #F0EAD2;
+$light-green: #DDE5B6;
+$green: #ADC178;
+$clay: #6C584C;
+$blue: #338CF6;
+$black: #262626;
 
 .add-items-container {
   padding: 40px;
@@ -164,6 +191,7 @@ const saveToDatabase = async () => {
   min-height: 100vh;
   position: relative;
   z-index: 1;
+  font-family: 'Inter', sans-serif;
 
   &::before {
     content: "";
@@ -183,47 +211,100 @@ const saveToDatabase = async () => {
   }
 }
 
-.header-section {
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   margin-bottom: 30px;
 }
 
+.header-text {
+  flex: 1;
+}
+
 .page-title {
-  font-size: 48px;
-  font-weight: 800;
-  color: $clay; /* Fallback: #A47E64 */
   margin-bottom: 10px;
 }
 
 .description {
   font-size: 1.2rem;
   color: #555;
+  margin-bottom: 0; 
+}
+
+.scan-btn {
+  background-color: rgba($blue, 0.15);
+  color: $black;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 20px;
+}
+
+.camera-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .table-container {
-  background-color: #fff;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden; 
   margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table thead {
+  background-color: $green;
 }
 
 .custom-table th {
-  color: $clay;
-  font-weight: 600;
-  border-bottom: 2px solid #eee;
-  padding-bottom: 15px;
+  color: $black;
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border: none;
+}
+
+.custom-table tbody tr {
+  background-color: $true-white;
+  border-bottom: 2px solid $light-beige;
+  transition: background-color 0.2s;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #fafafa;
 }
 
 .custom-table td {
   vertical-align: middle;
-  padding: 10px 5px;
+  padding: 0.75rem 1.5rem;
 }
 
 .custom-input {
-  background-color: #f9f9f9;
-  border: 1px solid #ddd;
+  background-color: #f8f9fa; 
+  border: 1px solid #e9ecef;
   border-radius: 8px;
   padding: 10px;
+  width: 100%;
+  color: $black;
+  transition: background-color 0.2s, border 0.2s;
+}
+
+.custom-input:focus {
+  background-color: $true-white;
+  border: 1px solid rgba($black, 0.2);
+  outline: none;
 }
 
 .action-cell {
@@ -249,23 +330,36 @@ const saveToDatabase = async () => {
 }
 
 .add-row-btn {
-  background-color: #e0e0e0;
-  color: #333;
+  background-color: $tan;
+  color: $black;
   font-weight: 600;
+  border: none;
   border-radius: 8px;
   padding: 10px 20px;
+  transition: background-color 0.2s;
+}
+
+.add-row-btn:hover {
+  background-color: color.adjust($tan, $lightness: -5%);
 }
 
 .save-btn {
-  background-color: $gusto-green; /* Fallback: #4A7c59 */
-  color: white;
+  background-color: $green;
+  color: $black;
+  border: none;
   font-weight: bold;
   border-radius: 8px;
   padding: 10px 30px;
+  transition: background-color 0.2s;
+}
+
+.save-btn:hover:not(:disabled) {
+  background-color: color.adjust($green, $lightness: -5%);
 }
 
 .save-btn:disabled {
-  background-color: #a5d6a7;
+  background-color: $light-green;
+  color: rgba($black, 0.5);
   cursor: not-allowed;
 }
 </style>
