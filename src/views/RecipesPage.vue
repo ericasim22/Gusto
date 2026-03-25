@@ -176,8 +176,8 @@ const goToPantrySync = (recipe) => {
   router.push({ 
     name: 'pantry', 
     query: { 
-      msg: `Successfully cooked ${recipe.name}!`,
-      type: 'success'
+      showRemoveModal: 'true',
+      recipeData: JSON.stringify(recipe)
     } 
   });
 };

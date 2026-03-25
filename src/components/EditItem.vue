@@ -57,12 +57,6 @@ watch(() => props.item, (newVal) => {
 </script>
 
 <style lang="scss" scoped>
-$true-white: #FFFFFF;
-$light-beige: #F5F2E8;
-$green: #ADC178;
-$clay: #6C584C;
-$dark-grey: #C7C7C7;
-$black: #262626;
 
 .modal-overlay {
   position: fixed;
@@ -90,6 +84,7 @@ $black: #262626;
   font-weight: 700;
   margin-top: 0;
   margin-bottom: 1.5rem;
+  border-bottom: solid 3px $brown;
 }
 
 .edit-form-table {
@@ -113,6 +108,7 @@ $black: #262626;
 
 .form-row {
   padding: 1.5rem 0;
+  border-bottom: solid 2px $grey; 
 }
 
 .pill-input {
