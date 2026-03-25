@@ -12,19 +12,25 @@
         />
       </div>
 
-      <div v-else class="emptyCategory">
+      <div v-else class="empty">
         Your Pantry is empty!
       </div>
     </div>
 
     <div class="chart-card">
       <h2 class="chart-title">Food Waste Trends</h2>
-      <line-chart
-        :data="wasteTrendData"
-        :points="true"
-        :curve="false"
-        :height="'250px'"
-      />
+      <div v-if="activityTrendData.length > 1">
+        <line-chart
+          :data="activityTrendData"
+          :points="true"
+          :curve="false"
+          :height="'250px'"
+          :legend="true"
+        />
+      </div>
+      <div v-else class="empty">
+        No Activity in the Past Week
+      </div>
     </div>
   </div>
 </template>
@@ -41,15 +47,7 @@ export default {
   data() {
     return {
       categoryData: [],
-      wasteTrendData: [
-        ["Mon", 12],
-        ["Tue", 9],
-        ["Wed", 14],
-        ["Thu", 8],
-        ["Fri", 11],
-        ["Sat", 6],
-        ["Sun", 10]
-      ]
+      activityTrendData: []
     };
   },
   methods :{
@@ -117,11 +115,73 @@ export default {
         days.push(newDate.toLocaleDateString("en-GB", { day: "numeric", month: "short" }));
       }
       return days;
+    },
+
+    async displayActionTrendData() {
+      try{
+        const auth = getAuth();
+        const user = auth.currentUser;
+        const last7DaysArray = this.prev7Days();
+        let trendMap = {};
+        last7DaysArray.forEach((day) => {
+          trendMap[day] = {
+            waste: 0,
+            consume: 0
+          }
+        });
+        const inventoryLogDetails = collection(db, "users", user.uid, "inventoryLogs");
+        const allDocuments = await getDocs(inventoryLogDetails);
+
+        //if whole collection empty
+        if (allDocuments.empty){
+          this.activityTrendData = [];
+          return;
+        }
+
+        allDocuments.forEach((docs) =>{
+          let logData = docs.data();
+          let logDate = logData.dateOfAction.toDate();
+          let stringDate = logDate.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+          if(!(stringDate in trendMap)){
+            return;
+          }
+          let normalizedQuantity = this.normalization(logData.quantity, logData.unit);
+          if(logData.type == "Wastage"){
+            trendMap[stringDate].waste += normalizedQuantity;
+          } else if (logData.type == "Consume"){
+            trendMap[stringDate].consume += normalizedQuantity;
+          }
+        });
+
+        let consumeData = {};
+        let wasteData = {};
+        let zeroActivity = true;
+        last7DaysArray.forEach((day) =>{
+          let curConsume = Number(trendMap[day].consume.toFixed(2));
+          let curWaste = Number(trendMap[day].waste.toFixed(2));
+
+          if (curConsume != 0 || curWaste != 0){
+            zeroActivity = false;
+          }
+          consumeData[day] = curConsume;
+          wasteData[day] = curWaste;
+        });
+        
+        this.activityTrendData = zeroActivity ? [] : [
+          { name: "Consumed", data: consumeData },
+          { name: "Waste",    data: wasteData   }
+        ];
+      
+      } catch(error){
+        console.log("Error loading Activity trend data", error);
+        this.activityTrendData = [];
+      }
     }
   },
 
   mounted(){
     this.displayCategoryData();
+    this.displayActionTrendData();
   }
 };
 </script>
@@ -161,7 +221,7 @@ export default {
   margin: 0 0 16px 0;
 }
 
-.emptyCategory{
+.empty{
   text-align: center;
   font-size: 20px;
   font-weight: 700;
