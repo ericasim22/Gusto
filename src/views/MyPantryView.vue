@@ -7,12 +7,26 @@
       />
 
       <RemoveCookedItems 
-        v-if="showRemoveModal" 
-        :recipe="recipeToCook" 
-        :pantry="pantryItems"
-        @close="showRemoveModal = false"
-        @confirm="handleInventoryDeduction"
-      />    
+      v-if="showRemoveModal" 
+      :recipe="recipeToCook" 
+      :pantry="pantryItems"
+      @close="showRemoveModal = false"
+      @confirm="handleInventoryDeduction"
+    />
+
+      <Transition name="toast">
+        <div v-if="showSuccessToast" class="custom-toast rect-toast shadow-lg">
+          <div class="toast-header">
+            <div class="header-left">
+              <strong>🎉 Success!</strong>
+            </div>
+            <button type="button" class="btn-close" @click="showSuccessToast = false" aria-label="Close"></button>
+          </div>
+          <div class="toast-body">
+            <p>Pantry updated based on your cooking.</p>
+          </div>
+        </div>
+      </Transition>
     </main>
 
     <EditItem 
@@ -43,12 +57,13 @@ import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, g
 import { getDaysToExpiry, isExpired, isExpiringSoon } from '@/utils/dateToExpiry.js';
 
 const route = useRoute();
-const showRemoveModal = ref(false);
 const recipeToCook = ref(null);
 const pantryItems = ref([]);
 const auth = getAuth();
 const showEditModal = ref(false);
 const showDeleteModal = ref(false);
+const showRemoveModal = ref(false);
+const showSuccessToast = ref(false);
 const selectedItem = ref(null);
 
 
@@ -192,12 +207,18 @@ const handleInventoryDeduction = async (deductionList) => {
   if (!user) return;
 
   try {
-    // implement loop to find nearest expiry batches and updateDoc or deleteDoc in Firestore.
+    // Note for Sprint 2: Firebase logic not implemented yet 
+    // this console.log is helpful for debugging though
     console.log("DEBUG: Deducting following from Firebase:", deductionList);
     
-    // After success:
+    // Close remove modal + success toast 
     showRemoveModal.value = false;
-    alert("Inventory successfully updated!");
+
+    showSuccessToast.value = true;
+    setTimeout(() => {
+      showSuccessToast.value = false;
+    }, 3000);
+
   } catch (error) {
     console.error("Deduction failed:", error);
   }
@@ -205,8 +226,76 @@ const handleInventoryDeduction = async (deductionList) => {
 </script>
 
 
-<style scoped>
+<style lang="scss" scoped>
+@use "sass:color";
 .main-content {
   flex: 1;
+}
+
+.rect-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: $white; 
+  color: $black;
+  width: 350px;
+  border-radius: 12px;
+  z-index: 4000;
+  border: 2px solid $brown;
+  overflow: hidden;
+
+  .toast-header {
+    background-color: $green;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    strong {
+      font-weight: 700;
+      font-size: 1rem;
+      color: $brown;
+    }
+  }
+  .toast-body {
+    padding: 1rem;
+    
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: $black;
+    }
+  }
+
+  .btn-close {
+    background-size: 0.8rem;
+    box-shadow: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.toast-enter-active, .toast-leave-active {
+  transition: all 0.4s ease-out;
+}
+.toast-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(100px);
 }
 </style>

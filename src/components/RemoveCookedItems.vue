@@ -6,57 +6,86 @@
       
       <div class="remove-form-table">
         <div class="form-header">
-          <div class="text-left pe-4 px-4">Item Name</div>
+          <div class="text-start ps-3">Item Name</div>
           <div class="text-center">Required</div>
           <div class="text-center">In Pantry</div>
           <div class="text-center">Leftover</div>
+          <div></div>
         </div>
         
         <div v-for="(ing, index) in localIngredients" :key="index" class="form-row">
-          <div class="text-end">
+          <div class="text-start position-relative">
             <input type="text" class="pill-input name-input" v-model="ing.name" placeholder="Item Name" />
+            <div v-if="ing.name && !isItemInPantry(ing.name)" class="error-text">Item not found</div>
           </div>
           
-          <div class="qty-group justify-content-center">
-            <input type="number" class="pill-input" v-model.number="ing.requiredQty" />
-            <span class="unit-text">pc</span>
+          <div class="qty-group-wrapper position-relative">
+            <div class="qty-group">
+              <input type="number" class="pill-input qty-input" v-model.number="ing.requiredQty" min="0" />
+              <select class="pill-input unit-select" v-model="ing.unit">
+                <option value="g">g</option>
+                <option value="ml">ml</option>
+                <option value="pc">pc</option>
+              </select>
+            </div>
+            <div v-if="ing.name && isItemInPantry(ing.name) && !isUnitMatch(ing)" class="error-text error-unit">Unit mismatch</div>
           </div>
 
-          <div class="pantry-display text-center d-flex justify-content-center">
-            <div class="pill-input disabled d-flex align-items-center justify-content-center">
-              {{ ing.pantryQty }} <span class="ms-1">pc</span>
+          <div class="text-center">
+            <div class="pill-input disabled d-flex justify-content-center align-items-center">
+              {{ getStockForIngredient(ing) }} <span class="ms-1">{{ ing.unit }}</span>
             </div>
           </div>
 
-          <div class="leftover-display text-center d-flex justify-content-center">
+          <div class="text-center">
             <div 
-              class="pill-input disabled d-flex align-items-center justify-content-center" 
-              :class="{ 'text-danger': (ing.pantryQty - ing.requiredQty) < 0 }"
+              class="pill-input disabled d-flex justify-content-center align-items-center" 
+              :class="{ 'text-danger': (getStockForIngredient(ing) - ing.requiredQty) < 0 }"
             >
-              {{ ing.pantryQty - ing.requiredQty }} <span class="ms-1">pc</span>
+              {{ getStockForIngredient(ing) - ing.requiredQty }} <span class="ms-1">{{ ing.unit }}</span>
             </div>
+          </div>
+
+          <div class="text-center d-flex justify-content-center align-items-center">
+            <button class="icon-btn delete-btn" @click="removeRow(index)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
-      <button class="btn-add-row mt-3" @click="addRow">+ Add Row</button>
-
       <div class="modal-actions">
+        <button class="btn-add-row" @click="addRow">+ Add Row</button>
         <button class="btn-cancel" @click="handleCancel">Cancel</button>
         <button 
           class="btn-save" 
-          :disabled="!isValid" 
-          @click="$emit('confirm', localIngredients)"
+          :disabled="!isValid || isProcessing" 
+          @click="handleConfirmDelete"
         >
-          Delete
+          {{ isProcessing ? 'Processing...' : 'Delete' }}
         </button>
       </div>
     </div>
+
+    <Transition name="toast">
+      <div v-if="showToast" class="custom-toast shadow-lg">
+        <div class="toast-content">
+          <div class="check-icon">✓</div>
+          <div class="toast-text">
+            <strong>Success!</strong>
+            <p>Pantry updated based on your cooking.</p>
+          </div>
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
 <script setup>
-import { reactive, computed } from 'vue';
+import { reactive, computed, ref } from 'vue';
 
 const props = defineProps({
   recipe: { type: Object, required: true },
@@ -65,46 +94,69 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'confirm']);
 
-const getStockForName = (name) => {
-  const pantryMatch = props.pantry.find(p => 
-    p.name?.toLowerCase() === name?.toLowerCase()
-  );
-  return pantryMatch && pantryMatch.subItems
-    ? pantryMatch.subItems.reduce((sum, sub) => sum + (Number(sub.qty) || 0), 0) 
-    : 0;
+const showToast = ref(false);
+const isProcessing = ref(false);
+
+const isItemInPantry = (name) => {
+  return props.pantry.some(p => p.name?.toLowerCase() === name?.toLowerCase());
 };
 
-// Initial state from recipe
+const isUnitMatch = (ing) => {
+  const pantryMatch = props.pantry.find(p => p.name?.toLowerCase() === ing.name?.toLowerCase());
+  if (!pantryMatch) return false;
+  return pantryMatch.subItems.some(sub => sub.unit === ing.unit);
+};
+
+const getStockForIngredient = (ing) => {
+  const pantryMatch = props.pantry.find(p => p.name?.toLowerCase() === ing.name?.toLowerCase());
+  if (!pantryMatch) return 0;
+  return pantryMatch.subItems
+    .filter(sub => sub.unit === ing.unit)
+    .reduce((sum, sub) => sum + (Number(sub.qty) || 0), 0);
+};
+
 const localIngredients = reactive(
-  (props.recipe?.extendedIngredients || props.recipe?.ingredients || []).map(ing => {
-    const name = ing.name || ing.originalName || "Unknown Item";
-    return {
-      name: name,
-      requiredQty: ing.amount || 0,
-      unit: 'pc',
-      pantryQty: getStockForName(name)
-    };
-  })
+  (props.recipe?.extendedIngredients || props.recipe?.ingredients || []).map(ing => ({
+    name: ing.name || ing.originalName || "Unknown Item",
+    requiredQty: ing.amount || 0,
+    unit: ing.unit || 'pc',
+  }))
 );
 
-// Function to add a new empty row
+// add row
 const addRow = () => {
-  localIngredients.push({
-    name: '',
-    requiredQty: 0,
-    unit: 'pc',
-    pantryQty: 0
-  });
+  localIngredients.push({ name: '', requiredQty: 0, unit: 'pc' });
 };
 
-// Validation: Check that no leftovers are negative and names aren't empty
+// delete row
+const removeRow = (index) => {
+  localIngredients.splice(index, 1);
+};
+
+// Logic to check if inputs are valid
 const isValid = computed(() => {
-  return localIngredients.every(ing => 
-    ing.name.trim() !== '' && 
-    (ing.pantryQty - ing.requiredQty) >= 0
-  );
+  return localIngredients.length > 0 && localIngredients.every(ing => {
+    const stock = getStockForIngredient(ing);
+    return (
+      ing.name.trim() !== '' && 
+      ing.requiredQty >= 0 && 
+      isItemInPantry(ing.name) &&
+      isUnitMatch(ing) &&
+      (stock - ing.requiredQty) >= 0
+    );
+  });
 });
 
+// final deletion confirmation + shows toast
+const handleConfirmDelete = () => {
+  const confirmMsg = "Are you sure? This will remove these items from your inventory permanently.";
+  
+  if (window.confirm(confirmMsg)) {
+    emit('confirm', localIngredients);
+  }
+};
+
+// Prompts user to confirm abandonment of deletion process
 const handleCancel = () => {
   if (confirm("Abandon the item removal process? This will not update your pantry.")) {
     emit('close');
@@ -113,6 +165,7 @@ const handleCancel = () => {
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -129,105 +182,142 @@ const handleCancel = () => {
   border-radius: 24px;
   padding: 2rem 3rem;
   width: 95%;
-  max-width: 900px;
+  max-width: 1100px;
   max-height: 85vh;
   overflow-y: auto;
 }
 
 .modal-title {
-    color: $brown;
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    border-bottom: solid 3px $brown;
+  color: $brown;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: solid 3px $brown;
 }
+
 .subtitle {
-    margin-bottom: 2rem;
-    color: #555; }
+  margin-bottom: 2rem;
+  color: #555;
+}
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
-  gap: 1rem;
+  grid-template-columns: 1.5fr 1.6fr 0.8fr 0.8fr 0.4fr; 
+  gap: 1.5rem;
   align-items: center;
 }
 
 .form-header {
   background-color: $green;
-  padding: 0.75rem;
+  padding: 1rem;
   font-weight: 700;
   border-radius: 12px 12px 0 0;
+  color: $brown;
 }
 
 .form-row {
-  padding: 1rem 0;
-  border-bottom: solid 1px $grey; 
+  padding: 1rem;
+  border-bottom: solid 2px $grey;
 }
 
 .pill-input {
-  width: 80%;
+  width: 100%;
+  height: 42px;
   border: 2px solid $dark-grey;
   border-radius: 20px;
-  padding: 0.5rem 1rem;
+  padding: 0 1rem;
   text-align: center;
+  box-sizing: border-box;
+  
   &.disabled {
     background-color: $light-beige;
     border-color: transparent;
+    color: $black;
   }
 }
 
 .name-input {
-  width: 90%;
   text-align: left;
+}
+
+.qty-group-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .qty-group {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
-}
-
-.unit-text {
-  font-weight: 600;
-  color: $brown;
-  min-width: 25px;
-}
-
-.btn-add-row {
-  background: none;
-  border: 2px dashed $dark-grey;
-  color: $clay;
   width: 100%;
-  padding: 0.75rem;
-  border-radius: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  &:hover {
-    background-color: $light-beige;
-    border-color: $clay;
+  max-width: 200px;
+
+  .qty-input {
+    flex: 2;
+    text-align: left;
+  }
+  .unit-select {
+    flex: 1.2;
+    padding: 0 0.5rem;
+    cursor: pointer;
   }
 }
 
-.text-danger { color: $red; font-weight: bold; }
+.error-text {
+  color: $red;
+  font-size: 0.75rem;
+  position: absolute;
+  bottom: -18px;
+  left: 10px;
+  white-space: nowrap;
+}
+
+.error-unit {
+  left: 0%;
+  transform: translateX(50%);
+  width: auto;
+  text-align: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $brown;
+  transition: all 0.2s;
+  
+  &:hover {
+    color: $red;
+    transform: scale(1.1);
+  }
+}
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
-.btn-cancel, .btn-save {
+.btn-add-row, .btn-cancel, .btn-save {
   border-radius: 20px;
-  padding: 0.75rem 2.5rem;
+  padding: 0.75rem 2rem;
   font-weight: 700;
   border: none;
   cursor: pointer;
 }
 
-.btn-cancel { background: $dark-grey; }
+.btn-add-row { background-color: $green; }
+.btn-cancel { background: $yellow; }
 .btn-save { 
-  background: $green;
+  background: $red; 
   &:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+}
+
+.text-danger { color: $red; font-weight: bold; }
+
+.btn-save:disabled {
+  filter: grayscale(0.5);
+  cursor: wait;
 }
 </style>
