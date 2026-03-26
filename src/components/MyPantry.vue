@@ -338,6 +338,7 @@ const displayedItems = computed(() => {
   
   &.yellow { background-color: $yellow; }
   &.green { background-color: $green; }
+  &.red { background-color: $red; }
 }
 
 .action-col {
