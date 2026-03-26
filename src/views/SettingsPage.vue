@@ -8,7 +8,6 @@
     </div>
 
     <div class="two-col">
-      <!-- LEFT: Account Details -->
       <div class="settings-section">
         <h2 class="section-title">Account Details</h2>
         <div class="avatar-wrap">
@@ -21,7 +20,6 @@
         <a href="#" class="change-password-link" @click.prevent="handleChangePassword">Change Password</a>
       </div>
 
-      <!-- RIGHT: Pantry Preferences -->
       <div class="settings-section">
         <h2 class="section-title">Pantry Preferences</h2>
         <div class="label-input-wrap">
@@ -30,32 +28,22 @@
         </div>
         <div class="dietary-section">
           <label class="dietary-heading">Dietary Preferences</label>
-          <label class="checkbox-label">
-            <input type="checkbox" v-model="dietaryPrefs.halal" :disabled="!isEditing" />
-            <span :class="{ 'checked': dietaryPrefs.halal }">Halal</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" v-model="dietaryPrefs.vegetarian" :disabled="!isEditing" />
-            <span :class="{ 'checked': dietaryPrefs.vegetarian }">Vegetarian</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" v-model="dietaryPrefs.vegan" :disabled="!isEditing" />
-            <span :class="{ 'checked': dietaryPrefs.vegan }">Vegan</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" v-model="dietaryPrefs.glutenFree" :disabled="!isEditing" />
-            <span :class="{ 'checked': dietaryPrefs.glutenFree }">Gluten Free</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" v-model="dietaryPrefs.dairyFree" :disabled="!isEditing" />
-            <span :class="{ 'checked': dietaryPrefs.dairyFree }">Dairy Free</span>
-          </label>
+          
+          <div class="dietary-grid">
+            <label v-for="pref in dietaryOptions" :key="pref" class="checkbox-label">
+              <input 
+                type="checkbox" 
+                :value="pref" 
+                v-model="selectedDietary" 
+                :disabled="!isEditing" 
+              />
+              <span :class="{ 'checked': selectedDietary.includes(pref) }">{{ pref }}</span>
+            </label>
+          </div>
         </div>
         <p class="save-msg" v-if="saveMsg">{{ saveMsg }}</p>
       </div>
     </div>
-
-    
 
     <div class="logout-wrap">
       <button class="logout-btn" @click="handleSignOut">Logout</button>
@@ -79,10 +67,13 @@ const db = getFirestore(firebaseApp);
 // State
 const userEmail = ref('');
 const expiryDays = ref(3);
-const dietaryPrefs = ref({ halal: false, vegetarian: false, vegan: false, glutenFree: false, dairyFree: false });
 const isEditing = ref(false);
 const saveMsg = ref('');
 let currentUid = null;
+
+// If this list is updated, it must also be updated in RecipesPage.vue
+const dietaryOptions = ['Halal', 'Vegetarian', 'Vegan', 'No Gluten', 'No Nuts', 'No Dairy', 'No Shellfish', 'No Soy'];
+const selectedDietary = ref([]);
 
 // Compute first letter of email for avatar
 const avatarInitial = computed(() => {
@@ -101,12 +92,12 @@ onMounted(() => {
         if (snap.exists()) {
           const data = snap.data();
           expiryDays.value = data.expiryDays ?? 3;
-          dietaryPrefs.value = data.dietaryPrefs || { halal: false, vegetarian: false, vegan: false, glutenFree: false, dairyFree: false };
+          // Load dietaryPrefs as an array
+          selectedDietary.value = data.dietaryPrefs || [];
         }
       } catch (error) {
         console.error('Error loading profile:', error);
       }
-
     }
   });
 });
@@ -131,7 +122,7 @@ const saveProfile = async () => {
       profileRef,
       {
         expiryDays: expiryDays.value,
-        dietaryPrefs: dietaryPrefs.value,
+        dietaryPrefs: selectedDietary.value,
       },
       { merge: true }
     );

@@ -5,6 +5,14 @@
         @open-edit="openEditModal" 
         @open-delete="openDeleteModal" 
       />
+
+      <RemoveCookedItems 
+        v-if="showRemoveModal" 
+        :recipe="recipeToCook" 
+        :pantry="pantryItems"
+        @close="showRemoveModal = false"
+        @confirm="handleInventoryDeduction"
+      />    
     </main>
 
     <EditItem 
@@ -24,21 +32,38 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
-import RemoveItem from '../components/RemoveItem.vue'; 
+import RemoveItem from '../components/RemoveItem.vue';
+import RemoveCookedItems from '../components/RemoveCookedItems.vue';
 import { db } from '../firebase';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, getDoc } from 'firebase/firestore';
 import { getDaysToExpiry, isExpired, isExpiringSoon } from '@/utils/dateToExpiry.js';
 
-
-// Initialise empty array
+const route = useRoute();
+const showRemoveModal = ref(false);
+const recipeToCook = ref(null);
 const pantryItems = ref([]);
 const auth = getAuth();
+const showEditModal = ref(false);
+const showDeleteModal = ref(false);
+const selectedItem = ref(null);
+
 
 onMounted(() => {
-onAuthStateChanged(auth, async (user) => {
+  if (route.query.showRemoveModal === 'true' && route.query.recipeData) {
+    try {
+      recipeToCook.value = JSON.parse(route.query.recipeData);
+      showRemoveModal.value = true;
+      console.log("Opening removal modal");
+    } catch (error) {
+      console.error("Error parsing recipe data from URL", error)
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
     if (user) {
       const userDoc = doc(db, "users", user.uid);
       const userDetails = await getDoc(userDoc);
@@ -97,10 +122,6 @@ onAuthStateChanged(auth, async (user) => {
     }
   });
 });
-
-const showEditModal = ref(false);
-const showDeleteModal = ref(false);
-const selectedItem = ref(null);
 
 const openEditModal = (item) => {
   selectedItem.value = { ...item }; 
@@ -164,6 +185,22 @@ const handleConfirmDelete = async () => {
     }
     
     showDeleteModal.value = false;
+};
+
+const handleInventoryDeduction = async (deductionList) => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  try {
+    // implement loop to find nearest expiry batches and updateDoc or deleteDoc in Firestore.
+    console.log("DEBUG: Deducting following from Firebase:", deductionList);
+    
+    // After success:
+    showRemoveModal.value = false;
+    alert("Inventory successfully updated!");
+  } catch (error) {
+    console.error("Deduction failed:", error);
+  }
 };
 </script>
 

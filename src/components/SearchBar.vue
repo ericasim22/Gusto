@@ -1,5 +1,6 @@
 <template>
   <div class="search-wrapper position-relative">
+    
     <div class="search-bar">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"></circle>
@@ -15,15 +16,22 @@
       />
     </div>
 
-    <ul v-if="showResults && filteredPantry.length > 0" class="dropdown-menu show w-100 shadow-sm mt-1">
-      <li v-for="item in filteredPantry" :key="item.name">
-        <button class="dropdown-item py-2" @mousedown="selectItem(item)">
-          <div class="d-flex justify-content-between">
-            <span>{{ item.name }}</span>
-            <small class="text-muted">{{ item.qty }}</small>
-          </div>
-        </button>
+    <ul v-if="showResults && searchQuery.trim()" class="dropdown-menu show w-100 shadow-sm mt-1">
+      <template v-if="filteredPantry.length">
+        <li v-for="item in filteredPantry" :key="item.name">
+          <button class="dropdown-item py-2" @mousedown="selectItem(item)">
+            <div class="d-flex justify-content-between">
+              <span>{{ item.name }}</span>
+              <small class="text-muted">{{ item.qty }}</small>
+            </div>
+          </button>
+        </li>
+      </template>
+      
+      <li v-else class="dropdown-item py-1 text-center text-muted border-0 no-results">
+        <em>No item found in Pantry</em>
       </li>
+
     </ul>
   </div>
 </template>
@@ -31,33 +39,37 @@
 <script setup>
 import { ref, computed } from 'vue';
 
-const emit = defineEmits(['selected']);
-const searchQuery = ref('');
-const showResults = ref(false);
-
-// Mock Pantry Data
-// change to firebase later
-const pantry = [
-  { name: 'Egg', qty: '12 PC' },
-  { name: 'Tomato', qty: '5 PC' },
-  { name: 'Rice', qty: '2 KG' },
-  { name: 'Onion', qty: '3 PC' },
-  { name: 'Milk', qty: '1 L' }
-];
-
-const filteredPantry = computed(() => {
-  if (!searchQuery.value) return [];
-  return pantry.filter(i => 
-    i.name.toLowerCase().includes(searchQuery.value.toLowerCase())
-  );
+// Define the inventory list passed from the parent RecipesPage
+const props = defineProps({
+  items: {
+    type: Array,
+    default: () => []
+  }
 });
 
+const emit = defineEmits(['selected']);
+const searchQuery = ref('');      // user's search input
+const showResults = ref(false);   // controls dropdown visibility
+
+// Computed: Filter items prop based on user's search input
+const filteredPantry = computed(() => {
+  if (!props.items || !searchQuery.value.trim()) return [];
+
+  const search = searchQuery.value.toLowerCase();
+
+  return props.items.filter(i => {
+    return i.name && i.name.toLowerCase().includes(search);
+  });
+});
+
+// Emits selected item to parent and clears search input
 const selectItem = (item) => {
   emit('selected', item);
   searchQuery.value = '';
   showResults.value = false;
 };
 
+// Closes results dropdown after a short delay when the input loses focus
 const handleBlur = () => {
   setTimeout(() => { showResults.value = false; }, 200);
 };

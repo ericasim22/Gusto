@@ -27,7 +27,7 @@
       <div class="col-lg-4 mt-lg-5 pt-lg-5">
         <div class="filter-card ingredient-box p-4 mt-4 mb-4 rounded-4 shadow-sm">
           <h5 class="fw-bold mb-3">Ingredient(s)</h5>
-          <SearchBar @selected="addIngredient" />
+          <SearchBar :items="pantryItems" @selected="addIngredient" />
           <ul class="list-unstyled mt-3 mb-1 overflow-auto" style="max-height: 200px;">
             <li v-for="(ing, index) in selectedIngredients" :key="index" class="d-flex justify-content-between mb-2">
               <span>• {{ ing.name }}</span>
@@ -66,18 +66,26 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+// Firebase imports
+import { db } from '../firebase';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import { collection, onSnapshot, doc, getDoc } from 'firebase/firestore';
+// components
 import PageTitle from '@/components/PageTitle.vue';
 import SearchBar from '@/components/SearchBar.vue';
 import DropdownCheckbox from '@/components/DropdownCheckbox.vue';
 import RecipeDetails from '@/components/TheRecipeDetails.vue';
 import DownloadPdf from '@/components/TheDownloadPdf.vue';
 
-// State
 const router = useRouter();
-const selectedIngredients = ref([]);
-const recipes = ref([]);
-const activeRecipe = ref(null);
-const showDownload = ref(false);
+const auth = getAuth();
+
+// Data state
+const pantryItems = ref([]);          // total inventory list
+const selectedIngredients = ref([]);  // ingredients chosen by user
+const recipes = ref([]);              // list of recipes returned
+const activeRecipe = ref(null);       // holds recipe json parse into Details modal
+const showDownload = ref(false);      // toggles visibility of Download modal
 
 // Filters State
 const selectedCuisines = ref([]);
@@ -85,18 +93,67 @@ const selectedDietary = ref([]);
 const selectedTime = ref([]);
 
 // Filter Options
-// should be auto-filled from user preferences
 const cuisines = ['Chinese', 'French', 'Malaysian', 'Mediterranean', 'Mexican', 'Indian', 'Italian', 'Japanese', 'Thai', 'Vietnamese'];
+// If this list is updated, it must also be updated in SettingsPage.vue
 const dietary = ['Halal', 'Vegetarian', 'Vegan', 'No Gluten', 'No Nuts', 'No Dairy', 'No Shellfish', 'No Soy'];
 const times = ['0–15', '15–30', '30–45', '45–60', '>60'];
 
+// Lifecycle Hook sets up a listener; collects user profile info and aggregates pantry batches into a single total per ItemName
+onMounted(() => {
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+
+      try {
+        const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
+        const profileSnap = await getDoc(profileRef);
+
+        if(profileSnap.exists()) {
+          const profileData = profileSnap.data()
+          if (profileData.dietaryPrefs) {
+            selectedDietary.value = profileData.dietaryPrefs;
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching user profile preferences: ", error)
+      }
+
+      const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
+
+      onSnapshot(pantryCollection, (snapshot) => {
+        const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+        const grouped = {};
+        rawItems.forEach(item => {
+          const name = item.itemName;
+          if (!grouped[name]) {
+            // We store the name and a running total of the quantity
+            grouped[name] = { 
+              name: name, 
+              totalQty: 0, 
+              unit: item.unit 
+            };
+          }
+          grouped[name].totalQty += parseInt(item.quantity || 0);
+        });
+
+        // Convert the object back to an array for the SearchBar
+        pantryItems.value = Object.values(grouped).map(item => ({
+          name: item.name,
+          qty: `${item.totalQty} ${item.unit}`
+        }));
+      });
+    }
+  });
+});
+
+// Adds an ingredient from the search bar to the selectedIngredients list
 const addIngredient = (item) => {
   if (!selectedIngredients.value.find(i => i.name === item.name)) {
     selectedIngredients.value.push(item);
   }
 };
 
-// dummy recipe data should be replaced with spoonacular json parsing
+// Simulates a backend call; currently uses dummy data which should be replaced with spoonacular
 const simulateSearch = () => {
   recipes.value = [
     { id: 1, name: 'Tomato Egg Rice', time: '15-30', ingredients: ['Egg', 'Tomato', 'Rice'] },
@@ -105,11 +162,13 @@ const simulateSearch = () => {
   ];
 };
 
+// Resets all modal visibility to false
 const closeAllModals = () => {
   activeRecipe.value = null;
   showDownload.value = false;
 };
 
+// Navigates user to MyPantry after confirming to cook
 const goToPantrySync = (recipe) => {
   console.log("Redirecting to Remove Items for recipe:", recipe.name);
   // later push to deleting items (not settled on this design)
@@ -117,16 +176,16 @@ const goToPantrySync = (recipe) => {
   router.push({ 
     name: 'pantry', 
     query: { 
-      msg: `Successfully cooked ${recipe.name}!`,
-      type: 'success'
+      showRemoveModal: 'true',
+      recipeData: JSON.stringify(recipe)
     } 
   });
 };
 
+// If either recipeDetail or downloadPDF active, disable scroll
 watch(
   [activeRecipe, showDownload], 
   ([newActive, newDownload]) => {
-    // If either recipeDetail or downloadPDF active, disable scroll
     if (newActive || newDownload) {
       document.body.style.overflow = 'hidden';
     } else {

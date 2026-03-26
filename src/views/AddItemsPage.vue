@@ -174,16 +174,6 @@ const saveToDatabase = async () => {
 <style lang="scss" scoped>
 @use "sass:color";
 
-/* Local color variables mapped from your project */
-$true-white: #FFFFFF;
-$light-beige: #F5F2E8;
-$tan: #F0EAD2;
-$light-green: #DDE5B6;
-$green: #ADC178;
-$clay: #6C584C;
-$blue: #338CF6;
-$black: #262626;
-
 .add-items-container {
   padding: 40px;
   max-width: 1200px;
@@ -283,7 +273,7 @@ $black: #262626;
 }
 
 .custom-table tbody tr:hover {
-  background-color: #fafafa;
+  background-color: color.adjust($white, $lightness: -2%);
 }
 
 .custom-table td {
@@ -292,8 +282,8 @@ $black: #262626;
 }
 
 .custom-input {
-  background-color: #f8f9fa; 
-  border: 1px solid #e9ecef;
+  background-color: $true-white; 
+  border: 1px solid $true-white;
   border-radius: 8px;
   padding: 10px;
   width: 100%;
