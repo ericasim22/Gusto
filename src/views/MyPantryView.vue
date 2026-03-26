@@ -53,7 +53,7 @@ import RemoveItem from '../components/RemoveItem.vue';
 import RemoveCookedItems from '../components/RemoveCookedItems.vue';
 import { db } from '../firebase';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
-import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, getDoc } from 'firebase/firestore';
+import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, getDoc, orderBy, query } from 'firebase/firestore';
 import { getDaysToExpiry, isExpired, isExpiringSoon } from '@/utils/dateToExpiry.js';
 
 const route = useRoute();
@@ -84,8 +84,10 @@ onMounted(() => {
       const userDetails = await getDoc(userDoc);
       const threshold = userDetails.data().expiryAlert;
       const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
+      const orderedPantryCollection = query(pantryCollection, orderBy("expiryDate", "asc"));
 
-      onSnapshot(pantryCollection, (snapshot) => {
+
+      onSnapshot(orderedPantryCollection, (snapshot) => {
         const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
         const grouped = {};
