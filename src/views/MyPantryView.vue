@@ -26,43 +26,23 @@
 import { ref, onMounted } from 'vue';
 import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
-import RemoveItem from '../components/RemoveItem.vue';
+import RemoveItem from '../components/RemoveItem.vue'; 
 import { db } from '../firebase';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
-import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp } from 'firebase/firestore';
+import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, getDoc } from 'firebase/firestore';
+import { getDaysToExpiry, isExpired, isExpiringSoon } from '@/utils/dateToExpiry.js';
 
-
-const getExpiryDetails = (expiryDateString) => {
-  if (!expiryDateString || expiryDateString === 'X') {
-    return { days: 'N/A', status: 'grey' };
-  }
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const expiry = new Date(expiryDateString);
-  expiry.setHours(0, 0, 0, 0);
-
-  const diffTime = expiry - today;
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  let statusColor = 'green';
-  if (diffDays <= 0) {
-    statusColor = 'red';    // Expired or expiring today
-  } else if (diffDays <= 3) {
-    statusColor = 'yellow'; // Expiring soon (1 to 3 days)
-  }
-
-  return { days: diffDays, status: statusColor };
-};
 
 // Initialise empty array
 const pantryItems = ref([]);
 const auth = getAuth();
 
 onMounted(() => {
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
     if (user) {
+      const userDoc = doc(db, "users", user.uid);
+      const userDetails = await getDoc(userDoc);
+      const threshold = userDetails.data().expiryAlert;
       const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
 
       onSnapshot(pantryCollection, (snapshot) => {
@@ -77,25 +57,36 @@ onAuthStateChanged(auth, (user) => {
             grouped[name] = { id: name, name: name, expanded: false, subItems: [] };
           }
 
+          const eDate = item.expiryDate.toDate();
+          const pDate = item.purchaseDate.toDate();
+          const expiryCountDown = getDaysToExpiry(eDate);
+          const expired = isExpired(eDate);
+          const isExpiring = isExpiringSoon(eDate, threshold);
+
           const formatLocal = (timestamp) => {
-          const d = timestamp.toDate();
-          const year = d.getFullYear();
-          const month = String(d.getMonth() + 1).padStart(2, '0');
-          const day = String(d.getDate()).padStart(2, '0');
-          return `${year}-${month}-${day}`;
+            const year = timestamp.getFullYear();
+            const month = String(timestamp.getMonth() + 1).padStart(2, '0');
+            const day = String(timestamp.getDate()).padStart(2, '0');
+            return `${day}-${month}-${year}`;
           };
 
-          const pDate = formatLocal(item.purchaseDate);
-          const eDate = formatLocal(item.expiryDate);
-          const { days, status } = getExpiryDetails(eDate);
+          let status = 'green';
+          if (expired) {
+            status = 'red';    
+          } else if (isExpiring) {
+            status = 'yellow'; 
+          }
+
+          const pDateFormatted = formatLocal(pDate);
+          const eDateFormatted = formatLocal(eDate);
 
           grouped[name].subItems.push({
             id: item.id, 
             qty: item.quantity,
             unit: item.unit,
-            purchase: pDate,
-            expiry: eDate,
-            days: days,
+            purchase: pDateFormatted,
+            expiry: eDateFormatted,
+            days: expiryCountDown,
             status: status,
             category: item.category 
           });
@@ -128,10 +119,10 @@ const handleSave = async (updatedItemData) => {
   try {
     const docRef = doc(db, `users/${user.uid}/pantryItems`, updatedItemData.id);
 
-    const [pYear, pMonth, pDay] = updatedItemData.purchase.split('-');
+    const [pDay, pMonth, pYear] = updatedItemData.purchase.split('-');
     const pDate = new Date(pYear, pMonth - 1, pDay);
     
-    const [eYear, eMonth, eDay] = updatedItemData.expiry.split('-');
+    const [eDay, eMonth, eYear] = updatedItemData.expiry.split('-');
     const eDate = new Date(eYear, eMonth - 1, eDay);
 
     await updateDoc(docRef, {

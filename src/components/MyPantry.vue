@@ -132,7 +132,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['open-edit', 'open-delete']);
-
 const emitEdit = (item) => emit('open-edit', item);
 const emitDelete = (item) => emit('open-delete', item);
 

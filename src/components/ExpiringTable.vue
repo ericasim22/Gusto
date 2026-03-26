@@ -71,10 +71,6 @@ export default {
         allDocuments.forEach((docs) => {
           let documentData = docs.data();
           let daysToExpiry = getDaysToExpiry(documentData.expiryDate.toDate());
-          //debug
-          console.log("Item:", documentData.itemName);
-          console.log("Expiry Date:", documentData.expiryDate);
-          console.log("days to expiry:", daysToExpiry)
           let expired = isExpired(documentData.expiryDate.toDate());
           let isExpiring = isExpiringSoon(documentData.expiryDate.toDate(), threshold);
           if (expired || isExpiring) {
