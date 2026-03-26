@@ -273,8 +273,6 @@ const displayedItems = computed(() => {
   padding: 1rem 1.5rem;
   text-align: center;
   
-  /* Critical: Ensure every column has a consistent min-height 
-     so rows don't "jump" when content is empty */
   & > div {
     min-height: 1.5rem; 
     display: flex;
@@ -285,7 +283,6 @@ const displayedItems = computed(() => {
   & > div:first-child {
     justify-content: flex-start;
     text-align: left;
-    /* Match the gap of flex-align so text starts at the same pixel */
     padding-left: 0; 
   }
 }
@@ -294,7 +291,6 @@ const displayedItems = computed(() => {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  /* Ensure the button doesn't shrink and shift the text */
   .icon-btn {
     flex-shrink: 0;
     width: 24px; 

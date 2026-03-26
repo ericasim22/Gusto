@@ -1,7 +1,6 @@
 <template>
   <div class="modal-overlay d-flex justify-content-center align-items-center" @click.self="$emit('close')">
     <div class="download-modal bg-white p-5 rounded-4 shadow-lg position-relative text-center">
-      
       <button 
         type="button" 
         class="btn-close position-absolute top-0 end-0 m-4" 
@@ -25,19 +24,19 @@
       </button>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-      <div v-if="showToast" class="toast show shadow border-0" role="alert">
-        <div 
-          class="toast-header text-white border-0" 
-          :class="isDownloading ? 'bg-brown' : 'bg-green'"
-        >
-          <strong class="me-auto text-white">Download {{ recipe.name }}</strong>
-          <button type="button" class="btn-close btn-close-white" @click="showToast = false"></button>
+    <Transition name="toast">
+      <div v-if="showToast" class="rect-toast shadow-lg">
+        <div class="toast-header" :class="{ 'bg-downloading': isDownloading }">
+          <div class="header-left">
+            <span class="party-icon">{{ isDownloading ? '📄' : '🎉' }}</span>
+            <strong>{{ isDownloading ? 'Downloading...' : 'Success!' }}</strong>
+          </div>
+          <button type="button" class="btn-close" @click="showToast = false"></button>
         </div>
         
-        <div class="toast-body bg-white rounded-bottom">
+        <div class="toast-body">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span>{{ downloadStatus }}</span>
+            <p>{{ downloadStatus }}</p>
             <div v-if="isDownloading" class="spinner-border spinner-border-sm text-secondary" role="status">
               <span class="visually-hidden">Loading...</span>
             </div>
@@ -52,7 +51,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -74,7 +73,7 @@ const downloadPdf = () => {
   showToast.value = true;
   isDownloading.value = true;
   progress.value = 0;
-  downloadStatus.value = 'Generating PDF...';
+  downloadStatus.value = `Generating ${props.recipe.name} PDF...`;
 
   const interval = setInterval(() => {
     progress.value += 20;
@@ -89,9 +88,7 @@ const downloadPdf = () => {
 };
 
 const handleCook = () => {
-  if (confirm("Confirm to cook and remove items from Your Pantry?")) {
-    emit('confirm-cook', props.recipe);
-  }
+  emit('confirm-cook', props.recipe);
 };
 </script>
 
@@ -146,22 +143,87 @@ const handleCook = () => {
   font-size: 1.5rem;
   border: none;
   &:hover { background-color: color.adjust($green, $lightness: -10%); }
+  &:active {
+    background-color: $light-green;
+  }
+  
 }
 
 /* Custom Toast */
-.bg-brown {
-    background-color: $brown !important;
-}
-.bg-green {
-    background-color: $green !important;
+.rect-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: $white; 
+  color: $black;
+  width: 350px;
+  border-radius: 12px;
+  z-index: 4000;
+  border: 2px solid $brown;
+  overflow: hidden;
+
+  .toast-header {
+    background-color: $green;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+    &.bg-downloading {
+      background-color: $brown;
+      strong { color: $white; }
+      .btn-close { filter: invert(1); }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    strong {
+      font-weight: 700;
+      font-size: 1rem;
+      color: $brown;
+    }
+  }
+
+  .toast-body {
+    padding: 1rem;
+    text-align: left;
+    
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.2;
+      color: $black;
+    }
+  }
+
+  .btn-close {
+    background-size: 0.8rem;
+    box-shadow: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    &:hover { opacity: 1; }
+  }
 }
 
 .progress-bar {
   transition: width 0.4s ease;
 }
 
-.toast {
-  border-radius: 12px;
-  overflow: hidden;
+/* Toast transition */
+.toast-enter-active, .toast-leave-active {
+  transition: all 0.4s ease-out;
+}
+.toast-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(100px);
 }
 </style>
