@@ -29,32 +29,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(item, index) in inventoryBatch" :key="index">
-            <td>
-              <input type="text" v-model="item.name" class="form-control custom-input" placeholder="e.g. Pork Ribs" />
-            </td>
-            <td>
-              <input type="number" v-model="item.quantity" class="form-control custom-input" min="1" placeholder="0" />
-            </td>
-            <td>
-              <select v-model="item.unit" class="form-select custom-input">
-                <option value="g">g</option>
-                <option value="ml">ml</option>
-                <option value="pc">pcs</option>
-              </select>
-            </td>
-            <td>
-              <input type="date" v-model="item.purchaseDate" class="form-control custom-input" />
-            </td>
-            <td>
-              <input type="date" v-model="item.expiryDate" class="form-control custom-input" />
-            </td>
-            <td class="action-cell">
-              <button @click="removeRow(index)" class="delete-btn" title="Remove Row">
-                🗑️
-              </button>
-            </td>
-          </tr>
+          <AddItemRow 
+            v-for="(item, index) in inventoryBatch" 
+            :key="index" 
+            :item="item" 
+            @remove="removeRow(index)" 
+          />
         </tbody>
       </table>
     </div>
@@ -72,11 +52,10 @@ import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import firebaseApp, { db } from '../firebase.js'; 
 import PageTitle from '../components/PageTitle.vue';
+import AddItemRow from '../components/AddItemRow.vue';
 
-// Initialize Firebase services
 const auth = getAuth(firebaseApp);
 
-// Helper to get today's date in YYYY-MM-DD format for default values
 const getTodayDate = () => {
   const d = new Date();
   const year = d.getFullYear();
@@ -85,7 +64,6 @@ const getTodayDate = () => {
   return `${year}-${month}-${day}`;
 };
 
-// Function to generate a fresh, empty row
 const createEmptyRow = () => ({
   name: '',
   quantity: '',
@@ -94,25 +72,20 @@ const createEmptyRow = () => ({
   expiryDate: ''
 });
 
-// State: The array holding all current rows
 const inventoryBatch = ref([createEmptyRow()]);
 
-// Add a new empty row to the table
 const addRow = () => {
   inventoryBatch.value.push(createEmptyRow());
 };
 
-// Remove a specific row (keeps at least one row visible)
 const removeRow = (index) => {
   if (inventoryBatch.value.length > 1) {
     inventoryBatch.value.splice(index, 1);
   } else {
-    // If it's the last row, just clear it instead of deleting it
     inventoryBatch.value[0] = createEmptyRow();
   }
 };
 
-// Validation: Ensure no fields are left blank before allowing 'Save'
 const isBatchValid = computed(() => {
   return inventoryBatch.value.every(item => 
     item.name.trim() !== '' &&
@@ -122,7 +95,6 @@ const isBatchValid = computed(() => {
   );
 });
 
-// Function to calculate days to expiry based on today
 const calculateDaysToExpiry = (expiryDateString) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -141,7 +113,6 @@ const saveToDatabase = async () => {
   }
 
   try {
-    
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
 
     for (const item of inventoryBatch.value) {
@@ -279,38 +250,6 @@ const saveToDatabase = async () => {
 .custom-table td {
   vertical-align: middle;
   padding: 0.75rem 1.5rem;
-}
-
-.custom-input {
-  background-color: $true-white; 
-  border: 1px solid $true-white;
-  border-radius: 8px;
-  padding: 10px;
-  width: 100%;
-  color: $black;
-  transition: background-color 0.2s, border 0.2s;
-}
-
-.custom-input:focus {
-  background-color: $true-white;
-  border: 1px solid rgba($black, 0.2);
-  outline: none;
-}
-
-.action-cell {
-  text-align: center;
-}
-
-.delete-btn {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.delete-btn:hover {
-  transform: scale(1.1);
 }
 
 .button-group {
