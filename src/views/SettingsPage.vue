@@ -8,41 +8,19 @@
     </div>
 
     <div class="two-col">
-      <div class="settings-section">
-        <h2 class="section-title">Account Details</h2>
-        <div class="avatar-wrap">
-          <div class="avatar">{{ avatarInitial }}</div>
-        </div>
-        <div class="label-input-wrap">
-          <label>Email</label>
-          <input type="text" :value="userEmail" disabled />
-        </div>
-        <a href="#" class="change-password-link" @click.prevent="handleChangePassword">Change Password</a>
-      </div>
-
-      <div class="settings-section">
-        <h2 class="section-title">Pantry Preferences</h2>
-        <div class="label-input-wrap">
-          <label>Expiry Notification (days)</label>
-          <input type="number" v-model="expiryDays" :disabled="!isEditing" min="1" max="30" @keydown="blockInvalidExpiryKeys" />
-        </div>
-        <div class="dietary-section">
-          <label class="dietary-heading">Dietary Preferences</label>
-          
-          <div class="dietary-grid">
-            <label v-for="pref in dietaryOptions" :key="pref" class="checkbox-label">
-              <input 
-                type="checkbox" 
-                :value="pref" 
-                v-model="selectedDietary" 
-                :disabled="!isEditing" 
-              />
-              <span :class="{ 'checked': selectedDietary.includes(pref) }">{{ pref }}</span>
-            </label>
-          </div>
-        </div>
-        <p class="save-msg" :class="{ 'save-msg-error': isSaveMsgError }" v-if="saveMsg">{{ saveMsg }}</p>
-      </div>
+      <AccountDetails
+        :userEmail="userEmail"
+        :avatarInitial="avatarInitial"
+        @change-password="handleChangePassword"
+      />
+      <PantryPreferences
+        v-model:expiryDays="expiryDays"
+        v-model:selectedDietary="selectedDietary"
+        :dietaryOptions="dietaryOptions"
+        :isEditing="isEditing"
+        :saveMsg="saveMsg"
+        :isSaveMsgError="isSaveMsgError"
+      />
     </div>
 
     <div class="logout-wrap">
@@ -58,6 +36,8 @@ import { getAuth, onAuthStateChanged, signOut, sendPasswordResetEmail } from 'fi
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import firebaseApp from '../firebase.js';
 import PageTitle from '../components/PageTitle.vue';
+import AccountDetails from '../components/AccountDetails.vue';
+import PantryPreferences from '../components/PantryPreferences.vue';
 
 // Initialize router and Firebase services
 const router = useRouter();
@@ -93,7 +73,6 @@ onMounted(() => {
         if (snap.exists()) {
           const data = snap.data();
           expiryDays.value = data.expiryDays ?? 3;
-          // Load dietaryPrefs as an array
           selectedDietary.value = data.dietaryPrefs || [];
         }
       } catch (error) {
@@ -112,12 +91,6 @@ const toggleEdit = async () => {
     isEditing.value = true;
     saveMsg.value = '';
   }
-};
-
-// Block all non-digit keys in the expiry input
-const blockInvalidExpiryKeys = (e) => {
-  const allowed = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
-  if (!allowed.includes(e.key) && !/^\d$/.test(e.key)) e.preventDefault();
 };
 
 // Save dietary prefs and expiry days to Firestore
@@ -207,122 +180,6 @@ const handleSignOut = () => {
   gap: 2rem;
 }
 
-.settings-section {
-  flex: 1;
-  background-color: $tan;
-  border-radius: 20px;
-  padding: 1.75rem 2rem;
-}
-
-.section-title {
-  color: $brown;
-  font-weight: bold;
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-}
-
-.avatar-wrap {
-  display: flex;
-  justify-content: center;
-  margin: 0.5rem 0 1rem 0;
-}
-
-.avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background-color: $gusto-green;
-  color: $true-white;
-  font-size: 2rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.label-input-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin-bottom: 1rem;
-}
-
-.label-input-wrap label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: $brown;
-}
-
-.label-input-wrap input {
-  height: 2.4em;
-  font-size: 1rem;
-  border-radius: 25px;
-  border: solid 1px $dark-grey;
-  padding: 0 0.8rem;
-  background-color: $white;
-}
-
-.label-input-wrap input:disabled {
-  background-color: $white;
-  color: $dark-grey;
-}
-
-
-.label-input-wrap input:hover {
-  box-shadow: 0.1em 0.1em $dark-grey;
-}
-
-.change-password-link {
-  color: $blue;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: underline;
-}
-
-.dietary-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.dietary-heading {
-  font-size: 1rem;
-  font-weight: 600;
-  color: $brown;
-}
-
-.checkbox-label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  font-size: 1rem;
-  color: $clay;
-}
-
-.checkbox-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: $green;
-  cursor: pointer;
-}
-
-.checkbox-label span.checked {
-  font-weight: 600;
-  color: color.adjust($gusto-green, $lightness: -5%);
-}
-
-
-.save-msg {
-  color: $gusto-green;
-  &.save-msg-error {
-    color: $red;
-  }
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin: 0.5rem  0 0 0;
-}
-
 .logout-wrap {
   display: flex;
   justify-content: flex-end;
@@ -334,7 +191,7 @@ const handleSignOut = () => {
   color: $black;
   border: none;
   border-radius: 25px;
-  padding: 0.5rem  1.5rem;
+  padding: 0.5rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
