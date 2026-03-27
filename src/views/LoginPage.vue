@@ -32,7 +32,7 @@
 <script setup>
   import { ref } from "vue";
   import { useRouter } from "vue-router";
-  import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+  import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence } from "firebase/auth";
 
   const email = ref("");
   const password = ref("");
@@ -41,14 +41,16 @@
   // link var to html component
   const errorMsg = ref("");
 
-  const login = () => {
+  const login = async () => {
     errorMsg.value = ""
     const auth = getAuth();
+
+    await setPersistence(auth, browserSessionPersistence);
 
     // sign in with email and password,
     // if inputs by user is correct, route them to <home>,
     // else reflect errorMsg based on errors provided by firebase auth
-    signInWithEmailAndPassword(auth, email.value, password.value)
+    await signInWithEmailAndPassword(auth, email.value, password.value)
       .then((data) => {
         console.log("Successfully Logged In!");
         router.push("/");
