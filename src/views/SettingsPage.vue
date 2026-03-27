@@ -33,7 +33,7 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { getAuth, onAuthStateChanged, signOut, sendPasswordResetEmail } from 'firebase/auth';
-import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import firebaseApp from '../firebase.js';
 import PageTitle from '../components/PageTitle.vue';
 import AccountDetails from '../components/AccountDetails.vue';
@@ -68,12 +68,15 @@ onMounted(() => {
       currentUid = user.uid;
       userEmail.value = user.email;
       try {
+        const userRef = doc(db, 'users', user.uid);
+        const userSnap = await getDoc(userRef);
+        if (userSnap.exists()) {
+          expiryDays.value = userSnap.data().expiryAlert ?? 3;
+        }
         const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
         const snap = await getDoc(profileRef);
         if (snap.exists()) {
-          const data = snap.data();
-          expiryDays.value = data.expiryDays ?? 3;
-          selectedDietary.value = data.dietaryPrefs || [];
+          selectedDietary.value = snap.data().dietaryPrefs || [];
         }
       } catch (error) {
         console.error('Error loading profile:', error);
@@ -103,15 +106,10 @@ const saveProfile = async () => {
     return false;
   }
   try {
+    const userRef = doc(db, 'users', currentUid);
+    await updateDoc(userRef, { expiryAlert: expiryDays.value });
     const profileRef = doc(db, 'users', currentUid, 'profile', 'data');
-    await setDoc(
-      profileRef,
-      {
-        expiryDays: expiryDays.value,
-        dietaryPrefs: selectedDietary.value,
-      },
-      { merge: true }
-    );
+    await setDoc(profileRef, { dietaryPrefs: selectedDietary.value }, { merge: true });
     saveMsg.value = 'Saved!';
     setTimeout(() => { saveMsg.value = ''; }, 2000);
     return true;
