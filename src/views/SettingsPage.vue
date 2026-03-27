@@ -24,7 +24,7 @@
         <h2 class="section-title">Pantry Preferences</h2>
         <div class="label-input-wrap">
           <label>Expiry Notification (days)</label>
-          <input type="number" v-model="expiryDays" :disabled="!isEditing" min="1" max="30" />
+          <input type="number" v-model="expiryDays" :disabled="!isEditing" min="1" max="30" @keydown="blockInvalidExpiryKeys" />
         </div>
         <div class="dietary-section">
           <label class="dietary-heading">Dietary Preferences</label>
@@ -41,7 +41,7 @@
             </label>
           </div>
         </div>
-        <p class="save-msg" v-if="saveMsg">{{ saveMsg }}</p>
+        <p class="save-msg" :class="{ 'save-msg-error': isSaveMsgError }" v-if="saveMsg">{{ saveMsg }}</p>
       </div>
     </div>
 
@@ -69,6 +69,7 @@ const userEmail = ref('');
 const expiryDays = ref(3);
 const isEditing = ref(false);
 const saveMsg = ref('');
+const isSaveMsgError = ref(false);
 let currentUid = null;
 
 // If this list is updated, it must also be updated in RecipesPage.vue
@@ -113,9 +114,21 @@ const toggleEdit = async () => {
   }
 };
 
+// Block all non-digit keys in the expiry input
+const blockInvalidExpiryKeys = (e) => {
+  const allowed = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+  if (!allowed.includes(e.key) && !/^\d$/.test(e.key)) e.preventDefault();
+};
+
 // Save dietary prefs and expiry days to Firestore
 const saveProfile = async () => {
   if (!currentUid) return false;
+  if (Number(expiryDays.value) === 0) {
+    isSaveMsgError.value = true;
+    saveMsg.value = 'Expiry days cannot be 0.';
+    setTimeout(() => { saveMsg.value = ''; isSaveMsgError.value = false; }, 2000);
+    return false;
+  }
   try {
     const profileRef = doc(db, 'users', currentUid, 'profile', 'data');
     await setDoc(
@@ -302,6 +315,9 @@ const handleSignOut = () => {
 
 .save-msg {
   color: $gusto-green;
+  &.save-msg-error {
+    color: $red;
+  }
   font-weight: 600;
   font-size: 0.95rem;
   margin: 0.5rem  0 0 0;
