@@ -124,6 +124,7 @@ onMounted(() => {
 
           grouped[name].subItems.push({
             id: item.id, 
+            name: name,
             qty: item.quantity,
             unit: item.unit,
             purchase: pDateFormatted,
