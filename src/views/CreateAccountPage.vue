@@ -26,9 +26,9 @@
             <div class="back-to-login">
               <RouterLink to="/login">Back to Login</RouterLink>
             </div>
-            <p class="errorMsg" v-if="errorMsg">{{ errorMsg }}</p>
+            <p class="error-msg" v-if="errorMsg">{{ errorMsg }}</p>
             <div class="d-grid gap-2 col-6 mx-auto">
-                <button id="saveButton" class="btn" type="submit" :disabled="!email || !password || !confirmPassword">Sign Up</button>
+                <button id="sign-up-button" class="btn" type="submit" :disabled="!email || !password || !confirmPassword">Sign Up</button>
             </div>
         </form>
       </div>
@@ -170,6 +170,7 @@
 }
 
 input:hover {
+  transition: box-shadow 0.2s;
   box-shadow: 0.1em 0.1em $dark-grey;
 }
 
@@ -178,26 +179,27 @@ input:hover {
   text-align: right;
 }
 
-#saveButton {
+#sign-up-button {
   background-color: $green;
   color: $black;
   font-size: 1.5em;
   font-weight: bold;
   border-radius: 30px 30px;
   margin-top: 1.25em;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: color.adjust($green, $lightness: -10%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    border: 0;
+    cursor: not-allowed;
+  }
 }
 
-#saveButton:hover {
-  background-color: color.adjust($green, $lightness: -10%);
-}
-
-#saveButton:disabled {
-  opacity: 0.5;
-  border: 0;
-  cursor: not-allowed;
-}
-
-.errorMsg {
+.error-msg {
   width: 100%;
   font-size: 1em;
   margin-bottom: -1.5em;

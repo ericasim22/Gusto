@@ -126,15 +126,18 @@ const handleCook = () => {
   color: $brown;
   font-size: 1.5rem;
   border: none;
+  transition: background-color 0.2s;
+  
   &:disabled {
     background-color: $dark-grey;
     color: $black;
     opacity: 0.8;
     cursor: not-allowed;
-    }
+  }
+
   &:hover:not(:disabled) {
     background-color: color.adjust($orange, $lightness: -10%);
-    }
+  }
 }
 
 .btn-cook {
@@ -142,11 +145,10 @@ const handleCook = () => {
   color: $brown;
   font-size: 1.5rem;
   border: none;
+  transition: background-color 0.2s;
+
   &:hover { background-color: color.adjust($green, $lightness: -10%); }
-  &:active {
-    background-color: $light-green;
-  }
-  
+  &:active { background-color: $light-green; }
 }
 
 /* Custom Toast */

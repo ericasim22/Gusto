@@ -7,7 +7,7 @@
         <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
       </div>
       
-      <button class="btn scan-btn">
+      <button class="scan-btn">
         <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
           <circle cx="12" cy="13" r="4"></circle>
@@ -189,12 +189,12 @@ const saveToDatabase = async () => {
 
 .description {
   font-size: 1.2rem;
-  color: #555;
+  color: $brown;
   margin-bottom: 0; 
 }
 
 .scan-btn {
-  background-color: rgba($blue, 0.15);
+  background-color: $light-blue;
   color: $black;
   font-weight: 600;
   border-radius: 20px;
@@ -206,6 +206,9 @@ const saveToDatabase = async () => {
   cursor: pointer;
   font-size: 1rem;
   margin-left: 20px;
+  transition: background-color 0.2s;
+  
+  &:hover { background-color: color.adjust($light-blue, $lightness: -10%); }
 }
 
 .camera-icon {
@@ -217,7 +220,7 @@ const saveToDatabase = async () => {
   border-radius: 8px;
   overflow: hidden; 
   margin-bottom: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+  box-shadow: 0 4px 6px color.adjust($black, $lightness: 77.5%);
 }
 
 .custom-table {
@@ -266,10 +269,8 @@ const saveToDatabase = async () => {
   border-radius: 8px;
   padding: 10px 20px;
   transition: background-color 0.2s;
-}
 
-.add-row-btn:hover {
-  background-color: color.adjust($tan, $lightness: -5%);
+  &:hover { background-color: color.adjust($tan, $lightness: -10%); }
 }
 
 .save-btn {
@@ -280,15 +281,14 @@ const saveToDatabase = async () => {
   border-radius: 8px;
   padding: 10px 30px;
   transition: background-color 0.2s;
+
+  &:disabled {
+    background-color: $light-green;
+    color: rgba($black, 0.5);
+    cursor: not-allowed;
+  }
+  
+  &:hover:not(:disabled) { background-color: color.adjust($green, $lightness: -10%); }
 }
 
-.save-btn:hover:not(:disabled) {
-  background-color: color.adjust($green, $lightness: -5%);
-}
-
-.save-btn:disabled {
-  background-color: $light-green;
-  color: rgba($black, 0.5);
-  cursor: not-allowed;
-}
 </style>

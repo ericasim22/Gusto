@@ -9,19 +9,23 @@
         <p>New User? <RouterLink to="/signup">Create an account!</RouterLink> </p>
       </div>
       <div id="login-fields">
-        <form @submit.prevent="login" id="userform">
-            <div class="labelInputWrap">
+        <form id="userform">
+            <div class="label-input-wrap">
                 <label for="">Email</label>
                 <input type="text" id="email" v-model="email" placeholder="">
             </div>
-            
-            <div class="labelInputWrap">
+            <div class="label-input-wrap">
                 <label for="">Password</label>
                 <input type="password" id="password" v-model="password" placeholder="">
             </div>
-            <p class="errorMsg" v-if="errorMsg">{{ errorMsg }}</p>
-            <div class="d-grid gap-2 col-6 mx-auto">
-                <button id="saveButton" class="btn" type="submit" :disabled="!email || !password">Login</button>
+            <p class="error-msg" v-if="errorMsg">{{ errorMsg }}</p>
+            <div class="button-container">
+              <div class="d-grid gap-2 col-6 mx-auto">
+                <button id="sign-in-button" @click="login" class="btn" type="button" :disabled="!email || !password">Login</button>
+              </div>
+              <div class="d-grid gap-2 col-6 mx-auto">
+                  <button id="sign-in-button" @click="signInWithGoogle" class="btn" type="button">Sign In with Google</button>
+              </div>
             </div>
         </form>
       </div>
@@ -32,7 +36,7 @@
 <script setup>
   import { ref } from "vue";
   import { useRouter } from "vue-router";
-  import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence } from "firebase/auth";
+  import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
   const email = ref("");
   const password = ref("");
@@ -69,6 +73,35 @@
             break;
         }
       })
+  }
+
+  const signInWithGoogle = async () => {
+    errorMsg.value = ""
+    const auth = getAuth();
+    const provider = new GoogleAuthProvider();
+
+    await signInWithPopup(auth, provider)
+      .then((data) => {
+        console.log("Successfully Logged In!");
+        router.push("/");
+      })
+      .catch((error) => {
+        switch (error.code) {
+          case "auth/popup-closed-by-user":
+            errorMsg.value = "Google sign-in popup was closed.";
+            break;
+          case "auth/popup-blocked":
+            errorMsg.value = "Popup was blocked by the browser.";
+            break;
+          case "auth/cancelled-popup-request":
+            errorMsg.value = "Only one popup request is allowed at a time.";
+            break;
+          default:
+            errorMsg.value = "Google sign-in failed.";
+            break;
+        }
+      })
+      
   }
 </script>
 
@@ -115,13 +148,13 @@
   margin-top: 15px;
 }
 
-.labelInputWrap {
+.label-input-wrap {
   display: flex;
   align-items: center;
   margin-bottom: 1.5em;
 }
 
-.labelInputWrap label {
+.label-input-wrap label {
   width: 100px;
   font-size: 1.25em;
   font-weight: bold;
@@ -130,7 +163,7 @@
   margin-right: 1rem;
 }
 
-.labelInputWrap input {
+.label-input-wrap input {
   width: 20em;
   max-width: 400px;
   height: 2.5em;
@@ -142,29 +175,34 @@
 }
 
 input:hover {
+  transition: box-shadow 0.2s;
   box-shadow: 0.1em 0.1em $dark-grey;
 }
 
-#saveButton {
+.button-container {
+  display: flex;
+  gap: 1em;
+}
+
+#sign-in-button {
   background-color: $green;
   color: $black;
   font-size: 1.5em;
   font-weight: bold;
   border-radius: 30px 30px;
   margin-top: 1.25em;
+  transition: background-color 0.2s;
+
+  &:hover { background-color: color.adjust($green, $lightness: -10%); }
+
+  &:disabled {
+    opacity: 0.5;
+    border: 0;
+    cursor: not-allowed;
+  }
 }
 
-#saveButton:hover {
-  background-color: color.adjust($green, $lightness: -10%);
-}
-
-#saveButton:disabled {
-  opacity: 0.5;
-  border: 0;
-  cursor: not-allowed;
-}
-
-.errorMsg {
+.error-msg {
   width: 100%;
   font-size: 1em;
   margin-bottom: -1.5em;

@@ -22,7 +22,7 @@
             <select class="pill-input unit-input" v-model="formData.unit">
               <option value="ml">ml</option>
               <option value="g">g</option>
-              <option value="pcs">pcs</option>
+              <option value="pc">pc</option>
             </select>
           </div>
           <div>
@@ -32,7 +32,7 @@
             <input type="date" class="pill-input" v-model="formData.expiry" />
           </div>
           <div class="days-display">
-            <div class="pill-input disabled">{{ formData.days }}</div>
+            <div class="pill-input-disabled">{{ formData.days }}</div>
           </div>
         </div>
       </div>
@@ -112,6 +112,7 @@ watch(
     Object.assign(formData, {
       ...newVal,
       name: newVal.name || '',
+      unit: newVal.unit || '',
       purchase: dateReformat(newVal.purchase),
       expiry: dateReformat(newVal.expiry)
     });
@@ -129,10 +130,12 @@ function handleSave() {
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
+
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba($black, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,15 +147,14 @@ function handleSave() {
   background: $true-white;
   border: 6px solid $clay;
   border-radius: 24px;
-  padding: 2rem 3rem;
-  width: 90%;
-  max-width: 900px;
+  padding: 2em 3em;
+  max-width: 1000px;
 }
 
 .modal-title {
   color: $clay;
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: bold;
   margin-top: 0;
   margin-bottom: 1.5rem;
   border-bottom: solid 3px $brown;
@@ -164,44 +166,59 @@ function handleSave() {
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 1.5fr 1.5fr 1.5fr 1.5fr 1fr;
-  gap: 1rem;
+  grid-template-columns: 1.5fr 1.5fr 1.5fr 1.5fr 1.5fr;
+  gap: 1em;
   align-items: center;
   text-align: center;
 }
 
 .form-header {
   background-color: $green;
-  padding: 1rem;
-  font-weight: 700;
+  padding: 1em 1.5em 1em 1.5em;
+  font-weight: bold;
   color: $black;
+  border-radius: 24px 24px 0 0;
 }
 
 .form-row {
-  padding: 1.5rem 0;
-  border-bottom: solid 2px $grey; 
+  padding: 1.5rem;
+  border-radius: 0 0 24px 24px;
+  border-bottom: solid 2px $dark-grey; 
 }
 
 .pill-input {
   width: 100%;
-  background-color: white;
+  background-color: $white;
   border: 2px solid $dark-grey;
   border-radius: 20px;
   padding: 0.5rem;
   font-family: 'Inter', sans-serif;
   text-align: center;
   box-sizing: border-box;
-  
-  &.disabled {
-    background-color: $light-beige;
-    border-color: transparent;
-    color: $black;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: color.adjust($white, $lightness: -2.5%);
+    box-shadow: 0.1em 0.1em $dark-grey;
   }
+}
+
+.pill-input-disabled {
+  width: 100%;
+  background-color: $light-beige;
+  border: 2px solid $dark-grey;
+  border-radius: 20px;
+  border-color: transparent;
+  padding: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .qty-group {
   display: flex;
   gap: 0.5rem;
+  justify-content: center;
   
   .qty-input { width: 5.5em; }
   .unit-input { width: 3.5em; }
@@ -215,15 +232,17 @@ function handleSave() {
 }
 
 .btn-cancel {
-  background-color: $dark-grey;
+  background-color: $yellow;
   color: $black;
   border: none;
   border-radius: 20px;
   padding: 0.75rem 2rem;
   font-weight: 700;
   cursor: pointer;
-}
+  transition: background-color 0.2s;
 
+  &:hover { background-color: color.adjust($yellow, $lightness: -10%); }
+}
 
 .btn-save {
   background-color: $green;
@@ -233,6 +252,9 @@ function handleSave() {
   padding: 0.75rem 2.5rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover { background-color: color.adjust($green, $lightness: -10%); }
 }
 
 </style>
