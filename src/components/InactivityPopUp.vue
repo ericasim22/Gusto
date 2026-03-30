@@ -3,13 +3,9 @@
     <div class="popup-box">
       <h2 class="popup-title">Session Timeout Warning</h2>
       <p class="popup-text">
-        You have been inactive for a while. You will be logged out in {{ countdown }} minutes.
+        You have been inactive. Your session will close in <strong>{{ countdown }} minute{{ countdown === 1 ? '' : 's' }}</strong>.
       </p>
-
-      <div class="popup-buttons">
-        <button class="stay-btn" @click="$emit('stay')">Stay Logged In</button>
-        <button class="logout-btn" @click="$emit('logout')">Log Out Now</button>
-      </div>
+      <p class="popup-hint">Move your mouse or press any key to stay logged in.</p>
     </div>
   </div>
 </template>
@@ -19,10 +15,55 @@ export default {
     name:"InactivityPopup",
     props:{
         countdown: Number
-    },
-    emits: ['stay', 'logout']
+    }
 }
 </script>
+
+<style scoped lang="scss">
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background-color: $tan;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 3px solid $clay;
+}
+
+.popup-title {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: $clay;
+}
+
+.popup-text {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  color: $brown;
+}
+
+.popup-hint {
+  font-size: 0.85rem;
+  color: $terracotta;
+  font-style: italic;
+}
+</style>
+
 
 <style scoped lang="scss">
 .popup-overlay {
