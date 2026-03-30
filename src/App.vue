@@ -20,8 +20,8 @@ import InactivityPopUp from './components/InactivityPopUp.vue';
 
 const activityEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
 
-const warningDuration = 1 * 60 * 1000;   // set 59 to 25
-const timeoutDuration = 2 * 60 * 1000;   // set first 60 to 30
+const warningDuration = 59 * 60 * 1000;   // set 59 to 25
+const timeoutDuration = 60 * 60 * 1000;   // set first 60 to 30
 export default{
   name: 'App',
   components: {NavBar, InactivityPopUp},
@@ -103,11 +103,6 @@ export default{
   }
 }
 }
-
-
-
-
-
 </script>
 
 <style scoped>
