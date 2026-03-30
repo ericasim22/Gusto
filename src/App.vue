@@ -20,13 +20,9 @@ import InactivityPopUp from './components/InactivityPopUp.vue';
 import { getAuth, signOut, onAuthStateChanged } from 'firebase/auth';
 
 const activityEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
-
 const warningDuration = 59 * 60 * 1000;   // set 59 to 25
 const timeoutDuration = 60 * 60 * 1000;   // set first 60 to 30
-<<<<<<< HEAD
-=======
 const warningToLogoutDuration = timeoutDuration - warningDuration;
->>>>>>> 7b95ea9
 export default{
   name: 'App',
   components: {NavBar, InactivityPopUp},
