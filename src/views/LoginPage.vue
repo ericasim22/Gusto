@@ -36,11 +36,7 @@
 <script setup>
   import { ref } from "vue";
   import { useRouter } from "vue-router";
-<<<<<<< HEAD
-  import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
-=======
-  import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
->>>>>>> 7e5571b24a5b62084f19a98ed6329c4c1c9191bf
+  import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
   const email = ref("");
   const password = ref("");
