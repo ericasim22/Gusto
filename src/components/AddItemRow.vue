@@ -10,7 +10,7 @@
       <select v-model="item.unit" class="form-select custom-input">
         <option value="g">g</option>
         <option value="ml">ml</option>
-        <option value="pc">pcs</option>
+        <option value="pc">pc</option>
       </select>
     </td>
     <td>
@@ -20,8 +20,11 @@
       <input type="date" v-model="item.expiryDate" class="form-control custom-input" />
     </td>
     <td class="action-cell">
-      <button @click="$emit('remove')" class="delete-btn" title="Remove Row">
-        🗑️
+      <button @click="$emit('remove')" class="icon-btn delete-btn" title="Remove Row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
       </button>
     </td>
   </tr>
@@ -39,10 +42,11 @@ defineEmits(['remove']);
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 
 .custom-input {
-  background-color: #ffffff; 
-  border: 1px solid #ffffff;
+  background-color: $white; 
+  border: 1px solid $white;
   border-radius: 8px;
   padding: 10px;
   width: 100%;
@@ -51,13 +55,26 @@ defineEmits(['remove']);
 }
 
 .custom-input:focus {
-  background-color: #ffffff;
+  background-color: $white;
   border: 1px solid rgba(38, 38, 38, 0.2);
   outline: none;
 }
 
 .action-cell {
   text-align: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: $dark-grey;
+  
+  &:hover { color: $black; }
 }
 
 .delete-btn {

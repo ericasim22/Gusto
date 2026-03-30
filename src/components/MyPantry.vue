@@ -256,7 +256,7 @@ const displayedItems = computed(() => {
   gap: 0.5rem;
   font-size: 1rem;
   
-  &.blue-tint { background-color: rgba($blue, 0.15); color: $black; }
+  &.blue-tint { background-color: $light-blue; color: $black; }
   &.green-tint { background-color: $tan; color: $black; }
 }
 
@@ -312,7 +312,7 @@ const displayedItems = computed(() => {
   cursor: pointer;
   transition: background-color 0.2s;
   
-  &:hover { background-color: color.adjust($light-green, $lightness: -5%); }
+  &:hover { background-color: color.adjust($light-green, $lightness: -10%); }
 }
 
 .child-rows-container {
@@ -323,8 +323,15 @@ const displayedItems = computed(() => {
   border-bottom: 1px solid $true-white;
 }
 
-.font-bold { font-weight: 700; }
-.flex-align { display: flex; align-items: center; gap: 0.75rem; }
+.font-bold {
+  font-weight: 700;
+}
+
+.flex-align {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
 
 .status-dot {
   display: inline-block;

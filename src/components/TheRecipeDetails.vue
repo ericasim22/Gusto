@@ -96,7 +96,7 @@ defineEmits(['close']);
   border: none;
   font-size: 1.4rem;
   font-weight: bold;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background-color: color.adjust($green, $lightness: -10%);
