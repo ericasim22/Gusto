@@ -14,9 +14,13 @@
           <div v-for="recipe in recipes" :key="recipe.id" class="recipe-card mb-3 p-4 rounded-3 shadow-sm d-flex align-items-center">
             <div class="col-4 fw-bold">{{ recipe.name }}</div>
             <div class="col-3 text-center">{{ recipe.time }}</div>
-            <div class="col-4 text-right p-3">{{ recipe.ingredients.join(', ') }}</div>
+
+            <div class="col-4 text-right p-3">
+              {{ recipe.displayIngredients.join(', ') }}
+              <span v-if="recipe.fullData.ingredients.length > 5" class="text-muted">...</span>
+            </div>
             <div class="col-1 text-end">
-              <button class="btn btn-link p-0" @click="activeRecipe = recipe">
+              <button class="btn btn-link p-0" @click="selectRecipe(recipe)">
                 <i class="bi bi-chevron-right fs-4 text-dark fw-bold"></i>
               </button>
             </div>
@@ -40,7 +44,7 @@
         <DropdownCheckbox title="Dietary Restriction(s)" :options="dietary" v-model="selectedDietary" />
         <DropdownCheckbox title="Time (mins)" :options="times" v-model="selectedTime" :is-single="true" />
 
-        <button class="btn btn-carrot w-100 mt-1" @click="simulateSearch">
+        <button class="btn btn-carrot w-100 mt-1" @click="handleRecipeSearch">
           Search Recipe!
         </button>
       </div>
@@ -86,6 +90,80 @@ const selectedIngredients = ref([]);  // ingredients chosen by user
 const recipes = ref([]);              // list of recipes returned
 const activeRecipe = ref(null);       // holds recipe json parse into Details modal
 const showDownload = ref(false);      // toggles visibility of Download modal
+
+// PLACEHOLDER tomato egg rice response
+const raw_tomato_egg_rice_data = {
+  "results": [
+    {
+      "id": 101,
+      "title": "Tomato Egg Rice",
+      "readyInMinutes": 20,
+      "cuisines": ["Chinese", "Asian"],
+      "extendedIngredients": [
+        {
+          "name": "eggs",
+          "amount": 3,
+          "measures": { "metric": { "amount": 3, "unitShort": "pc" } }
+        },
+        {
+          "name": "tomato",
+          "amount": 2,
+          "measures": { "metric": { "amount": 2, "unitShort": "pc" } }
+        },
+        {
+          "name": "white rice",
+          "amount": 1,
+          "measures": { "metric": { "amount": 150, "unitShort": "g" } }
+        },
+        {
+          "name": "scallions",
+          "amount": 1,
+          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
+        }
+      ],
+      "analyzedInstructions": [
+        {
+          "steps": [
+            { "number": 1, "step": "Cut the tomatoes into small wedges" },
+            { "number": 2, "step": "Finely chop the scallions." },
+            { "number": 3, "step": "Crack the eggs in a bowl with a pinch of salt and beat for a minute." },
+            { "number": 4, "step": "Heat oil in a wok and scramble the eggs until just set, then set aside." },
+            { "number": 5, "step": "Sauté chopped tomatoes until they soften and release juices." },
+            { "number": 6, "step": "Add the eggs back in and serve over steamed white rice." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "title": "Breakfast Sandwich",
+      "readyInMinutes": 10,
+      "cuisines": ["American"],
+      "extendedIngredients": [
+        {
+          "name": "bread",
+          "amount": 2,
+          "measures": { "metric": { "amount": 2, "unitShort": "slices" } }
+        },
+        {
+          "name": "egg",
+          "amount": 1,
+          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
+        }
+      ],
+      "analyzedInstructions": [
+        {
+          "steps": [
+            { "number": 1, "step": "Toast the bread slices until golden brown." },
+            { "number": 2, "step": "Fry the egg to your preference and place it between the toast." }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalResults": 2
+};
+
 
 // Filters State
 const selectedCuisines = ref([]);
@@ -153,15 +231,6 @@ const addIngredient = (item) => {
   }
 };
 
-// Simulates a backend call; currently uses dummy data which should be replaced with spoonacular
-const simulateSearch = () => {
-  recipes.value = [
-    { id: 1, name: 'Tomato Egg Rice', time: '15-30', ingredients: ['Egg', 'Tomato', 'Rice'] },
-    { id: 2, name: 'Shakshuka', time: '15-30', ingredients: ['Egg', 'Tomato', 'Onion'] },
-    { id: 3, name: 'Breakfast Sandwich', time: '0-15', ingredients: ['Egg', 'Tomato', 'Bread'] }
-  ];
-};
-
 // Resets all modal visibility to false
 const closeAllModals = () => {
   activeRecipe.value = null;
@@ -194,6 +263,72 @@ watch(
   }, 
   { immediate: true }
 );
+
+// query 3 recipes, parse, cache
+const handleRecipeSearch = async () => {
+  try {
+    // Query Spoonacular for 3 recipes (Logic to be implemented)
+    // Endpoint: endpoint
+    // Params: params
+    // const response = await fetch(endpoint);
+    // const rawData = await response.json();
+
+    // CURRENTLY USING PLACEHOLDER tomato_egg_rice_data to simulate a successful API response
+    // PLEASE INFORM GC IF THE RESPONSE SCHEMA DIFFERS FROM THE DUMMY'S SCHEMA and provide the actual schema
+    // THE PLACEHOLDER IS DECLARED AS A CONST ABOVE WITH THE OTHER CONSTANTS
+    const rawData = raw_tomato_egg_rice_data
+    const rawResults = rawData.results || [];
+
+    // Parse and cache each recipe
+    recipes.value = rawResults.map(raw => {
+      const fullParsed = parseSpoonacularResponse(raw);
+
+      return {
+        id: raw.id,
+        name: fullParsed.name,
+        time: fullParsed.time_mins,
+        displayIngredients: fullParsed.ingredients.slice(0, 5).map(i => i.name),
+        
+        // Full data cache (passed to modals)
+        fullData: fullParsed
+      };
+    });
+
+    console.log(`DEBUG [RecipesPage]: Cached ${recipes.value.length} recipes.`);
+  } catch (error) {
+    console.error("Error fetching recipe details:", error);
+  }
+};
+
+// Set active recipe using cached recipe data 
+const selectRecipe = (recipe) => {
+  activeRecipe.value = recipe.fullData;
+  console.log("DEBUG [RecipesPage]: Recipe Details opened for:", activeRecipe.value.name);
+};
+
+// transform spoonacular API response to a simpler format for downstream modals
+const parseSpoonacularResponse = (recipe) => {
+  if (!recipe) return null;
+
+  return {
+    name: recipe.title || "Untitled Recipe",
+
+    cuisine: recipe.cuisines?.length > 0 
+      ? recipe.cuisines.join(', ') 
+      : "Fusion / International",
+
+    time_mins: recipe.readyInMinutes || 0,
+    
+    ingredients: (recipe.extendedIngredients || []).map(ing => ({
+      name: ing.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+      amount: ing.measures?.metric?.amount || ing.amount,
+      unit: ing.measures?.metric?.unitShort || ing.unit || 'pc'
+    })),
+
+    steps: recipe.analyzedInstructions?.[0]?.steps?.map(s => s.step) || []
+  };
+};
+
 </script>
 
 <style lang="scss" scoped>

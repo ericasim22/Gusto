@@ -12,23 +12,28 @@
       
       <div class="modal-scroll-area overflow-auto pe-3" style="max-height: 55vh;">
         <div class="recipe-meta mb-2">
-          <p class="mb-1"><strong>Cuisine:</strong> Chinese</p>
-          <p><strong>Time (mins):</strong> {{ recipe.time }}</p>
+          <p class="mb-1"><strong>Cuisine:</strong> {{ recipe.cuisine }}</p>
+          <p><strong>Time (mins):</strong> {{ recipe.time_mins }}</p>
         </div>
 
         <h5 class="fw-bold mt-2 mb-3">Ingredients:</h5>
         <ul class="ingredient-list">
-          <li v-for="i in 8" :key="i" class="mb-2">3 PC Tomatoes</li>
+          <li v-for="(ing, index) in recipe.ingredients" :key="index" class="mb-2">
+            <span class="text-uppercase">{{ ing.amount }} {{ ing.unit }} </span>
+            {{ ing.name }}
+          </li>
         </ul>
 
         <h5 class="fw-bold mt-4 mb-3">Steps:</h5>
         <ol class="steps-list">
-          <li class="mb-2">Heat oil in a wok or large pan over medium-high heat. Pour in the beaten eggs and scramble until just set. Remove and set aside.</li>
-          <li class="mb-2">Add 1 more tablespoon oil to the wok, turn up the heat to high, and add the tomatoes and scallions.</li>
-          <li class="mb-2">Stir-fry for 1 minute, and then add 2 teaspoons sugar, 1/2 teaspoon salt (or to taste), and ¼ cup water. Add the cooked eggs.</li>
-          <li class="mb-2">Mix everything together, cover the wok, and cook for 1-2 minutes, until the tomatoes are completely softened.</li>
-          <li class="mb-2">Uncover, and continue to stir-fry over high heat until the sauce thickens to your liking. Serve with steamed rice.</li>
+          <li v-for="(step, index) in recipe.steps" :key="index" class="mb-3">
+            {{ step }}
+          </li>
         </ol>
+        
+        <p v-if="!recipe.steps || recipe.steps.length === 0" class="text-muted italic">
+          No instructions available for this recipe.
+        </p>
       </div>
       
       <div class="text-center mt-5">
@@ -41,10 +46,26 @@
 </template>
 
 <script setup>
+// Expecting the parsed recipe object from parseSpoonacularResponse
 defineProps({
-  recipe: Object
+  recipe: {
+    type: Object,
+    required: true,
+    default: () => ({
+      name: '',
+      cuisine: '',
+      time_mins: 0,
+      ingredients: [],
+      steps: []
+    })
+  }
 });
-defineEmits(['close']);
+
+defineEmits(['close', 'next']);
+
+const titleCase = (str) => {
+  return titleCase(str)
+}
 </script>
 
 <style lang="scss" scoped>
