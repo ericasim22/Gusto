@@ -136,6 +136,61 @@ const raw_tomato_egg_rice_data = {
     },
     {
       "id": 102,
+      "title": "Shakshuka",
+      "readyInMinutes": 20,
+      "cuisines": ["Mediterranean"],
+      "extendedIngredients": [
+        {
+          "name": "onion",
+          "amount": 1,
+          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
+        },
+        {
+          "name": "egg",
+          "amount": 6,
+          "measures": { "metric": { "amount": 6, "unitShort": "pc" } }
+        },
+        {
+          "name": "tomato",
+          "amount": 6,
+          "measures": { "metric": { "amount": 6, "unitShort": "pc" } }
+        },
+        {
+          "name": "garlic",
+          "amount": 2,
+          "measures": { "metric": { "amount": 2, "unitShort": "pc" } }
+        },
+        {
+          "name": "coriander",
+          "amount": 2,
+          "measures": { "metric": { "amount": 2, "unitShort": "g" } }
+        },
+        {
+          "name": "salt",
+          "amount": 2,
+          "measures": { "metric": { "amount": 2, "unitShort": "g" } }
+        },
+        {
+          "name": "paprika",
+          "amount": 3,
+          "measures": { "metric": { "amount": 3, "unitShort": "g" } }
+        },
+      ],
+      "analyzedInstructions": [
+        {
+          "steps": [
+            { "number": 1, "step": "Saute chopped onions and garlic with extra virgin olive oil." },
+            { "number": 2, "step": "Season with salt, coriander, paprika, cumin, and crushed pepper flakes." },
+            { "number": 3, "step": "Cook till vegetables are tender, then add diced tomatoes." },
+            { "number": 4, "step": "Bring the tomatoes to a boil and simmer for 15 minutes." },
+            { "number": 5, "step": "Add the eggs and let simmer." },
+            { "number": 6, "step": "Serve with parsely garnish." },
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
       "title": "Breakfast Sandwich",
       "readyInMinutes": 10,
       "cuisines": ["American"],
@@ -159,7 +214,7 @@ const raw_tomato_egg_rice_data = {
           ]
         }
       ]
-    }
+    },
   ],
   "totalResults": 2
 };
