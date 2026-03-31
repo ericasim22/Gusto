@@ -19,8 +19,7 @@
         <h5 class="fw-bold mt-2 mb-3">Ingredients:</h5>
         <ul class="ingredient-list">
           <li v-for="(ing, index) in recipe.ingredients" :key="index" class="mb-2">
-            <span class="text-uppercase">{{ ing.amount }} {{ ing.unit }} </span>
-            {{ ing.name }}
+            {{ ing.amount }} {{ ing.unit }} {{ ing.name }}
           </li>
         </ul>
 
