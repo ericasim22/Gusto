@@ -81,6 +81,9 @@ import DropdownCheckbox from '@/components/DropdownCheckbox.vue';
 import RecipeDetails from '@/components/TheRecipeDetails.vue';
 import DownloadPdf from '@/components/TheDownloadPdf.vue';
 
+// Dummy json for testing / dev
+import dummyRawData from '@/assets/dummy_raw_data.json';
+
 const router = useRouter();
 const auth = getAuth();
 
@@ -207,44 +210,53 @@ const timeToMaxMinutes = { '0–15': 15, '15–30': 30, '30–45': 45, '45–60'
 // Builds params, calls Spoonacular, parses, and caches results into recipes
 const handleRecipeSearch = async () => {
   try {
-    const params = new URLSearchParams();
-    params.append('apiKey', import.meta.env.SPOONACULAR_API_KEY);
-    params.append('number', '5');
-    params.append('addRecipeInformation', 'true');
-    params.append('fillIngredients', 'true');
-    params.append('instructionsRequired', 'true');
+    // this is a temporary tool to enable testing without api calls
+    let rawResults = [];
 
-    // Ingredients selected from pantry via SearchBar
-    if (selectedIngredients.value.length > 0) {
-      params.append('includeIngredients', selectedIngredients.value.map(i => i.name).join(','));
-    }
+    if (import.meta.env.VITE_USE_DUMMY_DATA === 'true') {
+      console.log("DEBUG [RecipesPage]: Using dummy data from assets.");
+      rawResults = dummyRawData.results;
+    } else {
+      // Call Spoonacular
+      const params = new URLSearchParams();
+      params.append('apiKey', import.meta.env.SPOONACULAR_API_KEY);
+      params.append('number', '5');
+      params.append('addRecipeInformation', 'true');
+      params.append('fillIngredients', 'true');
+      params.append('instructionsRequired', 'true');
 
-    // Cuisines (Spoonacular accepts comma-separated values matching our labels exactly)
-    if (selectedCuisines.value.length > 0) {
-      params.append('cuisine', selectedCuisines.value.join(','));
-    }
+      // Ingredients selected from pantry via SearchBar
+      if (selectedIngredients.value.length > 0) {
+        params.append('includeIngredients', selectedIngredients.value.map(i => i.name).join(','));
+      }
 
-    // Dietary — split into diet param (vegetarian/vegan) and intolerances param (everything else)
-    // Halal is not supported by Spoonacular and is silently skipped
-    const dietValues = selectedDietary.value.map(d => dietaryToDiet[d]).filter(Boolean);
-    if (dietValues.length > 0) {
-      // Vegan is more restrictive than vegetarian — prefer it if both selected
-      params.append('diet', dietValues.includes('vegan') ? 'vegan' : dietValues[0]);
-    }
-    const intoleranceValues = selectedDietary.value.map(d => dietaryToIntolerance[d]).filter(Boolean);
-    if (intoleranceValues.length > 0) {
-      params.append('intolerances', intoleranceValues.join(','));
-    }
+      // Cuisines (Spoonacular accepts comma-separated values matching our labels exactly)
+      if (selectedCuisines.value.length > 0) {
+        params.append('cuisine', selectedCuisines.value.join(','));
+      }
 
-    // Time — selectedTime is single-select, so take index 0; '>60' has no maxReadyTime limit
-    if (selectedTime.value.length > 0 && timeToMaxMinutes[selectedTime.value[0]]) {
-      params.append('maxReadyTime', timeToMaxMinutes[selectedTime.value[0]]);
-    }
+      // Dietary — split into diet param (vegetarian/vegan) and intolerances param (everything else)
+      // Halal is not supported by Spoonacular and is silently skipped
+      const dietValues = selectedDietary.value.map(d => dietaryToDiet[d]).filter(Boolean);
+      if (dietValues.length > 0) {
+        // Vegan is more restrictive than vegetarian — prefer it if both selected
+        params.append('diet', dietValues.includes('vegan') ? 'vegan' : dietValues[0]);
+      }
+      const intoleranceValues = selectedDietary.value.map(d => dietaryToIntolerance[d]).filter(Boolean);
+      if (intoleranceValues.length > 0) {
+        params.append('intolerances', intoleranceValues.join(','));
+      }
 
-    const endpoint = `https://api.spoonacular.com/recipes/complexSearch?${params.toString()}`;
-    const response = await fetch(endpoint);
-    const rawData = await response.json();
-    const rawResults = rawData.results || [];
+      // Time — selectedTime is single-select, so take index 0; '>60' has no maxReadyTime limit
+      if (selectedTime.value.length > 0 && timeToMaxMinutes[selectedTime.value[0]]) {
+        params.append('maxReadyTime', timeToMaxMinutes[selectedTime.value[0]]);
+      }
+
+      const endpoint = `https://api.spoonacular.com/recipes/complexSearch?${params.toString()}`;
+      const response = await fetch(endpoint);
+      const rawData = await response.json();
+      const rawResults = rawData.results || [];
+    }
 
     // Parse and cache each recipe
     recipes.value = rawResults.map(raw => {
