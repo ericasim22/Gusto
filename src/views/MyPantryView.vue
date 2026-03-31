@@ -94,7 +94,7 @@ onMounted(() => {
         
         rawItems.forEach(item => {
           const name = item.itemName;
-          
+
           if (!grouped[name]) {
             grouped[name] = { id: name, name: name, expanded: false, subItems: [] };
           }

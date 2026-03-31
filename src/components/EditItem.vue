@@ -47,6 +47,7 @@
 
 <script setup>
 import { reactive, watch } from 'vue';
+import { getDaysToExpiry } from '@/utils/dateToExpiry.js';
 
 const props = defineProps({
   item: {
@@ -121,6 +122,11 @@ watch(
 );
 
 function handleSave() {
+  if (formData.purchase > formData.expiry) {
+    alert("Error: The purchase date cannot be after the expiry date.");
+    return;
+  }
+
   emit('save', {
     ...formData,
     purchase: dateFormatForStorage(formData.purchase),

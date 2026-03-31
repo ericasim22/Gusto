@@ -106,6 +106,14 @@ const calculateDaysToExpiry = (expiryDateString) => {
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
 
+  const invalidRowIndex = inventoryBatch.value.findIndex(item => item.purchaseDate > item.expiryDate);
+  
+  if (invalidRowIndex !== -1) {
+    const itemName = inventoryBatch.value[invalidRowIndex].name || `Row ${invalidRowIndex + 1}`;
+    alert(`Error saving "${itemName}": The purchase date cannot be after the expiry date.`);
+    return;
+  }
+
   const user = auth.currentUser;
   if (!user) {
     alert("Please log in to save items to your pantry.");
