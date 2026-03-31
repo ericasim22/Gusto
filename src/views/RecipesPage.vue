@@ -91,133 +91,6 @@ const recipes = ref([]);              // list of recipes returned
 const activeRecipe = ref(null);       // holds recipe json parse into Details modal
 const showDownload = ref(false);      // toggles visibility of Download modal
 
-// PLACEHOLDER tomato egg rice response
-const raw_tomato_egg_rice_data = {
-  "results": [
-    {
-      "id": 101,
-      "title": "Tomato Egg Rice",
-      "readyInMinutes": 20,
-      "cuisines": ["Chinese", "Asian"],
-      "extendedIngredients": [
-        {
-          "name": "eggs",
-          "amount": 3,
-          "measures": { "metric": { "amount": 3, "unitShort": "pc" } }
-        },
-        {
-          "name": "tomato",
-          "amount": 2,
-          "measures": { "metric": { "amount": 2, "unitShort": "pc" } }
-        },
-        {
-          "name": "white rice",
-          "amount": 1,
-          "measures": { "metric": { "amount": 150, "unitShort": "g" } }
-        },
-        {
-          "name": "scallions",
-          "amount": 1,
-          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
-        }
-      ],
-      "analyzedInstructions": [
-        {
-          "steps": [
-            { "number": 1, "step": "Cut the tomatoes into small wedges" },
-            { "number": 2, "step": "Finely chop the scallions." },
-            { "number": 3, "step": "Crack the eggs in a bowl with a pinch of salt and beat for a minute." },
-            { "number": 4, "step": "Heat oil in a wok and scramble the eggs until just set, then set aside." },
-            { "number": 5, "step": "Sauté chopped tomatoes until they soften and release juices." },
-            { "number": 6, "step": "Add the eggs back in and serve over steamed white rice." }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 102,
-      "title": "Shakshuka",
-      "readyInMinutes": 20,
-      "cuisines": ["Mediterranean"],
-      "extendedIngredients": [
-        {
-          "name": "onion",
-          "amount": 1,
-          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
-        },
-        {
-          "name": "egg",
-          "amount": 6,
-          "measures": { "metric": { "amount": 6, "unitShort": "pc" } }
-        },
-        {
-          "name": "tomato",
-          "amount": 6,
-          "measures": { "metric": { "amount": 6, "unitShort": "pc" } }
-        },
-        {
-          "name": "garlic",
-          "amount": 2,
-          "measures": { "metric": { "amount": 2, "unitShort": "pc" } }
-        },
-        {
-          "name": "coriander",
-          "amount": 2,
-          "measures": { "metric": { "amount": 2, "unitShort": "g" } }
-        },
-        {
-          "name": "salt",
-          "amount": 2,
-          "measures": { "metric": { "amount": 2, "unitShort": "g" } }
-        },
-        {
-          "name": "paprika",
-          "amount": 3,
-          "measures": { "metric": { "amount": 3, "unitShort": "g" } }
-        },
-      ],
-      "analyzedInstructions": [
-        {
-          "steps": [
-            { "number": 1, "step": "Saute chopped onions and garlic with extra virgin olive oil." },
-            { "number": 2, "step": "Season with salt, coriander, paprika, cumin, and crushed pepper flakes." },
-            { "number": 3, "step": "Cook till vegetables are tender, then add diced tomatoes." },
-            { "number": 4, "step": "Bring the tomatoes to a boil and simmer for 15 minutes." },
-            { "number": 5, "step": "Add the eggs and let simmer." },
-            { "number": 6, "step": "Serve with parsely garnish." },
-          ]
-        }
-      ]
-    },
-    {
-      "id": 103,
-      "title": "Breakfast Sandwich",
-      "readyInMinutes": 10,
-      "cuisines": ["American"],
-      "extendedIngredients": [
-        {
-          "name": "bread",
-          "amount": 2,
-          "measures": { "metric": { "amount": 2, "unitShort": "slices" } }
-        },
-        {
-          "name": "egg",
-          "amount": 1,
-          "measures": { "metric": { "amount": 1, "unitShort": "pc" } }
-        }
-      ],
-      "analyzedInstructions": [
-        {
-          "steps": [
-            { "number": 1, "step": "Toast the bread slices until golden brown." },
-            { "number": 2, "step": "Fry the egg to your preference and place it between the toast." }
-          ]
-        }
-      ]
-    },
-  ],
-  "totalResults": 2
-};
 
 
 // Filters State
@@ -319,32 +192,68 @@ watch(
   { immediate: true }
 );
 
-// query 3 recipes, parse, cache
+// Maps our dietary labels to Spoonacular's diet and intolerances params
+const dietaryToDiet = { 'Vegetarian': 'vegetarian', 'Vegan': 'vegan' };
+const dietaryToIntolerance = {
+  'No Gluten':   'gluten',
+  'No Dairy':    'dairy',
+  'No Nuts':     'tree nut',
+  'No Shellfish':'shellfish',
+  'No Soy':      'soy'
+};
+// Maps our time range strings to Spoonacular's maxReadyTime (minutes)
+const timeToMaxMinutes = { '0–15': 15, '15–30': 30, '30–45': 45, '45–60': 60 };
+
+// Builds params, calls Spoonacular, parses, and caches results into recipes
 const handleRecipeSearch = async () => {
   try {
-    // Query Spoonacular for 3 recipes (Logic to be implemented)
-    // Endpoint: endpoint
-    // Params: params
-    // const response = await fetch(endpoint);
-    // const rawData = await response.json();
+    const params = new URLSearchParams();
+    params.append('apiKey', import.meta.env.VITE_SPOONACULAR_API_KEY);
+    params.append('number', '5');
+    params.append('addRecipeInformation', 'true');
+    params.append('fillIngredients', 'true');
+    params.append('instructionsRequired', 'true');
 
-    // CURRENTLY USING PLACEHOLDER tomato_egg_rice_data to simulate a successful API response
-    // PLEASE INFORM GC IF THE RESPONSE SCHEMA DIFFERS FROM THE DUMMY'S SCHEMA and provide the actual schema
-    // THE PLACEHOLDER IS DECLARED AS A CONST ABOVE WITH THE OTHER CONSTANTS
-    const rawData = raw_tomato_egg_rice_data
+    // Ingredients selected from pantry via SearchBar
+    if (selectedIngredients.value.length > 0) {
+      params.append('includeIngredients', selectedIngredients.value.map(i => i.name).join(','));
+    }
+
+    // Cuisines (Spoonacular accepts comma-separated values matching our labels exactly)
+    if (selectedCuisines.value.length > 0) {
+      params.append('cuisine', selectedCuisines.value.join(','));
+    }
+
+    // Dietary — split into diet param (vegetarian/vegan) and intolerances param (everything else)
+    // Halal is not supported by Spoonacular and is silently skipped
+    const dietValues = selectedDietary.value.map(d => dietaryToDiet[d]).filter(Boolean);
+    if (dietValues.length > 0) {
+      // Vegan is more restrictive than vegetarian — prefer it if both selected
+      params.append('diet', dietValues.includes('vegan') ? 'vegan' : dietValues[0]);
+    }
+    const intoleranceValues = selectedDietary.value.map(d => dietaryToIntolerance[d]).filter(Boolean);
+    if (intoleranceValues.length > 0) {
+      params.append('intolerances', intoleranceValues.join(','));
+    }
+
+    // Time — selectedTime is single-select, so take index 0; '>60' has no maxReadyTime limit
+    if (selectedTime.value.length > 0 && timeToMaxMinutes[selectedTime.value[0]]) {
+      params.append('maxReadyTime', timeToMaxMinutes[selectedTime.value[0]]);
+    }
+
+    const endpoint = `https://api.spoonacular.com/recipes/complexSearch?${params.toString()}`;
+    const response = await fetch(endpoint);
+    const rawData = await response.json();
     const rawResults = rawData.results || [];
 
     // Parse and cache each recipe
     recipes.value = rawResults.map(raw => {
       const fullParsed = parseSpoonacularResponse(raw);
-
       return {
         id: raw.id,
         name: fullParsed.name,
         time: fullParsed.time_mins,
         displayIngredients: fullParsed.ingredients.slice(0, 5).map(i => i.name),
-        
-        // Full data cache (passed to modals)
         fullData: fullParsed
       };
     });
