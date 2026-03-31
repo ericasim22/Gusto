@@ -208,7 +208,7 @@ const timeToMaxMinutes = { '0–15': 15, '15–30': 30, '30–45': 45, '45–60'
 const handleRecipeSearch = async () => {
   try {
     const params = new URLSearchParams();
-    params.append('apiKey', import.meta.env.VITE_SPOONACULAR_API_KEY);
+    params.append('apiKey', import.meta.env.SPOONACULAR_API_KEY);
     params.append('number', '5');
     params.append('addRecipeInformation', 'true');
     params.append('fillIngredients', 'true');
