@@ -76,13 +76,7 @@
         await setDoc(doc(db, "users", user.uid), {
           email: user.email,
           expiryAlert: 7,
-          dietaryPreference: {
-            halal: false,
-            vegetarian: false,
-            vegan: false,
-            glutenFree: false,
-            dairyFree: false
-          }
+          dietaryPrefs: []
         });
         router.push("/");
       })

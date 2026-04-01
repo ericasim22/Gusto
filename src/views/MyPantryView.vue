@@ -4,15 +4,35 @@
         :items="pantryItems"
         @open-edit="openEditModal" 
         @open-delete="openDeleteModal" 
+        @open-clear-expired="openConfirmClearModal"
       />
 
+      <div v-if="showConfirmClearModal" class="custom-modal-overlay" @click.self="showConfirmClearModal = false">
+        <div class="custom-modal-content">
+          <div class="modal-header">
+            <h2>Confirm Action</h2>
+            <button class="close-btn" @click="showConfirmClearModal = false">✖</button>
+          </div>
+          <p class="warning-text">This action cannot be undone</p>
+          
+          <h3 class="confirm-question">
+            Are you sure you want to permanently remove all expired items from your pantry?
+          </h3>
+
+          <div class="modal-actions">
+            <button class="btn-cancel" @click="showConfirmClearModal = false">Cancel</button>
+            <button class="btn-danger" @click="executeClearExpired">Confirm Deletion</button>
+          </div>
+        </div>
+      </div>
+
       <RemoveCookedItems 
-      v-if="showRemoveModal" 
-      :recipe="recipeToCook" 
-      :pantry="pantryItems"
-      @close="showRemoveModal = false"
-      @confirm="handleInventoryDeduction"
-    />
+        v-if="showRemoveModal" 
+        :recipe="recipeToCook" 
+        :pantry="pantryItems"
+        @close="showRemoveModal = false"
+        @confirm="handleInventoryDeduction"
+      />
 
       <Transition name="toast">
         <div v-if="showSuccessToast" class="custom-toast rect-toast shadow-lg">
@@ -23,7 +43,7 @@
             <button type="button" class="btn-close" @click="showSuccessToast = false" aria-label="Close"></button>
           </div>
           <div class="toast-body">
-            <p>Pantry updated based on your cooking.</p>
+            <p>Pantry updated successfully.</p>
           </div>
         </div>
       </Transition>
@@ -63,18 +83,17 @@ const auth = getAuth();
 const showEditModal = ref(false);
 const showDeleteModal = ref(false);
 const showRemoveModal = ref(false);
+const showConfirmClearModal = ref(false);
 const showSuccessToast = ref(false);
 const selectedItem = ref(null);
-
 
 onMounted(() => {
   if (route.query.showRemoveModal === 'true' && route.query.recipeData) {
     try {
       recipeToCook.value = JSON.parse(route.query.recipeData);
       showRemoveModal.value = true;
-      console.log("Opening removal modal");
     } catch (error) {
-      console.error("Error parsing recipe data from URL", error)
+      console.error(error)
     }
   }
 
@@ -85,7 +104,6 @@ onMounted(() => {
       const threshold = userDetails.data().expiryAlert;
       const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
       const orderedPantryCollection = query(pantryCollection, orderBy("expiryDate", "asc"));
-
 
       onSnapshot(orderedPantryCollection, (snapshot) => {
         const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -173,10 +191,65 @@ const handleSave = async (updatedItemData) => {
     });
     
   } catch (error) {
-    console.error("Error updating item:", error);
+    console.error(error);
   }
   
   showEditModal.value = false;
+};
+
+const openConfirmClearModal = () => {
+  const hasExpiredItems = pantryItems.value.some(group => 
+    group.subItems.some(item => item.status === 'red')
+  );
+
+  if (!hasExpiredItems) {
+    alert("Your pantry is looking good! There are no expired items to clear.");
+    return;
+  }
+
+  showConfirmClearModal.value = true;
+};
+
+const executeClearExpired = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  showConfirmClearModal.value = false; 
+
+  const expiredItems = [];
+  pantryItems.value.forEach(group => {
+    group.subItems.forEach(item => {
+      if (item.status === 'red') {
+        expiredItems.push(item);
+      }
+    });
+  });
+
+  try {
+    const logsRef = collection(db, `users/${user.uid}/inventoryLogs`);
+
+    for (const item of expiredItems) {
+      await addDoc(logsRef, {
+        type: 'Wastage', 
+        category: item.category || 'General',
+        itemName: item.name || 'Unnamed Item', 
+        unit: item.unit,
+        dateOfAction: Timestamp.fromDate(new Date()), 
+        quantity: parseInt(item.qty)
+      });
+
+      const itemRef = doc(db, `users/${user.uid}/pantryItems`, item.id);
+      await deleteDoc(itemRef);
+    }
+    
+    showSuccessToast.value = true;
+    setTimeout(() => {
+      showSuccessToast.value = false;
+    }, 3000);
+    
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 const handleConfirmDelete = async () => {
@@ -199,7 +272,7 @@ const handleConfirmDelete = async () => {
       await deleteDoc(itemRef);
 
     } catch (error) {
-      console.error("Error logging or deleting item:", error);
+      console.error(error);
     }
     
     showDeleteModal.value = false;
@@ -210,11 +283,6 @@ const handleInventoryDeduction = async (deductionList) => {
   if (!user) return;
 
   try {
-    // Note for Sprint 2: Firebase logic not implemented yet 
-    // this console.log is helpful for debugging though
-    console.log("DEBUG: Deducting following from Firebase:", deductionList);
-    
-    // Close remove modal + success toast 
     showRemoveModal.value = false;
 
     showSuccessToast.value = true;
@@ -223,23 +291,123 @@ const handleInventoryDeduction = async (deductionList) => {
     }, 3000);
 
   } catch (error) {
-    console.error("Deduction failed:", error);
+    console.error(error);
   }
 };
 </script>
 
-
 <style lang="scss" scoped>
 @use "sass:color";
+
+$true-white: #FFFFFF;
+$terracotta: #A98467;
+$clay: #6C584C;
+$red: #FF8E7F;
+$black: #262626;
+$grey: #F1F1F1;
+$green: #A3B18A;
+$brown: #582F0E;
+
 .main-content {
   flex: 1;
+}
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  font-family: 'Inter', sans-serif;
+}
+
+.custom-modal-content {
+  background: $true-white;
+  border: 6px solid $clay;
+  border-radius: 24px;
+  padding: 2rem 3rem;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  h2 {
+    color: $clay;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: $clay;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.warning-text {
+  color: $terracotta;
+  font-style: italic;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid $clay;
+  padding-bottom: 1rem;
+}
+
+.confirm-question {
+  font-size: 1.3rem;
+  color: $clay;
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-cancel {
+  background-color: $grey;
+  color: $black;
+  border: none;
+  border-radius: 25px;
+  padding: 0.75rem 2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  
+  &:hover { background-color: color.adjust($grey, $lightness: -10%); }
+}
+
+.btn-danger {
+  background-color: $red;
+  color: $black;
+  border: none;
+  border-radius: 25px;
+  padding: 0.75rem 2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  
+  &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }
 
 .rect-toast {
   position: fixed;
   bottom: 30px;
   right: 30px;
-  background-color: $white; 
+  background-color: $true-white; 
   color: $black;
   width: 350px;
   border-radius: 12px;

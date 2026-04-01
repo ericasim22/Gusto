@@ -72,12 +72,13 @@ onMounted(() => {
         const userSnap = await getDoc(userRef);
         if (userSnap.exists()) {
           expiryDays.value = userSnap.data().expiryAlert ?? 3;
+          selectedDietary.value = userSnap.data().dietaryPrefs ?? [];
         }
-        const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
-        const snap = await getDoc(profileRef);
-        if (snap.exists()) {
-          selectedDietary.value = snap.data().dietaryPrefs || [];
-        }
+        //const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
+        //const snap = await getDoc(profileRef);
+        //if (snap.exists()) {
+        //  selectedDietary.value = snap.data().dietaryPrefs || [];
+        //}
       } catch (error) {
         console.error('Error loading profile:', error);
       }
@@ -107,9 +108,14 @@ const saveProfile = async () => {
   }
   try {
     const userRef = doc(db, 'users', currentUid);
-    await updateDoc(userRef, { expiryAlert: expiryDays.value });
-    const profileRef = doc(db, 'users', currentUid, 'profile', 'data');
-    await setDoc(profileRef, { dietaryPrefs: selectedDietary.value }, { merge: true });
+    await setDoc(userRef, {
+      expiryAlert: expiryDays.value,
+      dietaryPrefs: selectedDietary.value
+    },
+    { merge: true });
+    //await updateDoc(userRef, { expiryAlert: expiryDays.value });
+    //const profileRef = doc(db, 'users', currentUid, 'profile', 'data');
+    //await setDoc(profileRef, { dietaryPrefs: selectedDietary.value }, { merge: true });
     saveMsg.value = 'Saved!';
     setTimeout(() => { saveMsg.value = ''; }, 2000);
     return true;

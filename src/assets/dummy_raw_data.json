@@ -1,0 +1,171 @@
+{
+  "results": [
+    {
+      "id": 101,
+      "title": "Tomato Egg Rice",
+      "readyInMinutes": 20,
+      "cuisines": ["Chinese", "Asian"],
+      "diets": ["lacto ovo vegetarian"],
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "dairyFree": true,
+      "extendedIngredients": [
+        {
+          "id": 1123,
+          "name": "eggs",
+          "amount": 3,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 3, "unitShort": "pc" },
+            "metric": { "amount": 3, "unitShort": "pc" }
+          }
+        },
+        {
+          "id": 11529,
+          "name": "tomato",
+          "amount": 2,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 2, "unitShort": "pc" },
+            "metric": { "amount": 2, "unitShort": "pc" }
+          }
+        },
+        {
+          "id": 20444,
+          "name": "white rice",
+          "amount": 150,
+          "unit": "g",
+          "measures": {
+            "us": { "amount": 5.3, "unitShort": "oz" },
+            "metric": { "amount": 150, "unitShort": "g" }
+          }
+        },
+        {
+          "id": 11291,
+          "name": "scallions",
+          "amount": 1,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 1, "unitShort": "pc" },
+            "metric": { "amount": 1, "unitShort": "pc" }
+          }
+        }
+      ],
+      "analyzedInstructions": [
+        {
+          "name": "Main Instructions",
+          "steps": [
+            { "number": 1, "step": "Cut the tomatoes into small wedges" },
+            { "number": 2, "step": "Finely chop the scallions." },
+            { "number": 3, "step": "Crack the eggs in a bowl with a pinch of salt and beat for a minute." },
+            { "number": 4, "step": "Heat oil in a wok and scramble the eggs until just set, then set aside." },
+            { "number": 5, "step": "Sauté chopped tomatoes until they soften and release juices." },
+            { "number": 6, "step": "Add the eggs back in and serve over steamed white rice." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "title": "Shakshuka",
+      "readyInMinutes": 20,
+      "cuisines": ["Mediterranean"],
+      "diets": ["lacto ovo vegetarian", "gluten free"],
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "dairyFree": true,
+      "extendedIngredients": [
+        {
+          "id": 11282,
+          "name": "onion",
+          "amount": 1,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 1, "unitShort": "pc" },
+            "metric": { "amount": 1, "unitShort": "pc" }
+          }
+        },
+        {
+          "id": 1123,
+          "name": "egg",
+          "amount": 6,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 6, "unitShort": "pc" },
+            "metric": { "amount": 6, "unitShort": "pc" }
+          }
+        },
+        {
+          "id": 11529,
+          "name": "tomato",
+          "amount": 6,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 6, "unitShort": "pc" },
+            "metric": { "amount": 6, "unitShort": "pc" }
+          }
+        }
+      ],
+      "analyzedInstructions": [
+        {
+          "name": "",
+          "steps": [
+            { "number": 1, "step": "Saute chopped onions and garlic with extra virgin olive oil." },
+            { "number": 2, "step": "Season with salt, coriander, paprika, cumin, and crushed pepper flakes." },
+            { "number": 3, "step": "Cook till vegetables are tender, then add diced tomatoes." },
+            { "number": 4, "step": "Bring the tomatoes to a boil and simmer for 15 minutes." },
+            { "number": 5, "step": "Add the eggs and let simmer." },
+            { "number": 6, "step": "Serve with parsley garnish." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "title": "Breakfast Sandwich",
+      "readyInMinutes": 10,
+      "cuisines": ["American"],
+      "diets": [],
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": false,
+      "dairyFree": false,
+      "extendedIngredients": [
+        {
+          "id": 18064,
+          "name": "bread",
+          "amount": 2,
+          "unit": "slices",
+          "measures": {
+            "us": { "amount": 2, "unitShort": "slices" },
+            "metric": { "amount": 2, "unitShort": "slices" }
+          }
+        },
+        {
+          "id": 1123,
+          "name": "egg",
+          "amount": 1,
+          "unit": "pc",
+          "measures": {
+            "us": { "amount": 1, "unitShort": "pc" },
+            "metric": { "amount": 1, "unitShort": "pc" }
+          }
+        }
+      ],
+      "analyzedInstructions": [
+        {
+          "name": "",
+          "steps": [
+            { "number": 1, "step": "Toast the bread slices until golden brown." },
+            { "number": 2, "step": "Fry the egg to your preference and place it between the toast." }
+          ]
+        }
+      ]
+    }
+  ],
+  "offset": 0,
+  "number": 3,
+  "totalResults": 3
+}
