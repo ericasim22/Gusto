@@ -40,8 +40,7 @@
   import { ref } from "vue";
   import { useRouter } from "vue-router";
   import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
-  import { getFirestore, doc, setDoc, Firestore } from "firebase/firestore";
-  import { computed } from "vue";
+  import { getFirestore, doc, setDoc } from "firebase/firestore";
 
   const email = ref("");
   const password = ref("");
@@ -184,6 +183,7 @@ input:hover {
   color: $black;
   font-size: 1.5em;
   font-weight: bold;
+  border: 0;
   border-radius: 30px 30px;
   margin-top: 1.25em;
   transition: background-color 0.2s;
