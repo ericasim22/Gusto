@@ -7,24 +7,11 @@
         @open-clear-expired="openConfirmClearModal"
       />
 
-      <div v-if="showConfirmClearModal" class="custom-modal-overlay" @click.self="showConfirmClearModal = false">
-        <div class="custom-modal-content">
-          <div class="modal-header">
-            <h2>Confirm Action</h2>
-            <button class="close-btn" @click="showConfirmClearModal = false">✖</button>
-          </div>
-          <p class="warning-text">This action cannot be undone</p>
-          
-          <h3 class="confirm-question">
-            Are you sure you want to permanently remove all expired items from your pantry?
-          </h3>
-
-          <div class="modal-actions">
-            <button class="btn-cancel" @click="showConfirmClearModal = false">Cancel</button>
-            <button class="btn-danger" @click="executeClearExpired">Confirm Deletion</button>
-          </div>
-        </div>
-      </div>
+    <DeleteAllExpired 
+      v-if="showConfirmClearModal" 
+      @close="showConfirmClearModal = false" 
+      @confirm="executeClearExpired" 
+    />
 
       <RemoveCookedItems 
         v-if="showRemoveModal" 
@@ -38,7 +25,7 @@
         <div v-if="showSuccessToast" class="custom-toast rect-toast shadow-lg">
           <div class="toast-header">
             <div class="header-left">
-              <strong>🎉 Success!</strong>
+              <strong>Success!</strong>
             </div>
             <button type="button" class="btn-close" @click="showSuccessToast = false" aria-label="Close"></button>
           </div>
@@ -71,6 +58,7 @@ import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
 import RemoveItem from '../components/RemoveItem.vue';
 import RemoveCookedItems from '../components/RemoveCookedItems.vue';
+import DeleteAllExpired from '../components/DeleteAllExpired.vue';
 import { db } from '../firebase';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, Timestamp, getDoc, orderBy, query } from 'firebase/firestore';
@@ -312,58 +300,6 @@ $brown: #582F0E;
   flex: 1;
 }
 
-.custom-modal-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  font-family: 'Inter', sans-serif;
-}
-
-.custom-modal-content {
-  background: $true-white;
-  border: 6px solid $clay;
-  border-radius: 24px;
-  padding: 2rem 3rem;
-  width: 90%;
-  max-width: 500px;
-  text-align: center;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  
-  h2 {
-    color: $clay;
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin: 0;
-  }
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: $clay;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.warning-text {
-  color: $terracotta;
-  font-style: italic;
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid $clay;
-  padding-bottom: 1rem;
-}
-
 .confirm-question {
   font-size: 1.3rem;
   color: $clay;
@@ -375,32 +311,6 @@ $brown: #582F0E;
   display: flex;
   justify-content: center;
   gap: 1rem;
-}
-
-.btn-cancel {
-  background-color: $grey;
-  color: $black;
-  border: none;
-  border-radius: 25px;
-  padding: 0.75rem 2rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-  cursor: pointer;
-  
-  &:hover { background-color: color.adjust($grey, $lightness: -10%); }
-}
-
-.btn-danger {
-  background-color: $red;
-  color: $black;
-  border: none;
-  border-radius: 25px;
-  padding: 0.75rem 2rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-  cursor: pointer;
-  
-  &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }
 
 .rect-toast {
