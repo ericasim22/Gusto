@@ -26,13 +26,6 @@ defineEmits(['close', 'confirm']);
 <style lang="scss" scoped>
 @use "sass:color";
 
-$true-white: #FFFFFF;
-$terracotta: #A98467;
-$clay: #6C584C;
-$red: #FF8E7F;
-$black: #262626;
-$grey: #F1F1F1;
-
 .custom-modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
