@@ -9,17 +9,17 @@
       </div>
       <div id="signup-fields">
         <form @submit.prevent="register" id="userform">
-            <div class="labelInputWrap">
+            <div class="label-input-wrap">
                 <label>Email</label>
                 <input type="text" id="email" v-model="email" placeholder="">
             </div> 
 
-            <div class="labelInputWrap">
+            <div class="label-input-wrap">
                 <label>Password</label>
                 <input type="password" id="password" v-model="password" placeholder="">
             </div>
 
-            <div class="labelInputWrap">
+            <div class="label-input-wrap">
                 <label>Confirm Password</label>
                 <input type="password" id="confirmpassword" v-model="confirmPassword" placeholder="">
             </div>
@@ -139,13 +139,13 @@
   margin-top: 15px;
 }
 
-.labelInputWrap {
+.label-input-wrap {
   display: flex;
   align-items: center;
   margin-bottom: 1em;
 }
 
-.labelInputWrap label {
+.label-input-wrap label {
   width: 9em;
   font-size: 1.25em;
   font-weight: bold;
@@ -154,7 +154,7 @@
   margin-right: 1rem;
 }
 
-.labelInputWrap input {
+.label-input-wrap input {
   width: 20em;
   height: 2.5em;
   font-size: 1.25em;
@@ -182,9 +182,7 @@ input:hover {
   margin-top: 1.25em;
   transition: background-color 0.2s;
 
-  &:hover {
-    background-color: color.adjust($green, $lightness: -10%);
-  }
+  &:hover { background-color: color.adjust($green, $lightness: -10%); }
 
   &:disabled {
     opacity: 0.5;

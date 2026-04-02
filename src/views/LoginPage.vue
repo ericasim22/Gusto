@@ -18,6 +18,9 @@
                 <label for="">Password</label>
                 <input type="password" id="password" v-model="password" placeholder="">
             </div>
+            <div class="reset-link">
+              <RouterLink to="/request-link">Reset Password</RouterLink>
+            </div>
             <p class="error-msg" v-if="errorMsg">{{ errorMsg }}</p>
             <div class="button-container">
               <div class="d-grid gap-2 col-6 mx-auto">
@@ -36,14 +39,13 @@
 <script setup>
   import { ref } from "vue";
   import { useRouter } from "vue-router";
-  import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-
-  const email = ref("");
-  const password = ref("");
-  const router = useRouter();
+  import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
   // link var to html component
+  const email = ref("");
+  const password = ref("");
   const errorMsg = ref("");
+  const router = useRouter();
 
   const login = () => {
     errorMsg.value = ""
@@ -175,6 +177,11 @@
 input:hover {
   transition: box-shadow 0.2s;
   box-shadow: 0.1em 0.1em $dark-grey;
+}
+
+.reset-link {
+  width: 100%;
+  text-align: right;
 }
 
 .button-container {
