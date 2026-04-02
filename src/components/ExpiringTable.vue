@@ -108,51 +108,63 @@ export default {
 .expiring-mainTitle {
   display: inline-block;
   background-color: $red;
-  font-weight: 700;
-  font-size: 20px;
-  padding: 10px 26px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  font-weight: bold;
+  font-size: 1.25em;
+  padding: 0.75em 1.5em;
+  border-radius: 10em;
+  margin-bottom: 1em;
 }
 
 .table-card {
-  background-color: $light-beige;
-  border-radius: 22px;
-  padding: 18px 20px;
-  width: 380px;
+  background-color: $tan;
+  border-radius: 1em;
+  padding: 1em;
+  width: 27.5em;
 }
 
 .expiry-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 0.5em;
 }
 
 .expiry-table th {
   text-align: left;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 1em;
+  font-weight: bold;
   color: $black;
+  width: 33.33%;
+  padding: 0 0.5em;
 }
 
 .expiry-table td {
-  font-size: 15px;
+  font-size: 1em;
   font-weight: 600;
-  padding: 8px 0;
+  padding: 0.5em;
+}
+
+.expiry-table tbody tr td:first-child {
+  border-top-left-radius: 0.5em;
+  border-bottom-left-radius: 0.5em;
+}
+
+.expiry-table tbody tr td:last-child {
+  border-top-right-radius: 0.5em;
+  border-bottom-right-radius: 0.5em;
 }
 
 .expiry-table tbody tr.expired td {
-  color: $red;
+  color: $brown;
+  background-color: $red;
 }
 
 .expiry-table tbody tr.warning td {
-  color: $yellow;
+  color: $brown;
+  background-color: $light-yellow;
 }
 
 .expiry-table td:nth-child(2),
-.expiry-table td:nth-child(3) {
-  text-align: center;
-}
-
+.expiry-table td:nth-child(3),
 .expiry-table th:nth-child(2),
 .expiry-table th:nth-child(3) {
   text-align: center;
@@ -160,10 +172,9 @@ export default {
 
 .emptyTable {
   text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  padding: 40px 0;
-
+  font-size: 1.25em;
+  font-weight: bold;
+  padding: 2em 0;
 }
 </style>
 

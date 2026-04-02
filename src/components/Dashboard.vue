@@ -189,42 +189,37 @@ export default {
 <style lang="scss" scoped>
 .dashboard-section {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
 }
 
 .dashboard-mainTitle {
   display: inline-block;
-  align-self: flex-start;
   background-color: $green;
   color: $black;
-  font-weight: 700;
-  font-size: 20px;
-  padding: 10px 26px;
-  border-radius: 999px;
-  margin-bottom: -8px;
+  font-weight: bold;
+  font-size: 1.25em;
+  padding: 0.75em 1.5em;
+  border-radius: 10em;
+  margin-bottom: 1em;
 }
 
 .chart-card {
-  width: 100%;
-  box-sizing: border-box;
-  background-color: $light-beige;
-  border-radius: 22px;
-  padding: 20px;
+  background-color: $tan;
+  border-radius: 1em;
+  padding: 1em;
+  margin-bottom: 2em;
 }
 
 .chart-title {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 1.25em;
+  font-weight: bold;
   color: $black;
-  margin: 0 0 16px 0;
+  margin-bottom: 1em;
 }
 
 .empty{
   text-align: center;
-  font-size: 20px;
-  font-weight: 700;
-  padding: 80px 0;
+  font-size: 1.25em;
+  font-weight: bold;
+  padding: 4em 0;
 }
 </style>
