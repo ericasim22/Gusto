@@ -4,7 +4,7 @@
       <h1 class="logo-text">Gusto</h1>
     </div>
     
-    <ul class="nav nav-pills flex-column mb-auto">
+    <ul class="nav flex-column mb-auto">
       <li class="nav-item">
         <RouterLink to="/" class="nav-link">Home</RouterLink>
       </li>
