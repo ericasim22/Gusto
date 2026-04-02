@@ -20,9 +20,12 @@
             <input type="number" class="pill-input qty-input" v-model="formData.qty" />
             <!-- <input type="text" class="pill-input unit-input" v-model="formData.unit" /> -->
             <select class="pill-input unit-input" v-model="formData.unit">
-              <option value="ml">ml</option>
-              <option value="g">g</option>
               <option value="pc">pc</option>
+              <option value="g">g</option>
+              <option value="tsp">tsp</option>
+              <option value="Tbsp">Tbsp</option>
+              <option value="cup">cup</option>
+              <option value="ml">ml</option>
             </select>
           </div>
           <div>
@@ -108,8 +111,6 @@ const formData = reactive({
 watch(
   () => props.item,
   (newVal) => {
-    console.log('props.item =', newVal);
-
     Object.assign(formData, {
       ...newVal,
       name: newVal.name || '',
@@ -152,17 +153,17 @@ function handleSave() {
 .modal-content {
   background: $true-white;
   border: 6px solid $clay;
-  border-radius: 24px;
+  border-radius: 1.5em;
   padding: 2em 3em;
   max-width: 1000px;
 }
 
 .modal-title {
   color: $clay;
-  font-size: 2.5rem;
+  font-size: 2.5em;
   font-weight: bold;
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.5em;
   border-bottom: solid 3px $brown;
 }
 
@@ -180,15 +181,15 @@ function handleSave() {
 
 .form-header {
   background-color: $green;
-  padding: 1em 1.5em 1em 1.5em;
+  padding: 1em 1.5em;
   font-weight: bold;
   color: $black;
-  border-radius: 24px 24px 0 0;
+  border-radius: 1.5em 1.5em 0 0;
 }
 
 .form-row {
-  padding: 1.5rem;
-  border-radius: 0 0 24px 24px;
+  padding: 1.5em;
+  border-radius: 0 0 1.5em 1.5em;
   border-bottom: solid 2px $dark-grey; 
 }
 
@@ -196,12 +197,12 @@ function handleSave() {
   width: 100%;
   background-color: $white;
   border: 2px solid $dark-grey;
-  border-radius: 20px;
-  padding: 0.5rem;
+  border-radius: 1.5em;
+  padding: 0.5em;
   font-family: 'Inter', sans-serif;
   text-align: center;
-  box-sizing: border-box;
-  transition: background-color 0.2s;
+  // box-sizing: border-box;
+  transition: background-color 0.2s, box-shadow 0.2s;
 
   &:hover {
     background-color: color.adjust($white, $lightness: -2.5%);
@@ -213,37 +214,37 @@ function handleSave() {
   width: 100%;
   background-color: $light-beige;
   border: 2px solid $dark-grey;
-  border-radius: 20px;
+  border-radius: 1.25em;
   border-color: transparent;
-  padding: 0.5rem;
+  padding: 0.5em;
   font-family: 'Inter', sans-serif;
   text-align: center;
-  box-sizing: border-box;
+  // box-sizing: border-box;
 }
 
 .qty-group {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.5em;
   justify-content: center;
   
   .qty-input { width: 5.5em; }
-  .unit-input { width: 3.5em; }
+  .unit-input { width: 4.5em; }
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 1em;
+  margin-top: 1em;
 }
 
 .btn-cancel {
   background-color: $yellow;
   color: $black;
   border: none;
-  border-radius: 20px;
+  border-radius: 1.25em;
   padding: 0.75rem 2rem;
-  font-weight: 700;
+  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s;
 
@@ -254,9 +255,9 @@ function handleSave() {
   background-color: $green;
   color: $black;
   border: none;
-  border-radius: 20px;
-  padding: 0.75rem 2.5rem;
-  font-weight: 700;
+  border-radius: 1.25em;
+  padding: 0.75em 2.5em;
+  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s;
 

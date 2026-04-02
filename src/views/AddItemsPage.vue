@@ -23,8 +23,8 @@
             <th>Item Name</th>
             <th>Quantity</th>
             <th>Units</th>
-            <th>Date of Purchase</th>
-            <th>Date of Expiry</th>
+            <th>Purchase Date</th>
+            <th>Expiry Date</th>
             <th></th> 
           </tr>
         </thead>
@@ -67,7 +67,7 @@ const getTodayDate = () => {
 const createEmptyRow = () => ({
   name: '',
   quantity: '',
-  unit: 'pcs',
+  unit: 'pc',
   purchaseDate: getTodayDate(),
   expiryDate: ''
 });
@@ -105,14 +105,6 @@ const calculateDaysToExpiry = (expiryDateString) => {
 
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
-
-  const invalidRowIndex = inventoryBatch.value.findIndex(item => item.purchaseDate > item.expiryDate);
-  
-  if (invalidRowIndex !== -1) {
-    const itemName = inventoryBatch.value[invalidRowIndex].name || `Row ${invalidRowIndex + 1}`;
-    alert(`Error saving "${itemName}": The purchase date cannot be after the expiry date.`);
-    return;
-  }
 
   const user = auth.currentUser;
   if (!user) {
@@ -154,10 +146,9 @@ const saveToDatabase = async () => {
 @use "sass:color";
 
 .add-items-container {
-  padding: 40px;
-  max-width: 1200px;
+  padding: 2.5em;
+  max-width: 75em;
   margin: 0 auto;
-  min-height: 100vh;
   position: relative;
   z-index: 1;
   font-family: 'Inter', sans-serif;
@@ -175,7 +166,6 @@ const saveToDatabase = async () => {
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: cover; 
-    
     pointer-events: none;
   }
 }
@@ -184,16 +174,16 @@ const saveToDatabase = async () => {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 30px;
+  margin-bottom: 2em;
 }
 
-.header-text {
-  flex: 1;
-}
+// .header-text {
+//   flex: 1;
+// }
 
-.page-title {
-  margin-bottom: 10px;
-}
+// .page-title {
+//   margin-bottom: 10px;
+// }
 
 .description {
   font-size: 1.2rem;
@@ -202,33 +192,32 @@ const saveToDatabase = async () => {
 }
 
 .scan-btn {
-  background-color: $light-blue;
-  color: $black;
-  font-weight: 600;
-  border-radius: 20px;
-  padding: 0.75rem 1.5rem;
-  border: none;
   display: flex;
   align-items: center;
+  background-color: $light-blue;
+  color: $black;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 1.5em;
+  padding: 0.75rem 1.5rem;
   gap: 0.5rem;
   cursor: pointer;
-  font-size: 1rem;
-  margin-left: 20px;
   transition: background-color 0.2s;
   
   &:hover { background-color: color.adjust($light-blue, $lightness: -10%); }
 }
 
 .camera-icon {
-  width: 20px;
-  height: 20px;
+  width: 1.25em;
+  height: 1.25em;;
 }
 
 .table-container {
-  border-radius: 8px;
+  border-radius: 0.5em;
   overflow: hidden; 
-  margin-bottom: 20px;
-  box-shadow: 0 4px 6px color.adjust($black, $lightness: 77.5%);
+  margin-bottom: 1.25em;
+  box-shadow: 0 0.25em 0.25em color.adjust($black, $lightness: 75%);
 }
 
 .custom-table {
@@ -240,56 +229,42 @@ const saveToDatabase = async () => {
   background-color: $green;
 }
 
-.custom-table th {
-  color: $black;
-  font-weight: 700;
-  padding: 1rem 1.5rem;
-  text-align: left;
-  border: none;
-}
-
 .custom-table tbody tr {
   background-color: $true-white;
-  border-bottom: 2px solid $light-beige;
+  border-bottom: 2px solid $grey;
   transition: background-color 0.2s;
+
+  &:hover { background-color: color.adjust($white, $lightness: -2%); }
 }
 
-.custom-table tbody tr:hover {
-  background-color: color.adjust($white, $lightness: -2%);
-}
-
-.custom-table td {
-  vertical-align: middle;
-  padding: 0.75rem 1.5rem;
+.custom-table th {
+  padding: 10px;
 }
 
 .button-group {
-  display: flex;
-  justify-content: flex-end;
-  gap: 15px;
+  text-align: right;
+}
+
+.save-btn,
+.add-row-btn {
+  color: $black;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65em 1.5em;
+  transition: background-color 0.2s;
 }
 
 .add-row-btn {
   background-color: $tan;
-  color: $black;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  transition: background-color 0.2s;
+  margin-right: 1em;
 
   &:hover { background-color: color.adjust($tan, $lightness: -10%); }
 }
 
 .save-btn {
   background-color: $green;
-  color: $black;
-  border: none;
-  font-weight: bold;
-  border-radius: 8px;
-  padding: 10px 30px;
-  transition: background-color 0.2s;
-
+  
   &:disabled {
     background-color: $light-green;
     color: rgba($black, 0.5);

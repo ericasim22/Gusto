@@ -26,7 +26,7 @@
 
 <style lang="scss" scoped>
 .sidebar {
-  width: 250px;
+  width: 15em;
   height: 100vh;
   background-color: $clay;
   color: $true-white;
@@ -46,12 +46,9 @@
   color: $tan !important;
   padding: 1.5rem 2rem;
   font-weight: 500;
-  border-radius: 0;
-}
+  transition: background-color 0.2s;
 
-.nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: $true-white;
+  &:hover { background-color: rgba($true-white, 0.1); }
 }
 
 .router-link-active {

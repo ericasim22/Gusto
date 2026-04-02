@@ -8,14 +8,10 @@
 
 <style lang="scss" scoped>
 .page-title-container {
-  padding-top: 1rem;
+  padding-top: 1em;
 }
 
 .gusto-title {
   color: $clay; 
-  
-  @media (max-width: 768px) {
-    font-size: 3rem;
-  }
 }
 </style>
