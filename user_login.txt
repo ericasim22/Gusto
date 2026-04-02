@@ -5,7 +5,3 @@ L1Group20Gusto!
 User 1
 gusto@gmail.com
 123456
-
-User 2
-test@gmail.com
-123456
