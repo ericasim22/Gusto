@@ -4,6 +4,8 @@ import { getAuth, onAuthStateChanged } from "firebase/auth"
 import HomePage from '../views/HomePage.vue'
 import CreateAccountPage from '../views/CreateAccountPage.vue'
 import LoginPage from '../views/LoginPage.vue'
+import RequestLinkPage from '@/views/RequestLinkPage.vue'
+import ResetPasswordPage from '@/views/ResetPasswordPage.vue'
 import MyPantryView from '../views/MyPantryView.vue'
 import AddItemsPage from '../views/AddItemsPage.vue'
 import RecipesPage from '../views/RecipesPage.vue'
@@ -28,6 +30,18 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: LoginPage,
+      meta: {hideLayout: true}
+    },
+    {
+      path: '/request-link',
+      name: 'request',
+      component: RequestLinkPage,
+      meta: {hideLayout: true}
+    },
+    {
+      path: '/reset',
+      name: 'reset',
+      component: ResetPasswordPage,
       meta: {hideLayout: true}
     },
     {
