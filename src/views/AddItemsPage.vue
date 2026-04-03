@@ -73,6 +73,7 @@ const createEmptyRow = () => ({
 });
 
 const inventoryBatch = ref([createEmptyRow()]);
+const isSaving = ref(false);
 
 const addRow = () => {
   inventoryBatch.value.push(createEmptyRow());
@@ -106,11 +107,18 @@ const calculateDaysToExpiry = (expiryDateString) => {
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
 
+  if (isSaving.value) {
+    alert("Adding items to pantry...");
+    return;
+  }
+
   const user = auth.currentUser;
   if (!user) {
     alert("Please log in to save items to your pantry.");
     return;
   }
+
+  isSaving.value = true;
 
   try {
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
@@ -138,6 +146,8 @@ const saveToDatabase = async () => {
   } catch (error) {
     console.error("Error saving to Firebase: ", error);
     alert("There was an error saving your items. Check the console.");
+  } finally {
+    isSaving.value = false;
   }
 };
 </script>
