@@ -101,7 +101,7 @@ onMounted(() => {
         rawItems.forEach(item => {
           const rawName = item.itemName || 'Unnamed Item';
           const groupKey = rawName.trim().toLowerCase();
-          const displayName = rawName.trim().replace(/\b\w/g, char => char.toUpperCase());
+          const displayName = rawName.trim().toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
 
           if (!grouped[groupKey]) {
             grouped[groupKey] = { id: groupKey, name: displayName, expanded: false, subItems: [] };
