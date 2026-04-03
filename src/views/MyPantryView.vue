@@ -99,10 +99,12 @@ onMounted(() => {
         const grouped = {};
         
         rawItems.forEach(item => {
-          const name = item.itemName;
+          const rawName = item.itemName || 'Unnamed Item';
+          const groupKey = rawName.trim().toLowerCase();
+          const displayName = rawName.trim().replace(/\b\w/g, char => char.toUpperCase());
 
-          if (!grouped[name]) {
-            grouped[name] = { id: name, name: name, expanded: false, subItems: [] };
+          if (!grouped[groupKey]) {
+            grouped[groupKey] = { id: groupKey, name: displayName, expanded: false, subItems: [] };
           }
 
           const eDate = item.expiryDate.toDate();
@@ -128,9 +130,9 @@ onMounted(() => {
           const pDateFormatted = formatLocal(pDate);
           const eDateFormatted = formatLocal(eDate);
 
-          grouped[name].subItems.push({
+          grouped[groupKey].subItems.push({
             id: item.id, 
-            name: name,
+            name: displayName,
             qty: item.quantity,
             unit: item.unit,
             purchase: pDateFormatted,

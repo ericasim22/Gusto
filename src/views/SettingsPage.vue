@@ -71,7 +71,7 @@ onMounted(() => {
         const userRef = doc(db, 'users', user.uid);
         const userSnap = await getDoc(userRef);
         if (userSnap.exists()) {
-          expiryDays.value = userSnap.data().expiryAlert ?? 3;
+          expiryDays.value = userSnap.data().expiryAlert ?? 7;
           selectedDietary.value = userSnap.data().dietaryPrefs ?? [];
         }
         //const profileRef = doc(db, 'users', user.uid, 'profile', 'data');

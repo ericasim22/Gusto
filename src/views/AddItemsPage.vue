@@ -6,14 +6,8 @@
         <PageTitle>Add Items</PageTitle>
         <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
       </div>
-      
-      <button class="scan-btn">
-        <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-          <circle cx="12" cy="13" r="4"></circle>
-        </svg>
-        Scan Receipt
-      </button>
+      <input ref="receiptInput" type="file" accept=".png,.jpg,.jpeg,.jfif" style="display: none" @change="onFileSelected"/>
+      <ScanReceiptButton @scan="handleScan" :disabled="isScanning"/>
     </div>
 
     <div class="table-container">
@@ -53,6 +47,8 @@ import { getAuth } from 'firebase/auth';
 import firebaseApp, { db } from '../firebase.js'; 
 import PageTitle from '../components/PageTitle.vue';
 import AddItemRow from '../components/AddItemRow.vue';
+import ScanReceiptButton from '../components/ScanReceiptButton.vue';
+import axios from 'axios';
 
 const auth = getAuth(firebaseApp);
 
@@ -73,6 +69,7 @@ const createEmptyRow = () => ({
 });
 
 const inventoryBatch = ref([createEmptyRow()]);
+const isSaving = ref(false);
 
 const addRow = () => {
   inventoryBatch.value.push(createEmptyRow());
@@ -95,22 +92,21 @@ const isBatchValid = computed(() => {
   );
 });
 
-const calculateDaysToExpiry = (expiryDateString) => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const expiry = new Date(expiryDateString);
-  const diffTime = expiry - today;
-  return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-};
-
 const saveToDatabase = async () => {
   if (!isBatchValid.value) return;
+
+  if (isSaving.value) {
+    alert("Adding items to pantry...");
+    return;
+  }
 
   const user = auth.currentUser;
   if (!user) {
     alert("Please log in to save items to your pantry.");
     return;
   }
+
+  isSaving.value = true;
 
   try {
     const pantryRef = collection(db, `users/${user.uid}/pantryItems`);
@@ -138,8 +134,109 @@ const saveToDatabase = async () => {
   } catch (error) {
     console.error("Error saving to Firebase: ", error);
     alert("There was an error saving your items. Check the console.");
+  } finally {
+    isSaving.value = false;
   }
 };
+
+//scanning functionality
+const receiptInput = ref(null);
+
+const handleScan = () => {
+  receiptInput.value.click();
+};
+
+const toBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+};
+
+const scanReceipt = async (base64Image, mimeType) => {
+  const response = await axios.post(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`,
+    {
+      contents: [{
+        parts: [
+          {
+            inline_data: {
+              mime_type: mimeType,
+              data: base64Image
+            }
+          },
+          {
+            text: `You are a receipt scanner for a food pantry app. Extract only food items from this receipt.
+
+Return ONLY a valid JSON array, no explanation, no markdown, no backticks. Example:
+[
+  {
+    "itemName": "Chicken Breast",
+    "quantity": 2,
+    "unit": "pc",
+    "purchaseDate": "${getTodayDate()}",
+    "expiryDate": null,
+    "category": "Poultry & Meat"
+  }
+]
+
+Rules:
+- "unit" must be one of: "g", "ml", "pc"
+- "purchaseDate" is today if not on receipt: ${getTodayDate()}
+- "expiryDate" is null if not printed on receipt
+- "category" must be one of: "Poultry & Meat", "Seafood", "Dairy", "Vegetables & Fruits", "Grains & Carbs", "Condiments", "Beverages", "Frozen", "Snacks", "Other"
+- Skip non-food items like bags, tax, discounts
+- quantity must be a number`
+          }
+        ]
+      }]
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': import.meta.env.VITE_GEMINI_API_KEY 
+      }
+    }
+  );
+
+  const rawText = response.data.candidates[0].content.parts[0].text;
+  return JSON.parse(rawText);
+};
+
+const isScanning = ref(false);
+const onFileSelected = async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  isScanning.value = true;
+
+  try {
+    const base64 = await toBase64(file);
+    const scannedItems = await scanReceipt(base64, file.type);
+
+    if (scannedItems.length > 0) {
+      inventoryBatch.value = scannedItems.map(item => ({
+        name: item.itemName,
+        quantity: item.quantity,
+        unit: item.unit.toLowerCase(),
+        purchaseDate: item.purchaseDate ?? getTodayDate(),
+        expiryDate: item.expiryDate ?? '',
+        category: item.category ?? 'Other'
+      }));
+    } else {
+      alert("No food items detected on the receipt.");
+    }
+  } catch (err) {
+    console.error("Receipt scan failed:", err);
+    alert("Failed to scan receipt. Please try again or add items manually.");
+  } finally {
+    isScanning.value = false;
+  }
+};
+
+
 </script>
 
 <style lang="scss" scoped>
@@ -189,28 +286,6 @@ const saveToDatabase = async () => {
   font-size: 1.2rem;
   color: $brown;
   margin-bottom: 0; 
-}
-
-.scan-btn {
-  display: flex;
-  align-items: center;
-  background-color: $light-blue;
-  color: $black;
-  font-size: 1em;
-  font-weight: bold;
-  border: none;
-  border-radius: 1.5em;
-  padding: 0.75rem 1.5rem;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  
-  &:hover { background-color: color.adjust($light-blue, $lightness: -10%); }
-}
-
-.camera-icon {
-  width: 1.25em;
-  height: 1.25em;;
 }
 
 .table-container {
