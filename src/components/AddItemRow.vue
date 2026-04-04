@@ -1,7 +1,7 @@
 <template>
   <tr>
     <td>
-      <input type="text" v-model="item.name" class="form-control custom-input" placeholder="e.g. Pork Ribs" />
+      <input type="text" v-model="item.name" class="form-control custom-input" placeholder="e.g. Rice" />
     </td>
     <td>
       <input type="number" v-model="item.quantity" class="form-control custom-input" min="1" placeholder="0" />
@@ -11,7 +11,7 @@
         <option value="pc">pc</option>
         <option value="g">g</option>
         <option value="tsp">tsp</option>
-        <option value="Tbsp">Tbsp</option>
+        <option value="tbsp">tbsp</option>
         <option value="cup">cup</option>
         <option value="ml">ml</option>
       </select>

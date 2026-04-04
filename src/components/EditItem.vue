@@ -23,7 +23,7 @@
               <option value="pc">pc</option>
               <option value="g">g</option>
               <option value="tsp">tsp</option>
-              <option value="Tbsp">Tbsp</option>
+              <option value="tbsp">tbsp</option>
               <option value="cup">cup</option>
               <option value="ml">ml</option>
             </select>

@@ -111,7 +111,6 @@ const times = ['0–15', '15–30', '30–45', '45–60', '>60'];
 onMounted(() => {
   onAuthStateChanged(auth, async (user) => {
     if (user) {
-
       try {
         //const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
         //const profileSnap = await getDoc(profileRef);
@@ -134,17 +133,20 @@ onMounted(() => {
         const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
         const grouped = {};
+
         rawItems.forEach(item => {
-          const name = item.itemName;
-          if (!grouped[name]) {
-            // We store the name and a running total of the quantity
-            grouped[name] = { 
+          const name = item.itemName || "Unknown";
+          const unit = item.unit || "pc";
+          const key = `${name.toLowerCase()}_${unit.toLowerCase()}`;
+
+          if (!grouped[key]) {
+            grouped[key] = { 
               name: name, 
               totalQty: 0, 
-              unit: item.unit 
+              unit: unit 
             };
           }
-          grouped[name].totalQty += parseInt(item.quantity || 0);
+          grouped[key].totalQty += parseInt(item.quantity || 0);
         });
 
         // Convert the object back to an array for the SearchBar
@@ -159,8 +161,13 @@ onMounted(() => {
 
 // Adds an ingredient from the search bar to the selectedIngredients list
 const addIngredient = (item) => {
-  if (!selectedIngredients.value.find(i => i.name === item.name)) {
+  const isDuplicate = selectedIngredients.value.find(
+    i => i.name === item.name && i.qty === item.qty
+  );
+  if (!isDuplicate) {
     selectedIngredients.value.push(item);
+  } else {
+    window.alert(`${item.name} (${item.qty}) is already in your search list.`);
   }
 };
 

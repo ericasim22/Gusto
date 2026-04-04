@@ -23,9 +23,12 @@
             <div class="qty-group">
               <input type="number" class="pill-input qty-input" v-model.number="ing.requiredQty" min="0" />
               <select class="pill-input unit-select" v-model="ing.unit">
-                <option value="g">g</option>
-                <option value="ml">ml</option>
                 <option value="pc">pc</option>
+                <option value="g">g</option>
+                <option value="tsp">tsp</option>
+                <option value="Tbsp">tbsp</option>
+                <option value="cup">cup</option>
+                <option value="ml">ml</option>
               </select>
             </div>
             <div v-if="ing.name && isItemInPantry(ing.name) && !isUnitMatch(ing)" class="error-text error-unit">Unit mismatch</div>
