@@ -289,15 +289,6 @@ const handleInventoryDeduction = async (deductionList) => {
 <style lang="scss" scoped>
 @use "sass:color";
 
-$true-white: #FFFFFF;
-$terracotta: #A98467;
-$clay: #6C584C;
-$red: #FF8E7F;
-$black: #262626;
-$grey: #F1F1F1;
-$green: #A3B18A;
-$brown: #582F0E;
-
 .main-content {
   flex: 1;
 }
