@@ -1,7 +1,7 @@
 <template>
   <div class="add-items-container">
     
-    <div class="header-container">
+    <div class="p-lg-5 header-container">
       <div class="header-text">
         <PageTitle>Add Items</PageTitle>
         <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
@@ -246,12 +246,8 @@ const onFileSelected = async (event) => {
 @use "sass:color";
 
 .add-items-container {
-  padding: 2.5em;
-  max-width: 75em;
-  margin: 0 auto;
   position: relative;
   z-index: 1;
-  font-family: 'Inter', sans-serif;
 
   &::before {
     content: "";
@@ -274,16 +270,7 @@ const onFileSelected = async (event) => {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 2em;
 }
-
-// .header-text {
-//   flex: 1;
-// }
-
-// .page-title {
-//   margin-bottom: 10px;
-// }
 
 .description {
   font-size: 1.2rem;
@@ -295,7 +282,8 @@ const onFileSelected = async (event) => {
   border-radius: 0.5em;
   overflow: hidden; 
   margin-bottom: 1.25em;
-  box-shadow: 0 0.25em 0.25em color.adjust($black, $lightness: 75%);
+  margin: 0 3em;
+  box-shadow: 0 0.25em 0.25em 0 color.adjust($black, $lightness: 75%);
 }
 
 .custom-table {
@@ -321,6 +309,7 @@ const onFileSelected = async (event) => {
 
 .button-group {
   text-align: right;
+  margin: 1.5em 3em;
 }
 
 .save-btn,

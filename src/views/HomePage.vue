@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page">
+  <div class="p-lg-5 home-page">
     <PageTitle>Home Page</PageTitle>
     <div class = 'layout'>
       <ExpiringTable />

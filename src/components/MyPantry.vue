@@ -1,5 +1,5 @@
 <template>
-  <div class="pantry-container">
+  <div class="p-lg-5 pantry-container">
     <PageTitle class="page-title">My Pantry</PageTitle>
 
     <div class="controls-container">
@@ -200,20 +200,6 @@ const displayedItems = computed(() => {
 
 <style lang="scss" scoped>
 @use "sass:color";
-.pantry-container {
-  margin-left: 50px;
-  padding: 1rem 3rem;
-  font-family: 'Inter', sans-serif;
-  color: $black;
-  min-height: 100vh;
-}
-
-.page-title {
-  color: $clay;
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-}
 
 .controls-container {
   display: flex;

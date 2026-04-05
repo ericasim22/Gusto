@@ -1,5 +1,5 @@
 <template>
-  <div class="settings-page">
+  <div class="p-lg-5 settings-page">
     <div class="settings-header">
       <PageTitle>Profile Settings</PageTitle>
       <button class="edit-btn" @click="toggleEdit">
