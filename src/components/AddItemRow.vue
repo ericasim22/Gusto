@@ -4,6 +4,21 @@
       <input type="text" v-model="item.name" class="form-control custom-input" placeholder="e.g. Rice" />
     </td>
     <td>
+      <select v-model="item.category" class="form-select custom-input">
+        <option value="Produce">Produce</option>
+        <option value="Meat & Poultry">Meat & Poultry</option>
+        <option value="Seafood">Seafood</option>
+        <option value="Dairy & Eggs">Dairy & Eggs</option>
+        <option value="Grains & Carbs">Grains & Carbs</option>
+        <option value="Condiments & Spices">Condiments & Spices</option>
+        <option value="Pantry Staples">Pantry Staples</option>
+        <option value="Snacks & Sweets">Snacks & Sweets</option>
+        <option value="Beverages & Alcohol">Beverages & Alcohol</option>
+        <option value="Frozen Foods">Frozen Foods</option>
+        <option value="Miscellaneous / General">Miscellaneous / General</option>
+      </select>
+    </td>
+    <td>
       <input type="number" v-model="item.quantity" class="form-control custom-input" min="1" placeholder="0" />
     </td>
     <td>

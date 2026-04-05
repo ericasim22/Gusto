@@ -15,6 +15,7 @@
         <thead>
           <tr>
             <th>Item Name</th>
+            <th>Category</th>
             <th>Quantity</th>
             <th>Units</th>
             <th>Purchase Date</th>
@@ -62,6 +63,7 @@ const getTodayDate = () => {
 
 const createEmptyRow = () => ({
   name: '',
+  category: 'Miscellaneous / General',
   quantity: '',
   unit: 'pc',
   purchaseDate: getTodayDate(),
@@ -86,6 +88,7 @@ const removeRow = (index) => {
 const isBatchValid = computed(() => {
   return inventoryBatch.value.every(item => 
     item.name.trim() !== '' &&
+    item.category !== '' &&
     item.quantity !== '' && item.quantity > 0 &&
     item.purchaseDate !== '' &&
     item.expiryDate !== ''
@@ -119,7 +122,7 @@ const saveToDatabase = async () => {
       const eDate = new Date(eYear, eMonth - 1, eDay);
 
       await addDoc(pantryRef, {
-        category: 'General',
+        category: item.category,
         itemName: item.name,
         quantity: parseInt(item.quantity),
         unit: item.unit,
@@ -178,7 +181,7 @@ Return ONLY a valid JSON array, no explanation, no markdown, no backticks. Examp
     "unit": "pc",
     "purchaseDate": "${getTodayDate()}",
     "expiryDate": null,
-    "category": "Poultry & Meat"
+    "category": "Meat & Poultry"
   }
 ]
 
@@ -186,7 +189,7 @@ Rules:
 - "unit" must be one of: "g", "ml", "pc"
 - "purchaseDate" is today if not on receipt: ${getTodayDate()}
 - "expiryDate" is null if not printed on receipt
-- "category" must be one of: "Poultry & Meat", "Seafood", "Dairy", "Vegetables & Fruits", "Grains & Carbs", "Condiments", "Beverages", "Frozen", "Snacks", "Other"
+- "category" must be one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Condiments & Spices", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "Miscellaneous / General"
 - Skip non-food items like bags, tax, discounts
 - quantity must be a number`
           }
@@ -223,7 +226,7 @@ const onFileSelected = async (event) => {
         unit: item.unit.toLowerCase(),
         purchaseDate: item.purchaseDate ?? getTodayDate(),
         expiryDate: item.expiryDate ?? '',
-        category: item.category ?? 'Other'
+        category: item.category ?? 'Miscellaneous / General'
       }));
     } else {
       alert("No food items detected on the receipt.");
