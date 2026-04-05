@@ -23,12 +23,9 @@
             <div class="qty-group">
               <input type="number" class="pill-input qty-input" v-model.number="ing.requiredQty" min="0" />
               <select class="pill-input unit-select" v-model="ing.unit">
-                <option value="pc">pc</option>
                 <option value="g">g</option>
-                <option value="tsp">tsp</option>
-                <option value="Tbsp">tbsp</option>
-                <option value="cup">cup</option>
                 <option value="ml">ml</option>
+                <option value="pc">pc</option>
               </select>
             </div>
             <div v-if="ing.name && isItemInPantry(ing.name) && !isUnitMatch(ing)" class="error-text error-unit">Unit mismatch</div>
@@ -43,9 +40,9 @@
           <div class="text-center">
             <div 
               class="pill-input disabled d-flex justify-content-center align-items-center" 
-              :class="{ 'text-danger': (getStockForIngredient(ing) - ing.requiredQty) < 0 }"
+              :class="{ 'text-danger': getCumulativeLeftover(index) < 0 }"
             >
-              {{ getStockForIngredient(ing) - ing.requiredQty }} <span class="ms-1">{{ ing.unit }}</span>
+              {{ getCumulativeLeftover(index) }} <span class="ms-1">{{ ing.unit }}</span>
             </div>
           </div>
 
@@ -126,6 +123,23 @@ const localIngredients = reactive(
   }))
 );
 
+const getCumulativeLeftover = (currentIndex) => {
+  const targetIng = localIngredients[currentIndex];
+  if (!targetIng || !targetIng.name) return 0;
+
+  const initialStock = getStockForIngredient(targetIng);
+
+  let cumulativeUsed = 0;
+  for (let i = 0; i <= currentIndex; i++) {
+    const ing = localIngredients[i];
+    if (ing.name?.toLowerCase() === targetIng.name?.toLowerCase() && ing.unit === targetIng.unit) {
+      cumulativeUsed += (Number(ing.requiredQty) || 0);
+    }
+  }
+
+  return initialStock - cumulativeUsed;
+};
+
 // add row
 const addRow = () => {
   localIngredients.push({ name: '', requiredQty: 0, unit: 'pc' });
@@ -136,21 +150,18 @@ const removeRow = (index) => {
   localIngredients.splice(index, 1);
 };
 
-// Logic to check if inputs are valid
 const isValid = computed(() => {
-  return localIngredients.length > 0 && localIngredients.every(ing => {
-    const stock = getStockForIngredient(ing);
+  return localIngredients.length > 0 && localIngredients.every((ing, index) => {
     return (
       ing.name.trim() !== '' && 
       ing.requiredQty >= 0 && 
       isItemInPantry(ing.name) &&
       isUnitMatch(ing) &&
-      (stock - ing.requiredQty) >= 0
+      getCumulativeLeftover(index) >= 0
     );
   });
 });
 
-// final deletion confirmation + shows toast
 const handleConfirmDelete = () => {
   const confirmMsg = "Are you sure? This will remove these items from your inventory permanently.";
   
@@ -159,7 +170,6 @@ const handleConfirmDelete = () => {
   }
 };
 
-// Prompts user to confirm abandonment of deletion process
 const handleCancel = () => {
   if (confirm("Abandon the item removal process? This will not update your pantry.")) {
     emit('close');
