@@ -100,10 +100,9 @@ onMounted(() => {
         rawItems.forEach(item => {
           const rawName = item.itemName || 'Unnamed Item';
           const groupKey = rawName.trim().toLowerCase();
-          const displayName = rawName.trim().toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
 
           if (!grouped[groupKey]) {
-            grouped[groupKey] = { id: groupKey, name: displayName, expanded: false, subItems: [] };
+            grouped[groupKey] = { id: groupKey, name: rawName, expanded: false, subItems: [] };
           }
 
           const eDate = item.expiryDate.toDate();
@@ -131,7 +130,7 @@ onMounted(() => {
 
           grouped[groupKey].subItems.push({
             id: item.id, 
-            name: displayName,
+            name: rawName,
             qty: item.quantity,
             unit: item.unit,
             purchase: pDateFormatted,
@@ -171,8 +170,10 @@ const handleSave = async (updatedItemData) => {
     const [eDay, eMonth, eYear] = updatedItemData.expiry.split('-');
     const eDate = new Date(eYear, eMonth - 1, eDay);
 
+    const cleanName = updatedItemData.name.trim().toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+
     await updateDoc(docRef, {
-      itemName: updatedItemData.name,
+      itemName: cleanName,
       category: updatedItemData.category,
       quantity: parseInt(updatedItemData.qty),
       unit: updatedItemData.unit,
