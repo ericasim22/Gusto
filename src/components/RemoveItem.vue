@@ -44,12 +44,6 @@ defineEmits(['close', 'confirm']);
 
 <style lang="scss" scoped>
 @use "sass:color";
-$true-white: #FFFFFF;
-$terracotta: #A98467;
-$clay: #6C584C;
-$red: #FF8E7F;
-$black: #262626;
-$grey: #F1F1F1;
 
 .modal-overlay {
   position: fixed;
@@ -85,14 +79,21 @@ $grey: #F1F1F1;
 }
 
 .close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
   background: none;
   border: none;
   font-size: 1.5rem;
   color: $clay;
   cursor: pointer;
   font-weight: bold;
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
 }
-
 .warning-text {
   color: $terracotta;
   font-style: italic;

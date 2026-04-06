@@ -174,6 +174,7 @@ const handleSave = async (updatedItemData) => {
 
     await updateDoc(docRef, {
       itemName: updatedItemData.name,
+      category: updatedItemData.category,
       quantity: parseInt(updatedItemData.qty),
       unit: updatedItemData.unit,
       purchaseDate: Timestamp.fromDate(pDate),
@@ -221,7 +222,7 @@ const executeClearExpired = async () => {
     for (const item of expiredItems) {
       await addDoc(logsRef, {
         type: 'Wastage', 
-        category: item.category || 'General',
+        category: item.category || 'Miscellaneous / General',
         itemName: item.name || 'Unnamed Item', 
         unit: item.unit,
         dateOfAction: Timestamp.fromDate(new Date()), 
@@ -251,7 +252,7 @@ const handleConfirmDelete = async () => {
       
       await addDoc(logsRef, {
         type: 'Wastage', 
-        category: selectedItem.value.category || 'General',
+        category: selectedItem.value.category || 'Miscellaneous / General',
         itemName: selectedItem.value.name || 'Unnamed Item', 
         unit: selectedItem.value.unit,
         dateOfAction: Timestamp.fromDate(new Date()), 

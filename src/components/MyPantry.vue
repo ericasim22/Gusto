@@ -55,17 +55,21 @@
     <div class="pantry-table">
       <div class="table-header">
         <div>Item Name</div>
+        <div>Category</div>
         <div>Qty (Serving)</div>
         <div>Purchase Date</div>
         <div>Expiry Date</div>
         <div>Days to Expiry</div>
         <div>Expiring</div>
-        <div></div> 
+        <div></div>
       </div>
 
       <div v-for="item in displayedItems" :key="item.id" class="table-body">
         <div class="table-row parent-row" @click="item.expanded = !item.expanded">
           <div class="font-bold">{{ item.name }}</div>
+          <div>
+            <span v-if="!item.expanded">{{ item.subItems[0]?.category || 'Miscellaneous / General' }}</span>
+          </div>
 
           <template v-for="(field, index) in 5" :key="index">
               <div>
@@ -101,6 +105,7 @@
             <div class="flex-align">
               {{ item.name }}
             </div>
+            <div>{{ subItem.category || 'Miscellaneous / General' }}</div>
             <div>{{ subItem.qty }} {{ subItem.unit }}</div>
             <div>{{ subItem.purchase }}</div>
             <div>{{ subItem.expiry }}</div>
@@ -263,7 +268,7 @@ const displayedItems = computed(() => {
 
 .table-header, .table-row {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 0.5fr;
+  grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 0.5fr;
   align-items: center;
   padding: 1rem 1.5rem;
   text-align: center;

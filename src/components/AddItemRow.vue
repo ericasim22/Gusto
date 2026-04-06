@@ -15,7 +15,7 @@
         <option value="Snacks & Sweets">Snacks & Sweets</option>
         <option value="Beverages & Alcohol">Beverages & Alcohol</option>
         <option value="Frozen Foods">Frozen Foods</option>
-        <option value="Miscellaneous / General">Misc / Others</option>
+        <option value="Miscellaneous / General">Miscellaneous / General</option>
       </select>
     </td>
     <td>

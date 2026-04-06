@@ -6,6 +6,7 @@
       <div class="edit-form-table">
         <div class="form-header">
           <div>Item Name</div>
+          <div>Category</div>
           <div>Quantity</div>
           <div>Purchase Date</div>
           <div>Expiry Date</div>
@@ -16,9 +17,23 @@
           <div>
             <input type="text" class="pill-input" v-model="formData.name" />
           </div>
+          <div>
+            <select class="pill-input" v-model="formData.category">
+              <option value="Produce">Fresh Produce</option>
+              <option value="Meat & Poultry">Meat & Poultry</option>
+              <option value="Seafood">Seafood</option>
+              <option value="Dairy & Eggs">Dairy & Eggs</option>
+              <option value="Grains & Carbs">Grains & Carbs</option>
+              <option value="Condiments & Spices">Spices & Condiments</option>
+              <option value="Pantry Staples">Pantry Staples</option>
+              <option value="Snacks & Sweets">Snacks & Sweets</option>
+              <option value="Beverages & Alcohol">Beverages & Alcohol</option>
+              <option value="Frozen Foods">Frozen Foods</option>
+              <option value="Miscellaneous / General">Miscellaneous / General</option>
+            </select>
+          </div>
           <div class="qty-group">
             <input type="number" class="pill-input qty-input" v-model="formData.qty" />
-            <!-- <input type="text" class="pill-input unit-input" v-model="formData.unit" /> -->
             <select class="pill-input unit-input" v-model="formData.unit">
               <option value="pc">pc</option>
               <option value="g">g</option>
@@ -57,6 +72,7 @@ const props = defineProps({
     type: Object,
     default: () => ({
       name: '',
+      category: 'Miscellaneous / General',
       qty: 2,
       unit: 'ml',
       purchase: '',
@@ -114,12 +130,27 @@ watch(
     Object.assign(formData, {
       ...newVal,
       name: newVal.name || '',
+      category: newVal.category || 'Miscellaneous / General',
       unit: newVal.unit || '',
       purchase: dateReformat(newVal.purchase),
       expiry: dateReformat(newVal.expiry)
     });
   },
   { immediate: true }
+);
+
+watch(
+  () => formData.expiry,
+  (newExpiry) => {
+    if (newExpiry && newExpiry.length === 10) {
+      const [year, month, day] = newExpiry.split('-');
+      const eDate = new Date(year, month - 1, day);
+      
+      formData.days = getDaysToExpiry(eDate);
+    } else {
+      formData.days = 'N';
+    }
+  }
 );
 
 function handleSave() {
@@ -173,7 +204,7 @@ function handleSave() {
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 1.5fr 1.5fr 1.5fr 1.5fr 1.5fr;
+  grid-template-columns: 1.5fr 1.5fr 1.2fr 1.5fr 1.5fr 1fr;
   gap: 1em;
   align-items: center;
   text-align: center;
@@ -219,7 +250,6 @@ function handleSave() {
   padding: 0.5em;
   font-family: 'Inter', sans-serif;
   text-align: center;
-  // box-sizing: border-box;
 }
 
 .qty-group {
