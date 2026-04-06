@@ -1,5 +1,5 @@
 <template>
-  <div class="p-lg-5 pantry-container">
+  <div class="p-4 p-lg-5 pantry-container">
     <PageTitle class="page-title">My Pantry</PageTitle>
 
     <div class="controls-container">
@@ -120,7 +120,7 @@
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                 </svg>
               </button>
-              <button class="icon-btn delete-btn" @click.stop="emitDelete(subItem)">
+              <button class="icon-btn" @click.stop="emitDelete(subItem)">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="3 6 5 6 21 6"></polyline>
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -235,7 +235,6 @@ const displayedItems = computed(() => {
     outline: none;
     width: 100%;
     font-size: 1rem;
-    font-family: 'Inter', sans-serif;
   }
 }
 
@@ -308,7 +307,7 @@ const displayedItems = computed(() => {
 }
 
 .table-row {
-  border-bottom: 2px solid $true-white;
+  border-bottom: 1px solid $true-white;
 }
 
 .parent-row {

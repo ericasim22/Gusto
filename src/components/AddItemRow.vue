@@ -1,10 +1,10 @@
 <template>
-  <tr>
+  <tr class="border-bottom">
     <td>
-      <input type="text" v-model="item.name" class="form-control custom-input" placeholder="e.g. Rice" />
+      <input type="text" v-model="item.name" class="custom-input" placeholder="e.g. Rice" />
     </td>
     <td>
-      <select v-model="item.category" class="form-select custom-input">
+      <select v-model="item.category" class="custom-input">
         <option value="Produce">Fresh Produce</option>
         <option value="Meat & Poultry">Meat & Poultry</option>
         <option value="Seafood">Seafood</option>
@@ -19,10 +19,10 @@
       </select>
     </td>
     <td>
-      <input type="number" v-model="item.quantity" class="form-control custom-input" min="1" placeholder="0" />
+      <input type="number" v-model="item.quantity" class="custom-input" min="1" placeholder="0" />
     </td>
     <td>
-      <select v-model="item.unit" class="form-select custom-input">
+      <select v-model="item.unit" class="custom-input">
         <option value="pc">pc</option>
         <option value="g">g</option>
         <option value="tsp">tsp</option>
@@ -32,10 +32,10 @@
       </select>
     </td>
     <td>
-      <input type="date" v-model="item.purchaseDate" class="form-control custom-input-date" />
+      <input type="date" v-model="item.purchaseDate" class="custom-input-date" />
     </td>
     <td>
-      <input type="date" v-model="item.expiryDate" class="form-control custom-input-date" />
+      <input type="date" v-model="item.expiryDate" class="custom-input-date" />
     </td>
     <td class="action-cell">
       <button @click="$emit('remove')" class="delete-btn" title="Remove Row">
@@ -64,34 +64,35 @@ defineEmits(['remove']);
 
 .custom-input,
 .custom-input-date {
-  background-color: $grey; 
-  border: 1px;
-  border-radius: 8px;
-  padding: 10px;
+  height: 2.75em;
   width: 100%;
-  color: #262626; 
-  transition: background-color 0.2s, border 0.2s;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  color: $black;
+  background-color: $grey;
+  outline: none;
 }
 
 .custom-input-date {
-  min-width: 170px;
+  min-width: 10em;
 }
 
 tbody td {
   padding: 0.25em;
 }
 
-.action-cell {
-  text-align: center;
-}
-
 .delete-btn {
+  height: 100%;
+  width: 100%;
   background: none;
   border: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: $dark-grey;
-  transition: color 0.2s;
-
-  &:hover { color: color.adjust($black, $lightness: -5%) }
+  
+  &:hover { color: $black; }
 }
 </style>

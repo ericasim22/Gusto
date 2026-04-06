@@ -28,7 +28,7 @@
         </div>
       </div>
 
-      <div class="col-lg-4 mt-lg-5 pt-lg-5">
+      <div class="col-lg-4 mt-lg-5 pt-lg-5 ingredient-wrapper">
         <div class="filter-card ingredient-box p-4 mt-4 mb-4 rounded-4 shadow-sm">
           <h5 class="fw-bold mb-3">Ingredient(s)</h5>
           <SearchBar :items="pantryItems" @selected="addIngredient" />
@@ -44,7 +44,7 @@
         <DropdownCheckbox title="Dietary Restriction(s)" :options="dietary" v-model="selectedDietary" />
         <DropdownCheckbox title="Time (mins)" :options="times" v-model="selectedTime" :is-single="true" />
 
-        <button class="btn btn-carrot w-100 mt-1" @click="handleRecipeSearch">
+        <button class="btn btn-carrot mt-1" @click="handleRecipeSearch">
           Search Recipe!
         </button>
       </div>
@@ -320,30 +320,45 @@ const parseSpoonacularResponse = (recipe) => {
 .display-4 {
   color: $clay
 }
+
 .col-4, .col-3 {
   color: $brown
 }
+
 .recipe-box { 
   background-color: $tan;
 }
+
 .recipe-card {
   background-color: $light-beige;
 }
+
+.ingredient-wrapper {
+  padding-top: 0 !important;
+}
+
 .ingredient-box {
   background-color: $green;
   color: $brown;
 }
 
+@media (min-width: 992px) {
+  .ingredient-wrapper {
+    padding-top: 3.75em !important;
+  }
+}
+
 .btn-carrot {
   background-image: url('@/assets/carrot_btn.png');
   background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-color: transparent;
+  // background-repeat: no-repeat;
+  // background-position: center;
+  // background-color: transparent;
+  width: 100%;
   height: 100px;
   color: $brown;
   font-weight: bold;
-  font-size: 1.3rem;
+  font-size: 1.3em;
   border: none;
   display: flex;
   align-items: center;

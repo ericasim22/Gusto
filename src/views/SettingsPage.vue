@@ -1,5 +1,5 @@
 <template>
-  <div class="p-lg-5 settings-page">
+  <div class="p-4 p-lg-5 settings-page">
     <div class="settings-header">
       <PageTitle>Profile Settings</PageTitle>
       <button class="edit-btn" @click="toggleEdit">
@@ -7,20 +7,24 @@
       </button>
     </div>
 
-    <div class="two-col">
-      <AccountDetails
-        :userEmail="userEmail"
-        :avatarInitial="avatarInitial"
-        @change-password="handleChangePassword"
-      />
-      <PantryPreferences
-        v-model:expiryDays="expiryDays"
-        v-model:selectedDietary="selectedDietary"
-        :dietaryOptions="dietaryOptions"
-        :isEditing="isEditing"
-        :saveMsg="saveMsg"
-        :isSaveMsgError="isSaveMsgError"
-      />
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <AccountDetails
+          :userEmail="userEmail"
+          :avatarInitial="avatarInitial"
+          @change-password="handleChangePassword"
+        />
+      </div>
+      <div class="col-lg-6">
+        <PantryPreferences
+          v-model:expiryDays="expiryDays"
+          v-model:selectedDietary="selectedDietary"
+          :dietaryOptions="dietaryOptions"
+          :isEditing="isEditing"
+          :saveMsg="saveMsg"
+          :isSaveMsgError="isSaveMsgError"
+        />
+      </div>
     </div>
 
     <div class="logout-wrap">
@@ -152,8 +156,7 @@ const handleSignOut = () => {
 @use "sass:color";
 
 .settings-page {
-  padding: 2rem 2.5rem;
-  min-height: 100vh;
+  padding: 2em 2.5em;
   background-color: $white;
 }
 
@@ -161,47 +164,44 @@ const handleSignOut = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 2em;
 }
 
 .edit-btn {
   background-color: $green;
   color: $black;
   border: none;
-  border-radius: 25px;
-  padding: 0.5rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 10em;
+  padding: 0.5em 1.5em;
+  font-size: 1em;
+  font-weight: bold;
   cursor: pointer;
-}
-
-.edit-btn:hover {
-  background-color: color.adjust($green, $lightness: -15%);
-}
-
-.two-col {
-  display: flex;
-  gap: 2rem;
+  
+  &:hover {
+    filter: brightness(90%);
+    transition: all 0.2s ease-in-out;
+  }
 }
 
 .logout-wrap {
   display: flex;
   justify-content: flex-end;
-  margin-top: 2rem;
+  margin-top: 2em;
 }
 
 .logout-btn {
   background-color: $red;
   color: $black;
   border: none;
-  border-radius: 25px;
-  padding: 0.5rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 10em;
+  padding: 0.5em 1.5em;
+  font-size: 1em;
+  font-weight: bold;
   cursor: pointer;
-}
 
-.logout-btn:hover {
-  background-color: color.adjust($red, $lightness: -10%);
+  &:hover {
+    filter: brightness(90%);
+    transition: all 0.2s ease-in-out;
+  }
 }
 </style>

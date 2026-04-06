@@ -102,6 +102,7 @@ export default {
 <style lang="scss" scoped>
 
 .expiring-section {
+  min-width: 18em;
   width: 100%;
 }
 
@@ -116,10 +117,11 @@ export default {
 }
 
 .table-card {
+  min-width: 18em;
+  width: 100%;
   background-color: $tan;
   border-radius: 1em;
   padding: 1em;
-  width: 27.5em;
 }
 
 .expiry-table {

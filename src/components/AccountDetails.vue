@@ -8,7 +8,10 @@
       <label>Email</label>
       <input type="text" :value="userEmail" disabled />
     </div>
-    <a href="#" class="change-password-link" @click.prevent="$emit('change-password')">Change Password</a>
+    <!-- <a href="#" class="change-password-link" @click.prevent="$emit('change-password')">Change Password</a> -->
+    <div class="change-password-wrap">
+      <button class="change-password-btn" @click.prevent="$emit('change-password')">Change Password</button>
+    </div>
   </div>
 </template>
 
@@ -85,5 +88,27 @@ defineEmits(['change-password']);
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: underline;
+}
+
+.change-password-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2em;
+}
+
+.change-password-btn {
+  background-color: $dark-grey;
+  color: $black;
+  border: none;
+  border-radius: 10em;
+  padding: 0.5em 1.5em;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(90%);
+    transition: all 0.2s ease-in-out;
+  }
 }
 </style>

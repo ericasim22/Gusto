@@ -1,9 +1,14 @@
 <template>
-  <div class="p-lg-5 home-page">
+  <div class="p-4 p-lg-5 home-page">
     <PageTitle>Home Page</PageTitle>
-    <div class = 'layout'>
-      <ExpiringTable />
-      <Dashboard />
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <ExpiringTable />
+      </div>
+      <div class="col-lg-1"></div>
+      <div class="col-lg-6">
+        <Dashboard />
+      </div>
     </div>
   </div>
 </template>
@@ -21,23 +26,7 @@ export default {
     Dashboard
   }
 };
-
 </script>
 
 <style lang='scss'scoped>
-.layout{
-  display: grid;
-  grid-template-columns: 0.9fr 1.6fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.layout > *{
-  flex: 1;
-  min-width: 0;
-}
-
-.home-page{
-  padding: 0 40px 40px 40px;
-}
 </style>

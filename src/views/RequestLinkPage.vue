@@ -158,7 +158,10 @@ input:hover {
   margin-top: 0.5em;
   transition: background-color 0.2s;
 
-  &:hover { background-color: color.adjust($green, $lightness: -10%); }
+  &:hover {
+    filter: brightness(90%);
+    transition: all 0.2s ease-in-out;
+  }
 
   &:disabled {
     opacity: 0.5;

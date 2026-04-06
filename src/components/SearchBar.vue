@@ -89,7 +89,7 @@ const handleBlur = () => {
   transition: border-color 0.2s;
 
   &:focus-within {
-    border-color: rgba(0,0,0,0.1);
+    border-color: rgba($black, 0.1);
   }
 
   .search-icon {

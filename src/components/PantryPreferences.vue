@@ -79,30 +79,31 @@ const toggleDietary = (pref) => {
   flex-direction: column;
   gap: 0.3rem;
   margin-bottom: 1rem;
-}
 
-.label-input-wrap label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: $brown;
-}
+  label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $brown;
+  }
 
-.label-input-wrap input {
-  height: 2.4em;
-  font-size: 1rem;
-  border-radius: 25px;
-  border: solid 1px $dark-grey;
-  padding: 0 0.8rem;
-  background-color: $white;
-}
+  input {
+    height: 2.4em;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: 1px solid $dark-grey;
+    padding: 0 0.8rem;
+    background-color: $white;
+    outline: none;
 
-.label-input-wrap input:disabled {
-  background-color: $white;
-  color: $dark-grey;
-}
+    &:hover {
+      box-shadow: 0.1em 0.1em $dark-grey;
+    }
 
-.label-input-wrap input:hover {
-  box-shadow: 0.1em 0.1em $dark-grey;
+    &:disabled {
+      background-color: $white;
+      color: $dark-grey;
+    }
+  }
 }
 
 .dietary-section {
@@ -124,18 +125,18 @@ const toggleDietary = (pref) => {
   cursor: pointer;
   font-size: 1rem;
   color: $clay;
-}
 
-.checkbox-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: $green;
-  cursor: pointer;
-}
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: $green;
+    cursor: pointer;
+  }
 
-.checkbox-label span.checked {
-  font-weight: 600;
-  color: color.adjust($gusto-green, $lightness: -5%);
+  span.checked {
+    font-weight: 600;
+    color: color.adjust($gusto-green, $lightness: -5%);
+  }
 }
 
 .save-msg {

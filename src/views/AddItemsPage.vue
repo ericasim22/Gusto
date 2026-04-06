@@ -1,7 +1,7 @@
 <template>
   <div class="add-items-container">
     
-    <div class="p-lg-5 header-container">
+    <div class="p-4 p-lg-5 header-container">
       <div class="header-text">
         <PageTitle>Add Items</PageTitle>
         <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
@@ -283,28 +283,28 @@ const onFileSelected = async (event) => {
   overflow: hidden; 
   margin-bottom: 1.25em;
   margin: 0 3em;
-  box-shadow: 0 0.25em 0.25em 0 color.adjust($black, $lightness: 75%);
+  box-shadow: 0 0.1em 0.1em 0 color.adjust($black, $lightness: 60%);
 }
 
 .custom-table {
   width: 100%;
   border-collapse: collapse;
-}
 
-.custom-table thead {
-  background-color: $green;
-}
+  thead {
+    background-color: $green;
+  }
 
-.custom-table tbody tr {
-  background-color: $true-white;
-  border-bottom: 2px solid $grey;
-  transition: background-color 0.2s;
+  tbody tr {
+    height: 3.5em;
+    background-color: $true-white;
+    transition: background-color 0.2s;
 
-  &:hover { background-color: color.adjust($white, $lightness: -2%); }
-}
+    // &:hover { background-color: color.adjust($white, $lightness: -2%); }
+  }
 
-.custom-table th {
-  padding: 10px;
+  th {
+    padding: 10px;
+  }
 }
 
 .button-group {
