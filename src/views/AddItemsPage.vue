@@ -121,9 +121,11 @@ const saveToDatabase = async () => {
       const [eYear, eMonth, eDay] = item.expiryDate.split('-');
       const eDate = new Date(eYear, eMonth - 1, eDay);
 
+      const cleanName = item.name.trim().toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+
       await addDoc(pantryRef, {
         category: item.category,
-        itemName: item.name,
+        itemName: cleanName,
         quantity: parseInt(item.quantity),
         unit: item.unit,
         purchaseDate: Timestamp.fromDate(pDate),
