@@ -5,17 +5,17 @@
     </td>
     <td>
       <select v-model="item.category" class="form-select custom-input">
-        <option value="Produce">Produce</option>
+        <option value="Produce">Fresh Produce</option>
         <option value="Meat & Poultry">Meat & Poultry</option>
         <option value="Seafood">Seafood</option>
         <option value="Dairy & Eggs">Dairy & Eggs</option>
         <option value="Grains & Carbs">Grains & Carbs</option>
-        <option value="Condiments & Spices">Condiments & Spices</option>
+        <option value="Condiments & Spices">Spices & Condiments</option>
         <option value="Pantry Staples">Pantry Staples</option>
         <option value="Snacks & Sweets">Snacks & Sweets</option>
         <option value="Beverages & Alcohol">Beverages & Alcohol</option>
         <option value="Frozen Foods">Frozen Foods</option>
-        <option value="Miscellaneous / General">Miscellaneous / General</option>
+        <option value="Miscellaneous / General">Misc / Others</option>
       </select>
     </td>
     <td>
