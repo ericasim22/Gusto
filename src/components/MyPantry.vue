@@ -268,7 +268,7 @@ const displayedItems = computed(() => {
 
 .table-header, .table-row {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 0.5fr;
+  grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 40px;
   align-items: center;
   padding: 1rem 1.5rem;
   text-align: center;
@@ -279,6 +279,10 @@ const displayedItems = computed(() => {
     align-items: center;
     justify-content: center;
   }
+
+  min-width: 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 
   & > div:first-child {
     justify-content: flex-start;

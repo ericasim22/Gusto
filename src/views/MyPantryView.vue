@@ -95,7 +95,6 @@ onMounted(() => {
 
       onSnapshot(orderedPantryCollection, (snapshot) => {
         const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-
         const grouped = {};
         
         rawItems.forEach(item => {

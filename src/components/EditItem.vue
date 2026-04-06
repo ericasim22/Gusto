@@ -186,7 +186,8 @@ function handleSave() {
   border: 6px solid $clay;
   border-radius: 1.5em;
   padding: 2em 3em;
-  max-width: 1000px;
+  width: 95%;
+  max-width: 1400px;
 }
 
 .modal-title {
@@ -204,7 +205,7 @@ function handleSave() {
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 1.5fr 1.5fr 1.2fr 1.5fr 1.5fr 1fr;
+  grid-template-columns: 2.5fr 2fr 1.5fr 1.5fr 1.5fr 1fr;
   gap: 1em;
   align-items: center;
   text-align: center;
@@ -232,7 +233,7 @@ function handleSave() {
   padding: 0.5em;
   font-family: 'Inter', sans-serif;
   text-align: center;
-  // box-sizing: border-box;
+  box-sizing: border-box;
   transition: background-color 0.2s, box-shadow 0.2s;
 
   &:hover {
@@ -257,8 +258,8 @@ function handleSave() {
   gap: 0.5em;
   justify-content: center;
   
-  .qty-input { width: 5.5em; }
-  .unit-input { width: 4.5em; }
+  .qty-input { flex: 1; min-width: 0; }
+  .unit-input { flex: 1; min-width: 0; }
 }
 
 .modal-actions {
