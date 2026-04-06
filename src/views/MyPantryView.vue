@@ -25,7 +25,7 @@
         <div v-if="showSuccessToast" class="custom-toast rect-toast shadow-lg">
           <div class="toast-header">
             <div class="header-left">
-              <strong>Success!</strong>
+              <strong>🎉 Success!</strong>
             </div>
             <button type="button" class="btn-close" @click="showSuccessToast = false" aria-label="Close"></button>
           </div>

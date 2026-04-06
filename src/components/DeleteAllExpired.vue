@@ -2,7 +2,7 @@
   <div class="custom-modal-overlay" @click.self="$emit('close')">
     <div class="custom-modal-content">
       <div class="modal-header">
-        <h2>Confirm Action</h2>
+        <h2>Delete All Expired</h2>
         <button class="close-btn" @click="$emit('close')">✖</button>
       </div>
       <p class="warning-text">This action cannot be undone</p>
@@ -43,7 +43,7 @@ defineEmits(['close', 'confirm']);
   border-radius: 24px;
   padding: 2rem 3rem;
   width: 90%;
-  max-width: 500px;
+  max-width: 600px;
   text-align: center;
   position: relative;
 }
@@ -55,7 +55,7 @@ defineEmits(['close', 'confirm']);
   
   h2 {
     color: $clay;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     margin: 0;
     text-align: center;
@@ -85,11 +85,11 @@ defineEmits(['close', 'confirm']);
   margin-top: 0.5rem;
   margin-bottom: 2rem;
   border-bottom: 1px solid $clay;
-  padding-bottom: 1rem;
+  padding-bottom: 0.5rem;
 }
 
 .confirm-question {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: $clay;
   margin-bottom: 2.5rem;
   line-height: 1.4;
