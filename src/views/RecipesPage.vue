@@ -86,9 +86,6 @@ import DropdownCheckbox from '@/components/DropdownCheckbox.vue';
 import RecipeDetails from '@/components/TheRecipeDetails.vue';
 import DownloadPdf from '@/components/TheDownloadPdf.vue';
 
-// Dummy json for testing / dev
-import dummyRawData from '@/assets/dummy_raw_data.json';
-
 const router = useRouter();
 const auth = getAuth();
 
@@ -208,114 +205,90 @@ watch(
   { immediate: true }
 );
 
-// Maps our dietary labels to Spoonacular's diet and intolerances params
-const dietaryToDiet = { 'Vegetarian': 'vegetarian', 'Vegan': 'vegan' };
-const dietaryToIntolerance = {
-  'No Gluten':   'gluten',
-  'No Dairy':    'dairy',
-  'No Nuts':     'tree nut',
-  'No Shellfish':'shellfish',
-  'No Soy':      'soy'
-};
-// Maps our time range strings to Spoonacular's maxReadyTime (minutes)
-const timeToMaxMinutes = { '0–15': 15, '15–30': 30, '30–45': 45, '45–60': 60 };
-
-// Builds params, calls Spoonacular, parses, and caches results into recipes
+// Builds a prompt, calls OpenAI, parses JSON, and caches results into recipes
 const handleRecipeSearch = async () => {
   try {
-    // this is a temporary tool to enable testing without api calls
-    let rawResults = [];
+    // Build prompt
+    const ingredientList = selectedIngredients.value.length > 0
+      ? selectedIngredients.value.map(i => `${i.name} (${i.qty})`).join(', ')
+      : 'any ingredients';
 
-    if (import.meta.env.VITE_USE_DUMMY_DATA === 'true') {
-      console.log("DEBUG [RecipesPage]: Using dummy data from assets.");
-      rawResults = dummyRawData.results;
-    } else {
-      // Call Spoonacular
-      const params = new URLSearchParams();
-      params.append('apiKey', import.meta.env.SPOONACULAR_API_KEY);
-      params.append('number', '5');
-      params.append('addRecipeInformation', 'true');
-      params.append('fillIngredients', 'true');
-      params.append('instructionsRequired', 'true');
+    const cuisineList = selectedCuisines.value.length > 0
+      ? selectedCuisines.value.join(', ')
+      : 'any cuisine';
 
-      // Ingredients selected from pantry via SearchBar
-      if (selectedIngredients.value.length > 0) {
-        params.append('includeIngredients', selectedIngredients.value.map(i => i.name).join(','));
-      }
+    const dietaryList = selectedDietary.value.length > 0
+      ? selectedDietary.value.join(', ')
+      : 'no restrictions';
 
-      // Cuisines (Spoonacular accepts comma-separated values matching our labels exactly)
-      if (selectedCuisines.value.length > 0) {
-        params.append('cuisine', selectedCuisines.value.join(','));
-      }
+    const timeConstraint = selectedTime.value.length > 0
+      ? `ready in ${selectedTime.value[0]} minutes`
+      : 'any cook time';
 
-      // Dietary — split into diet param (vegetarian/vegan) and intolerances param (everything else)
-      // Halal is not supported by Spoonacular and is silently skipped
-      const dietValues = selectedDietary.value.map(d => dietaryToDiet[d]).filter(Boolean);
-      if (dietValues.length > 0) {
-        // Vegan is more restrictive than vegetarian — prefer it if both selected
-        params.append('diet', dietValues.includes('vegan') ? 'vegan' : dietValues[0]);
-      }
-      const intoleranceValues = selectedDietary.value.map(d => dietaryToIntolerance[d]).filter(Boolean);
-      if (intoleranceValues.length > 0) {
-        params.append('intolerances', intoleranceValues.join(','));
-      }
+    const prompt = `You are a recipe assistant. Suggest 3 recipes based on the following criteria:
+- Ingredients available: ${ingredientList}
+- Cuisine(s): ${cuisineList}
+- Dietary requirements: ${dietaryList}
+- Time: ${timeConstraint}
 
-      // Time — selectedTime is single-select, so take index 0; '>60' has no maxReadyTime limit
-      if (selectedTime.value.length > 0 && timeToMaxMinutes[selectedTime.value[0]]) {
-        params.append('maxReadyTime', timeToMaxMinutes[selectedTime.value[0]]);
-      }
+Return ONLY a valid JSON array with no explanation, no markdown, no backticks. Each recipe must follow this exact format:
+[
+  {
+    "name": "Recipe Name",
+    "cuisine": "Cuisine Type",
+    "time_mins": 30,
+    "ingredients": [
+      { "name": "Ingredient Name", "amount": 100, "unit": "g" }
+    ],
+    "steps": [
+      "Step 1 description.",
+      "Step 2 description."
+    ]
+  }
+]
 
-      const endpoint = `https://api.spoonacular.com/recipes/complexSearch?${params.toString()}`;
-      const response = await fetch(endpoint);
-      const rawData = await response.json();
-      const rawResults = rawData.results || [];
-    }
+Rules:
+- "unit" should be a standard cooking unit (g, ml, pc, tbsp, tsp, cup, etc.)
+- "amount" must be a number
+- "time_mins" must be a number
+- Strictly respect all dietary requirements
+- Return exactly 3 recipes`;
 
-    // Parse and cache each recipe
-    recipes.value = rawResults.map(raw => {
-      const fullParsed = parseSpoonacularResponse(raw);
-      return {
-        id: raw.id,
-        name: fullParsed.name,
-        time: fullParsed.time_mins,
-        displayIngredients: fullParsed.ingredients.slice(0, 5).map(i => i.name),
-        fullData: fullParsed
-      };
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${import.meta.env.VITE_OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7
+      })
     });
 
-    console.log(`DEBUG [RecipesPage]: Cached ${recipes.value.length} recipes.`);
+    const data = await response.json();
+    const rawText = data.choices[0].message.content.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(rawText);
+
+    recipes.value = parsed.map((r, index) => ({
+      id: index,
+      name: r.name,
+      time: r.time_mins,
+      displayIngredients: r.ingredients.slice(0, 5).map(i => i.name),
+      fullData: r
+    }));
+
+    console.log(`DEBUG [RecipesPage]: Got ${recipes.value.length} recipes from OpenAI.`);
   } catch (error) {
-    console.error("Error fetching recipe details:", error);
+    console.error("Error fetching recipes from OpenAI:", error);
   }
 };
 
-// Set active recipe using cached recipe data 
+// Set active recipe using cached recipe data
 const selectRecipe = (recipe) => {
   activeRecipe.value = recipe.fullData;
   console.log("DEBUG [RecipesPage]: Recipe Details opened for:", activeRecipe.value.name);
-};
-
-// transform spoonacular API response to a simpler format for downstream modals
-const parseSpoonacularResponse = (recipe) => {
-  if (!recipe) return null;
-
-  return {
-    name: recipe.title || "Untitled Recipe",
-
-    cuisine: recipe.cuisines?.length > 0 
-      ? recipe.cuisines.join(', ') 
-      : "Fusion / International",
-
-    time_mins: recipe.readyInMinutes || 0,
-    
-    ingredients: (recipe.extendedIngredients || []).map(ing => ({
-      name: ing.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
-      amount: ing.measures?.metric?.amount || ing.amount,
-      unit: ing.measures?.metric?.unitShort || ing.unit || 'pc'
-    })),
-
-    steps: recipe.analyzedInstructions?.[0]?.steps?.map(s => s.step) || []
-  };
 };
 </script>
 
