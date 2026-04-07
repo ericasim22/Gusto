@@ -3,7 +3,7 @@
     <PageTitle class="page-title">My Pantry</PageTitle>
 
     <div class="controls-container">
-      <SearchBar v-model="searchQuery"/>
+      <SearchBar class="search-bar-custom" v-model="searchQuery"/>
       
       <div class="filters">
         <button class="filter-btn" :class="hasExpired ? 'red-tint' : 'yellow-tint'" @click="$emit('open-clear-expired')">
@@ -213,29 +213,8 @@ const displayedItems = computed(() => {
   gap: 1rem;
 }
 
-.search-bar {
-  flex: 1;
-  max-width: 600px;
-  background: $light-beige;
-  border-radius: 20px;
-  padding: 0.75rem 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  .search-icon {
-    width: 20px;
-    height: 20px;
-    color: $dark-grey;
-  }
-
-  input {
-    background: transparent;
-    border: none;
-    outline: none;
-    width: 100%;
-    font-size: 1rem;
-  }
+.search-bar-custom {
+  min-width: 50%;
 }
 
 .filters {
