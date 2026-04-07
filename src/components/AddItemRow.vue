@@ -19,7 +19,7 @@
       </select>
     </td>
     <td>
-      <input type="number" v-model="item.quantity" class="custom-input qty-input" min="1" placeholder="0" />
+      <input type="number" v-model="item.quantity" class="custom-input" min="1" placeholder="0" />
     </td>
     <td>
       <select v-model="item.unit" class="custom-input">
@@ -80,10 +80,6 @@ defineEmits(['remove']);
 
 .category-select {
   min-width: 200px;
-}
-
-.qty-input {
-  max-width: 90px;
 }
 
 tbody td {

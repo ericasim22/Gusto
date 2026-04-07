@@ -16,8 +16,8 @@
           <tr>
             <th>Item Name</th>
             <th>Category</th>
-            <th>Quantity</th>
-            <th>Units</th>
+            <th class="col-qty">Quantity</th>
+            <th class="col-unit">Units</th>
             <th>Purchase Date</th>
             <th>Expiry Date</th>
             <th></th> 
@@ -302,6 +302,14 @@ const onFileSelected = async (event) => {
 
   th {
     padding: 10px;
+  }
+  
+  .col-qty {
+    width: 100px;
+  }
+  
+  .col-unit {
+    width: 120px;
   }
 }
 
