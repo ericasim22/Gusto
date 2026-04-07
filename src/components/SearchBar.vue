@@ -5,20 +5,21 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      
-      <input 
-        type="text" 
-        placeholder="Search items by name..." 
-        v-model="searchQuery"
-        @focus="showResults = true"
+
+      <input
+        type="text"
+        placeholder="Search items by name..."
+        :value="inputValue"
+        @input="updateValue"
+        @focus="handleFocus"
         @blur="handleBlur"
       />
     </div>
 
-    <ul v-if="showResults && searchQuery.trim()" class="dropdown-menu show w-100 shadow-sm mt-1">
+    <ul v-if="dropdown && showResults && inputValue.trim()" class="dropdown-menu show w-100 shadow-sm mt-1">
       <template v-if="filteredPantry.length">
-        <li v-for="item in filteredPantry" :key="item.name">
-          <button class="dropdown-item py-2" @mousedown="selectItem(item)">
+        <li v-for="item in filteredPantry" :key="`${item.name}-${item.qty}`">
+          <button class="dropdown-item py-2" @mousedown.prevent="selectItem(item)">
             <div class="d-flex justify-content-between">
               <span>{{ item.name }}</span>
               <small class="text-muted">{{ item.qty }}</small>
@@ -38,39 +39,66 @@
 <script setup>
 import { ref, computed } from 'vue';
 
-// Define the inventory list passed from the parent RecipesPage
+// Define the inventory list passed from the parent RecipesPage / MyPantry
 const props = defineProps({
+  modelValue: {
+    type: String,
+    default: ''
+  },
   items: {
     type: Array,
     default: () => []
+  },
+  dropdown: {
+    type: Boolean,
+    default: false
   }
 });
 
-const emit = defineEmits(['selected']);
-const searchQuery = ref('');      // user's search input
-const showResults = ref(false);   // controls dropdown visibility
+const emit = defineEmits(['update:modelValue', 'selected']);
+
+const showResults = ref(false);
+
+const inputValue = computed(() => props.modelValue ?? '');
 
 // Computed: Filter items prop based on user's search input
 const filteredPantry = computed(() => {
-  if (!props.items || !searchQuery.value.trim()) return [];
+  if (!props.items || !inputValue.value.trim()) return [];
 
-  const search = searchQuery.value.toLowerCase();
+  const search = inputValue.value.toLowerCase();
 
-  return props.items.filter(i => {
-    return i.name && i.name.toLowerCase().includes(search);
-  });
+  return props.items.filter(i =>
+    i.name && i.name.toLowerCase().includes(search)
+  );
 });
 
-// Emits selected item to parent and clears search input
-const selectItem = (item) => {
-  emit('selected', item);
-  searchQuery.value = '';
-  showResults.value = false;
+const updateValue = (e) => {
+  const value = e.target.value;
+  emit('update:modelValue', value);
+
+  if (props.dropdown) {
+    showResults.value = true;
+  }
+};
+
+const handleFocus = () => {
+  if (props.dropdown) {
+    showResults.value = true;
+  }
 };
 
 // Closes results dropdown after a short delay when the input loses focus
 const handleBlur = () => {
-  setTimeout(() => { showResults.value = false; }, 200);
+  if (props.dropdown) {
+    setTimeout(() => { showResults.value = false; }, 200);
+  }
+};
+
+// Emits selected item to parent and clears search input
+const selectItem = (item) => {
+  emit('selected', item);
+  emit('update:modelValue', '');
+  showResults.value = false;
 };
 </script>
 

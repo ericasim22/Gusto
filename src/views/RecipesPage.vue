@@ -31,7 +31,12 @@
       <div class="col-lg-4 mt-lg-5 pt-lg-5 ingredient-wrapper">
         <div class="filter-card ingredient-box p-4 mt-4 mb-4 rounded-4 shadow-sm">
           <h5 class="fw-bold mb-3">Ingredient(s)</h5>
-          <SearchBar :items="pantryItems" @selected="addIngredient" />
+           <SearchBar
+            v-model="ingredientSearch"
+            :items="pantryItems"
+            dropdown
+            @selected="addIngredient"
+          />
           <ul class="list-unstyled mt-3 mb-1 overflow-auto" style="max-height: 200px;">
             <li v-for="(ing, index) in selectedIngredients" :key="index" class="d-flex justify-content-between mb-2">
               <span>• {{ ing.name }}</span>
@@ -93,8 +98,7 @@ const selectedIngredients = ref([]);  // ingredients chosen by user
 const recipes = ref([]);              // list of recipes returned
 const activeRecipe = ref(null);       // holds recipe json parse into Details modal
 const showDownload = ref(false);      // toggles visibility of Download modal
-
-
+const ingredientSearch = ref('');     // ingredients searched by user
 
 // Filters State
 const selectedCuisines = ref([]);
@@ -313,7 +317,6 @@ const parseSpoonacularResponse = (recipe) => {
     steps: recipe.analyzedInstructions?.[0]?.steps?.map(s => s.step) || []
   };
 };
-
 </script>
 
 <style lang="scss" scoped>

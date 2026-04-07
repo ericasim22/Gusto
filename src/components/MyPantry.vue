@@ -3,13 +3,7 @@
     <PageTitle class="page-title">My Pantry</PageTitle>
 
     <div class="controls-container">
-      <div class="search-bar">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" placeholder="Search items by name..." v-model="searchQuery"/>
-      </div>
+      <SearchBar v-model="searchQuery"/>
       
       <div class="filters">
         <button class="filter-btn yellow-tint" @click="$emit('open-clear-expired')">
@@ -37,14 +31,14 @@
         <button class="filter-btn green-tint" @click="toggleSort('az')">
           A – Z
           <svg 
-              class="chevron-svg btn-chevron" 
-              :class="{'rotated': sortMode === 'az' && !sortAscending}" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              stroke-width="2" 
-              stroke-linecap="round" 
-              stroke-linejoin="round"
+            class="chevron-svg btn-chevron" 
+            :class="{'rotated': sortMode === 'az' && !sortAscending}" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
           >
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
@@ -72,32 +66,32 @@
           </div>
 
           <template v-for="(field, index) in 5" :key="index">
-              <div>
-                  <span v-if="!item.expanded">
-                      {{ 
-                        index === 0 ? `${getUrgentDetails(item).qty} ${getUrgentDetails(item).unit || ''}` :
-                        index === 1 ? getUrgentDetails(item).purchase : 
-                        index === 2 ? getUrgentDetails(item).expiry : 
-                        index === 3 ? getUrgentDetails(item).days : ''
-                      }}
-                      <span v-if="index === 4" class="status-dot" :class="getUrgentDetails(item).status"></span>
-                  </span>
-              </div>
+            <div>
+              <span v-if="!item.expanded">
+                {{ 
+                  index === 0 ? `${getUrgentDetails(item).qty} ${getUrgentDetails(item).unit || ''}` :
+                  index === 1 ? getUrgentDetails(item).purchase : 
+                  index === 2 ? getUrgentDetails(item).expiry : 
+                  index === 3 ? getUrgentDetails(item).days : ''
+                }}
+                <span v-if="index === 4" class="status-dot" :class="getUrgentDetails(item).status"></span>
+              </span>
+            </div>
           </template>
 
           <div class="action-col">
-              <svg 
-                  class="chevron-svg"
-                  :class="{ 'rotated': item.expanded }"
-                  viewBox="0 0 24 24"
-                  fill="none" 
-                  stroke="currentColor" 
-                  stroke-width="2" 
-                  stroke-linecap="round" 
-                  stroke-linejoin="round"
-              >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+            <svg 
+              class="chevron-svg"
+              :class="{ 'rotated': item.expanded }"
+              viewBox="0 0 24 24"
+              fill="none" 
+              stroke="currentColor" 
+              stroke-width="2" 
+              stroke-linecap="round" 
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
           </div>
       </div>
         <div v-if="item.expanded" class="child-rows-container">
@@ -136,7 +130,9 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+
 import PageTitle from '../components/PageTitle.vue';
+import SearchBar from '@/components/SearchBar.vue';
 
 const props = defineProps({
   items: {

@@ -74,7 +74,7 @@ const titleCase = (str) => {
   position: fixed;
   top: 0; left: 0;
   width: 100vw; height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba($black, 0.4);
   backdrop-filter: blur(2px);
   z-index: 2000;
 }
@@ -99,24 +99,25 @@ const titleCase = (str) => {
   border-color: $brown;
 }
 
-.btn-close-custom {
-  background: none;
-  border: none;
-  font-size: 3rem;
-  font-weight: bold;
-  color: $brown;
-  top: 10px;
-  right: 25px;
-  line-height: 1;
+.btn-close {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234B3131'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e");
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
 }
 
 .btn-next {
   background-color: $green;
   color: $black;
   border: none;
-  font-size: 1.4rem;
+  font-size: 1.4em;
   font-weight: bold;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
 
   &:hover {
     background-color: color.adjust($green, $lightness: -10%);
@@ -127,13 +128,6 @@ const titleCase = (str) => {
   &:active {
     transform: scale(0.98);
     background-color: color.adjust($green, $lightness: -15%);
-  }
-}
-
-.btn-close {
-  filter: brightness(0.5);
-  &:focus {
-    box-shadow: none;
   }
 }
 </style>

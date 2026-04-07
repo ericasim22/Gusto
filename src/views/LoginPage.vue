@@ -152,31 +152,32 @@
   display: flex;
   align-items: center;
   margin-bottom: 1.5em;
-}
 
-.label-input-wrap label {
-  width: 100px;
-  font-size: 1.25em;
-  font-weight: bold;
-  color: $darker-grey;
-  text-align: left;
-  margin-right: 1rem;
-}
+  label {
+    width: 100px;
+    font-size: 1.25em;
+    font-weight: bold;
+    color: $darker-grey;
+    text-align: left;
+    margin-right: 1rem;
+  }
 
-.label-input-wrap input {
-  width: 20em;
-  max-width: 400px;
-  height: 2.5em;
-  font-size: 1.25em;
-  margin-right: 1rem;
-  border-radius: 25px 25px;
-  border: solid $dark-grey;
-  padding: 0.8em;
-}
+  input {
+    width: 20em;
+    max-width: 400px;
+    height: 2.5em;
+    font-size: 1.25em;
+    margin-right: 1rem;
+    border-radius: 25px 25px;
+    border: solid $dark-grey;
+    padding: 0.8em;
+    outline: none;
 
-input:hover {
-  transition: box-shadow 0.2s;
-  box-shadow: 0.1em 0.1em $dark-grey;
+    &:hover {
+      transition: box-shadow 0.2s;
+      box-shadow: 0.1em 0.1em $dark-grey;
+    }
+  }
 }
 
 .reset-link {
