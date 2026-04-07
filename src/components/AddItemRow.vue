@@ -10,16 +10,16 @@
         <option value="Seafood">Seafood</option>
         <option value="Dairy & Eggs">Dairy & Eggs</option>
         <option value="Grains & Carbs">Grains & Carbs</option>
-        <option value="Condiments & Spices">Condiments & Spices</option>
+        <option value="Spices and Condiments">Spices and Condiments</option>
         <option value="Pantry Staples">Pantry Staples</option>
         <option value="Snacks & Sweets">Snacks & Sweets</option>
         <option value="Beverages & Alcohol">Beverages & Alcohol</option>
         <option value="Frozen Foods">Frozen Foods</option>
-        <option value="General / Misc">General / Misc</option>
+        <option value="Misc / Others">Misc / Others</option>
       </select>
     </td>
     <td>
-      <input type="number" v-model="item.quantity" class="custom-input" min="1" placeholder="0" />
+      <input type="number" v-model="item.quantity" class="custom-input qty-input" min="1" placeholder="0" />
     </td>
     <td>
       <select v-model="item.unit" class="custom-input">
@@ -80,6 +80,10 @@ defineEmits(['remove']);
 
 .category-select {
   min-width: 200px;
+}
+
+.qty-input {
+  max-width: 90px;
 }
 
 tbody td {

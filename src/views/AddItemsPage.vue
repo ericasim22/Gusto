@@ -63,7 +63,7 @@ const getTodayDate = () => {
 
 const createEmptyRow = () => ({
   name: '',
-  category: 'General / Misc',
+  category: 'Misc / Others',
   quantity: '',
   unit: 'pc',
   purchaseDate: getTodayDate(),
@@ -190,7 +190,8 @@ Rules:
 - "unit" must be one of: "g", "ml", "pc"
 - "purchaseDate" is today if not on receipt: ${getTodayDate()}
 - "expiryDate" is null if not printed on receipt
-- "category" must be one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Condiments & Spices", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "General / Misc"
+- "category" must be one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Spices and Condiments", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "Misc / Others"
+- If the item does not logically fit into any of the specific categories above, default to "Misc / Others"
 - Skip non-food items like bags, tax, discounts
 - quantity must be a number`
           }
@@ -227,7 +228,7 @@ const onFileSelected = async (event) => {
         unit: item.unit.toLowerCase(),
         purchaseDate: item.purchaseDate ?? getTodayDate(),
         expiryDate: item.expiryDate ?? '',
-        category: item.category ?? 'General / Misc'
+        category: item.category ?? 'Misc / Others'
       }));
     } else {
       alert("No food items detected on the receipt.");
