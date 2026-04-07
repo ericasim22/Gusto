@@ -63,7 +63,7 @@ const getTodayDate = () => {
 
 const createEmptyRow = () => ({
   name: '',
-  category: 'Miscellaneous / General',
+  category: 'General / Misc',
   quantity: '',
   unit: 'pc',
   purchaseDate: getTodayDate(),
@@ -144,7 +144,6 @@ const saveToDatabase = async () => {
   }
 };
 
-//scanning functionality
 const receiptInput = ref(null);
 
 const handleScan = () => {
@@ -191,7 +190,7 @@ Rules:
 - "unit" must be one of: "g", "ml", "pc"
 - "purchaseDate" is today if not on receipt: ${getTodayDate()}
 - "expiryDate" is null if not printed on receipt
-- "category" must be one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Condiments & Spices", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "Miscellaneous / General"
+- "category" must be one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Condiments & Spices", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "General / Misc"
 - Skip non-food items like bags, tax, discounts
 - quantity must be a number`
           }
@@ -228,7 +227,7 @@ const onFileSelected = async (event) => {
         unit: item.unit.toLowerCase(),
         purchaseDate: item.purchaseDate ?? getTodayDate(),
         expiryDate: item.expiryDate ?? '',
-        category: item.category ?? 'Miscellaneous / General'
+        category: item.category ?? 'General / Misc'
       }));
     } else {
       alert("No food items detected on the receipt.");
@@ -240,8 +239,6 @@ const onFileSelected = async (event) => {
     isScanning.value = false;
   }
 };
-
-
 </script>
 
 <style lang="scss" scoped>
@@ -300,8 +297,6 @@ const onFileSelected = async (event) => {
     height: 3.5em;
     background-color: $true-white;
     transition: background-color 0.2s;
-
-    // &:hover { background-color: color.adjust($white, $lightness: -2%); }
   }
 
   th {
@@ -342,5 +337,4 @@ const onFileSelected = async (event) => {
   
   &:hover:not(:disabled) { background-color: color.adjust($green, $lightness: -10%); }
 }
-
 </style>
