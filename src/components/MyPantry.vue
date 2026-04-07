@@ -62,7 +62,7 @@
         <div class="table-row parent-row" @click="item.expanded = !item.expanded">
           <div class="font-bold">{{ item.name }}</div>
           <div>
-            <span v-if="!item.expanded">{{ item.subItems[0]?.category || 'Miscellaneous / General' }}</span>
+            <span v-if="!item.expanded">{{ item.subItems[0]?.category || 'Misc / Others' }}</span>
           </div>
 
           <template v-for="(field, index) in 5" :key="index">
@@ -99,7 +99,7 @@
             <div class="flex-align">
               {{ item.name }}
             </div>
-            <div>{{ subItem.category || 'Miscellaneous / General' }}</div>
+            <div>{{ subItem.category || 'Misc / Others' }}</div>
             <div>{{ subItem.qty }} {{ subItem.unit }}</div>
             <div>{{ subItem.purchase }}</div>
             <div>{{ subItem.expiry }}</div>

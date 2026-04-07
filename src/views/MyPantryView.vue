@@ -228,7 +228,7 @@ const executeClearExpired = async () => {
     for (const item of expiredItems) {
       await addDoc(logsRef, {
         type: 'Wastage', 
-        category: item.category || 'Miscellaneous / General',
+        category: item.category || 'Misc / Others',
         itemName: item.name || 'Unnamed Item', 
         unit: item.unit,
         dateOfAction: Timestamp.fromDate(new Date()), 
@@ -258,7 +258,7 @@ const handleConfirmDelete = async () => {
       
       await addDoc(logsRef, {
         type: 'Wastage', 
-        category: selectedItem.value.category || 'Miscellaneous / General',
+        category: selectedItem.value.category || 'MMisc / Others',
         itemName: selectedItem.value.name || 'Unnamed Item', 
         unit: selectedItem.value.unit,
         dateOfAction: Timestamp.fromDate(new Date()), 

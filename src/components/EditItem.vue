@@ -29,7 +29,7 @@
               <option value="Snacks & Sweets">Snacks & Sweets</option>
               <option value="Beverages & Alcohol">Beverages & Alcohol</option>
               <option value="Frozen Foods">Frozen Foods</option>
-              <option value="Miscellaneous / General">Miscellaneous / General</option>
+              <option value="Misc / Others">Misc / Others</option>
             </select>
           </div>
           <div class="qty-group">
@@ -72,7 +72,7 @@ const props = defineProps({
     type: Object,
     default: () => ({
       name: '',
-      category: 'Miscellaneous / General',
+      category: 'Misc / Others',
       qty: 2,
       unit: 'ml',
       purchase: '',
@@ -130,7 +130,7 @@ watch(
     Object.assign(formData, {
       ...newVal,
       name: newVal.name || '',
-      category: newVal.category || 'Miscellaneous / General',
+      category: newVal.category || 'Misc / Others',
       unit: newVal.unit || '',
       purchase: dateReformat(newVal.purchase),
       expiry: dateReformat(newVal.expiry)
