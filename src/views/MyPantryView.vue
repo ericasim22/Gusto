@@ -258,7 +258,7 @@ const handleConfirmDelete = async () => {
       
       await addDoc(logsRef, {
         type: 'Wastage', 
-        category: selectedItem.value.category || 'MMisc / Others',
+        category: selectedItem.value.category || 'Misc / Others',
         itemName: selectedItem.value.name || 'Unnamed Item', 
         unit: selectedItem.value.unit,
         dateOfAction: Timestamp.fromDate(new Date()), 

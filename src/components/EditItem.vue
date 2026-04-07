@@ -19,7 +19,7 @@
           </div>
           <div>
             <select class="pill-input" v-model="formData.category">
-              <option value="Produce">Fresh Produce</option>
+              <option value="Produce">Produce</option>
               <option value="Meat & Poultry">Meat & Poultry</option>
               <option value="Seafood">Seafood</option>
               <option value="Dairy & Eggs">Dairy & Eggs</option>
