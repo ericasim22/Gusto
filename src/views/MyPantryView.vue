@@ -2,6 +2,7 @@
     <main class="main-content">
       <MyPantry 
         :items="pantryItems"
+        :has-expired="isPantryExpired"
         @open-edit="openEditModal" 
         @open-delete="openDeleteModal" 
         @open-clear-expired="openConfirmClearModal"
@@ -52,7 +53,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
@@ -74,6 +75,11 @@ const showRemoveModal = ref(false);
 const showConfirmClearModal = ref(false);
 const showSuccessToast = ref(false);
 const selectedItem = ref(null);
+const isPantryExpired = computed(() => {
+  return pantryItems.value.some(group => 
+    group.subItems.some(item => item.status === 'red')
+  );
+});
 
 onMounted(() => {
   if (route.query.showRemoveModal === 'true' && route.query.recipeData) {

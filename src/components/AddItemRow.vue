@@ -4,18 +4,18 @@
       <input type="text" v-model="item.name" class="custom-input" placeholder="e.g. Rice" />
     </td>
     <td>
-      <select v-model="item.category" class="custom-input">
-        <option value="Produce">Fresh Produce</option>
+      <select v-model="item.category" class="custom-input category-select">
+        <option value="Produce">Produce</option>
         <option value="Meat & Poultry">Meat & Poultry</option>
         <option value="Seafood">Seafood</option>
         <option value="Dairy & Eggs">Dairy & Eggs</option>
         <option value="Grains & Carbs">Grains & Carbs</option>
-        <option value="Condiments & Spices">Spices & Condiments</option>
+        <option value="Spices and Condiments">Spices and Condiments</option>
         <option value="Pantry Staples">Pantry Staples</option>
         <option value="Snacks & Sweets">Snacks & Sweets</option>
         <option value="Beverages & Alcohol">Beverages & Alcohol</option>
         <option value="Frozen Foods">Frozen Foods</option>
-        <option value="Miscellaneous / General">Miscellaneous / General</option>
+        <option value="Misc / Others">Misc / Others</option>
       </select>
     </td>
     <td>
@@ -76,6 +76,10 @@ defineEmits(['remove']);
 
 .custom-input-date {
   min-width: 10em;
+}
+
+.category-select {
+  min-width: 200px;
 }
 
 tbody td {

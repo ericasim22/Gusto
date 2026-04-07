@@ -6,7 +6,7 @@
       <SearchBar v-model="searchQuery"/>
       
       <div class="filters">
-        <button class="filter-btn yellow-tint" @click="$emit('open-clear-expired')">
+        <button class="filter-btn" :class="hasExpired ? 'red-tint' : 'yellow-tint'" @click="$emit('open-clear-expired')">
           Clear Expired
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
             <polyline points="3 6 5 6 21 6"></polyline>
@@ -138,6 +138,10 @@ const props = defineProps({
   items: {
     type: Array,
     required: true
+  },
+  hasExpired: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -253,6 +257,7 @@ const displayedItems = computed(() => {
   &.blue-tint { background-color: $light-blue; color: $black; }
   &.green-tint { background-color: $tan; color: $black; }
   &.yellow-tint { background-color: $yellow; color: $black; }
+  &.red-tint { background-color: $red; color: $black; }
 }
 
 .pantry-table {
