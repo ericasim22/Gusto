@@ -26,6 +26,10 @@
                 <option value="g">g</option>
                 <option value="ml">ml</option>
                 <option value="pc">pc</option>
+                <option value="tsp">tsp</option>
+                <option value="tbsp">tbsp</option>
+                <option value="cup">cup</option>
+
               </select>
             </div>
             <div v-if="ing.name && isItemInPantry(ing.name) && !isUnitMatch(ing)" class="error-text error-unit">Unit mismatch</div>

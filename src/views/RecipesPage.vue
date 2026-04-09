@@ -62,6 +62,13 @@
       @next="showDownload = true" 
     />
 
+    <MissingRecipeItems
+      v-if="showMissingModal"
+      :missing-items="missingIngredientsList"
+      @close="showMissingModal = false"
+      @cook-anyway="cookAnyway"
+    />
+
     <DownloadPdf 
       v-if="showDownload" 
       :recipe="activeRecipe" 
@@ -85,17 +92,23 @@ import SearchBar from '@/components/SearchBar.vue';
 import DropdownCheckbox from '@/components/DropdownCheckbox.vue';
 import RecipeDetails from '@/components/TheRecipeDetails.vue';
 import DownloadPdf from '@/components/TheDownloadPdf.vue';
+import MissingRecipeItems from '@/components/MissingRecipeItems.vue';
 
 const router = useRouter();
 const auth = getAuth();
 
 // Data state
-const pantryItems = ref([]);          // total inventory list
-const selectedIngredients = ref([]);  // ingredients chosen by user
-const recipes = ref([]);              // list of recipes returned
-const activeRecipe = ref(null);       // holds recipe json parse into Details modal
-const showDownload = ref(false);      // toggles visibility of Download modal
-const ingredientSearch = ref('');     // ingredients searched by user
+const pantryItems = ref([]);                // total inventory list
+const selectedIngredients = ref([]);        // ingredients chosen by user
+const recipes = ref([]);                    // list of recipes returned
+const activeRecipe = ref(null);             // holds recipe json parse into Details modal
+const showDownload = ref(false);            // toggles visibility of Download modal
+const ingredientSearch = ref('');           // ingredients searched by user
+const structuredPantry = ref([]);           // pantry used for exact stock matching
+const showMissingModal = ref(false);        // toggles visibility of missing ingredients warning
+const missingIngredientsList = ref([]);     // list of ingredients missing / insufficient
+const availableIngredientsList = ref([]);   // list of ingredient in stock
+const pendingRecipe = ref(null);            // temporarily hold recipe data while checking pantry stock
 
 // Filters State
 const selectedCuisines = ref([]);
@@ -150,6 +163,8 @@ onMounted(() => {
           grouped[key].totalQty += parseInt(item.quantity || 0);
         });
 
+        structuredPantry.value = Object.values(grouped);
+
         // Convert the object back to an array for the SearchBar
         pantryItems.value = Object.values(grouped).map(item => ({
           name: item.name,
@@ -178,18 +193,98 @@ const closeAllModals = () => {
   showDownload.value = false;
 };
 
-// Navigates user to MyPantry after confirming to cook
-const goToPantrySync = (recipe) => {
-  console.log("Redirecting to Remove Items for recipe:", recipe.name);
-  // later push to deleting items (not settled on this design)
+const proceedToPantrySync = (recipePayload) => {
   closeAllModals();
+  showMissingModal.value = false;
   router.push({ 
     name: 'pantry', 
     query: { 
       showRemoveModal: 'true',
-      recipeData: JSON.stringify(recipe)
+      recipeData: JSON.stringify(recipePayload)
     } 
   });
+};
+
+const isFuzzyMatch = (name1, name2) => {
+  if (!name1 || !name2) return false;
+  
+  const n1 = name1.toLowerCase().trim();
+  const n2 = name2.toLowerCase().trim();
+
+  if (n1 === n2) return true;
+  
+  if (n1 + 's' === n2 || n2 + 's' === n1) return true;
+  
+  if (n1 + 'es' === n2 || n2 + 'es' === n1) return true;
+  
+  if (n1.replace(/ies$/, 'y') === n2 || n2.replace(/ies$/, 'y') === n1) return true;
+
+  return false;
+};
+
+const goToPantrySync = (recipe) => {
+  missingIngredientsList.value = [];
+  availableIngredientsList.value = [];
+  pendingRecipe.value = recipe;
+
+  // Check each required ingredient against the pantry
+  recipe.ingredients.forEach(reqIng => {
+    const nameMatches = structuredPantry.value.filter(
+      p => isFuzzyMatch(p.name, reqIng.name)
+    );
+
+    if (nameMatches.length === 0) {
+      // Item not in pantry
+      missingIngredientsList.value.push({
+        name: reqIng.name,
+        need: reqIng.amount,
+        have: 0,
+        unit: reqIng.unit
+      });
+    } else {
+      // Item exists
+      const exactMatch = nameMatches.find(
+        p => (p.unit || '').toLowerCase() === (reqIng.unit || '').toLowerCase()
+      );
+
+      if (exactMatch) {
+        // Have the exact unit, check if we have enough quantity
+        if (exactMatch.totalQty >= reqIng.amount) {
+          availableIngredientsList.value.push(reqIng);
+        } else {
+          missingIngredientsList.value.push({
+            name: reqIng.name,
+            need: reqIng.amount,
+            have: exactMatch.totalQty,
+            unit: reqIng.unit
+          });
+
+          if (exactMatch.totalQty > 0) {
+            // Cap partial stock for the deduction modal
+            availableIngredientsList.value.push({ ...reqIng, amount: exactMatch.totalQty });
+          }
+        }
+      } else {
+        // Unit Mismatch (Name exists, but units differ)
+        availableIngredientsList.value.push(reqIng);
+      }
+    }
+  });
+
+  if (missingIngredientsList.value.length > 0) {
+    closeAllModals(); 
+    showMissingModal.value = true;
+  } else {
+    proceedToPantrySync(recipe);
+  }
+};
+
+const cookAnyway = () => {
+  const modifiedRecipe = {
+    ...pendingRecipe.value,
+    ingredients: availableIngredientsList.value
+  };
+  proceedToPantrySync(modifiedRecipe);
 };
 
 // If either recipeDetail or downloadPDF active, disable scroll
