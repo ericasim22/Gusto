@@ -105,8 +105,7 @@ defineEmits(['close', 'confirm']);
   padding: 0.75em 2em;
   font-weight: bold;
   font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($grey, $lightness: -10%); }
 }
@@ -119,8 +118,7 @@ defineEmits(['close', 'confirm']);
   padding: 0.75em 2em;
   font-weight: bold;
   font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }

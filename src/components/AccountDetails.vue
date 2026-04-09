@@ -30,21 +30,21 @@ defineEmits(['change-password']);
 .settings-section {
   flex: 1;
   background-color: $tan;
-  border-radius: 20px;
-  padding: 1.75rem 2rem;
+  border-radius: 1.5em;
+  padding: 1.75em 2em;
 }
 
 .section-title {
   color: $brown;
   font-weight: bold;
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
+  font-size: 1.2em;
+  margin-bottom: 1em;
 }
 
 .avatar-wrap {
   display: flex;
   justify-content: center;
-  margin: 0.5rem 0 1rem 0;
+  margin: 0.5em 0 1em 0;
 }
 
 .avatar {
@@ -53,7 +53,7 @@ defineEmits(['change-password']);
   border-radius: 50%;
   background-color: $gusto-green;
   color: $true-white;
-  font-size: 2rem;
+  font-size: 2em;
   font-weight: bold;
   display: flex;
   align-items: center;
@@ -63,29 +63,29 @@ defineEmits(['change-password']);
 .label-input-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  margin-bottom: 1rem;
+  gap: 0.3em;
+  margin-bottom: 1em;
 }
 
 .label-input-wrap label {
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 600;
   color: $brown;
 }
 
 .label-input-wrap input {
   height: 2.4em;
-  font-size: 1rem;
-  border-radius: 25px;
+  font-size: 1em;
+  border-radius: 1.5em;
   border: solid 1px $dark-grey;
-  padding: 0 0.8rem;
+  padding: 0 0.8em;
   background-color: $white;
   color: $dark-grey;
 }
 
 .change-password-link {
   color: $blue;
-  font-size: 0.9rem;
+  font-size: 0.9em;
   font-weight: 500;
   text-decoration: underline;
 }
@@ -104,7 +104,6 @@ defineEmits(['change-password']);
   padding: 0.5em 1.5em;
   font-size: 1em;
   font-weight: bold;
-  cursor: pointer;
 
   &:hover {
     filter: brightness(90%);

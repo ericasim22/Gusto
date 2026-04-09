@@ -2,7 +2,7 @@
   <div class="modal-overlay" @click.self="handleCancel">
     <div class="modal-content remove-modal">
       <h2 class="modal-title">Remove Cooked Items</h2>
-      <p class="subtitle">Confirm the quantities used for <strong>{{ recipe.name }}</strong>:</p>
+      <p class="subtitle">Confirm the quantities used for <strong>{{ recipe.name }}</strong>.</p>
       
       <div class="remove-form-table">
         <div class="form-header">
@@ -22,14 +22,13 @@
           <div class="qty-group-wrapper position-relative">
             <div class="qty-group">
               <input type="number" class="pill-input qty-input" v-model.number="ing.requiredQty" min="0" />
-              <select class="pill-input unit-select" v-model="ing.unit">
+              <select class="pill-input unit-input" v-model="ing.unit">
                 <option value="g">g</option>
                 <option value="ml">ml</option>
                 <option value="pc">pc</option>
                 <option value="tsp">tsp</option>
                 <option value="tbsp">tbsp</option>
                 <option value="cup">cup</option>
-
               </select>
             </div>
             <div v-if="ing.name && isItemInPantry(ing.name) && !isUnitMatch(ing)" class="error-text error-unit">Unit mismatch</div>
@@ -65,7 +64,7 @@
         <button class="btn-add-row" @click="addRow">+ Add Row</button>
         <button class="btn-cancel" @click="handleCancel">Cancel</button>
         <button 
-          class="btn-save" 
+          class="btn-del" 
           :disabled="!isValid || isProcessing" 
           @click="handleConfirmDelete"
         >
@@ -191,7 +190,7 @@ const handleCancel = () => {
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba($black, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,9 +200,10 @@ const handleCancel = () => {
 .modal-content {
   background: $true-white;
   border: 6px solid $brown;
-  border-radius: 24px;
-  padding: 2rem 3rem;
+  border-radius: 1.5em;
+  padding: 2em 3em;
   width: 95%;
+  min-width: 650px;
   max-width: 1100px;
   max-height: 85vh;
   overflow-y: auto;
@@ -218,42 +218,54 @@ const handleCancel = () => {
 
 .subtitle {
   margin-bottom: 2rem;
-  color: #555;
+  color: $terracotta;
+  font-style: italic;
 }
 
 .form-header, .form-row {
   display: grid;
   grid-template-columns: 1.5fr 1.6fr 0.8fr 0.8fr 0.4fr; 
-  gap: 1.5rem;
+  gap: 1.5em;
   align-items: center;
 }
 
 .form-header {
   background-color: $green;
-  padding: 1rem;
-  font-weight: 700;
-  border-radius: 12px 12px 0 0;
-  color: $brown;
+  padding: 1em 1.5em;
+  font-weight: bold;
+  color: $black;
+  border-radius: 1.5em 1.5em 0 0;
 }
 
 .form-row {
-  padding: 1rem;
-  border-bottom: solid 2px $grey;
+  padding: 1em;
+  border-bottom: solid 2px $dark-grey; 
 }
 
 .pill-input {
   width: 100%;
-  height: 42px;
+  background-color: $white;
   border: 2px solid $dark-grey;
-  border-radius: 20px;
-  padding: 0 1rem;
+  border-radius: 1.5em;
+  padding: 0.5em;
   text-align: center;
   box-sizing: border-box;
-  
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    background-color: color.adjust($white, $lightness: -2.5%);
+    box-shadow: 0.1em 0.1em $dark-grey;
+  }
+
   &.disabled {
+    width: 100%;
     background-color: $light-beige;
+    border: 2px solid $dark-grey;
+    border-radius: 1.25em;
     border-color: transparent;
-    color: $black;
+    padding: 0.5em;
+    text-align: center;
+    pointer-events: none;
   }
 }
 
@@ -269,77 +281,80 @@ const handleCancel = () => {
 
 .qty-group {
   display: flex;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 200px;
-
-  .qty-input {
-    flex: 2;
-    text-align: left;
-  }
-  .unit-select {
-    flex: 1.2;
-    padding: 0 0.5rem;
-    cursor: pointer;
-  }
+  gap: 0.5em;
+  justify-content: center;
+  
+  .qty-input { flex: 1; min-width: 0; }
+  .unit-input { flex: 1; min-width: 0; }
 }
 
 .error-text {
   color: $red;
-  font-size: 0.75rem;
+  font-size: 0.75em;
   position: absolute;
-  bottom: -18px;
-  left: 10px;
+  bottom: -16px;
   white-space: nowrap;
+  width: 100%;
+  text-align: center;
 }
 
 .error-unit {
-  left: 0%;
-  transform: translateX(50%);
-  width: auto;
+  width: 100%;
   text-align: center;
 }
 
 .icon-btn {
   background: none;
   border: none;
-  cursor: pointer;
   color: $brown;
-  transition: all 0.2s;
+  transition: all 0.1s ease-in-out;
   
   &:hover {
     color: $red;
-    transform: scale(1.1);
   }
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 1rem;
-  margin-top: 2.5rem;
+  gap: 1em;
+  margin-top: 2.5em;
 }
 
-.btn-add-row, .btn-cancel, .btn-save {
-  border-radius: 20px;
-  padding: 0.75rem 2rem;
-  font-weight: 700;
+.text-danger {
+  color: $red;
+  font-weight: bold;
+
+}
+
+.btn-add-row,
+.btn-cancel,
+.btn-del {
+  color: $black;
   border: none;
-  cursor: pointer;
+  border-radius: 1.25em;
+  padding: 0.75em 2em;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
 }
 
-.btn-add-row { background-color: $green; }
-.btn-cancel { background: $yellow; }
-.btn-save { 
-  background: $red; 
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-  
+.btn-add-row {
+  background-color: $green;
+  &:hover { background-color: color.adjust($green, $lightness: -10%); }
 }
 
-.text-danger { color: $red; font-weight: bold; }
+.btn-cancel {
+  background-color: $yellow;
+  &:hover { background-color: color.adjust($yellow, $lightness: -10%); }
+}
 
-.btn-save:disabled {
-  filter: grayscale(0.5);
-  cursor: wait;
+.btn-del {
+  background-color: $red;
+  &:hover { background-color: color.adjust($red, $lightness: -10%); }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 </style>

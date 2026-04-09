@@ -311,16 +311,16 @@ const handleInventoryDeduction = async (deductionList) => {
 }
 
 .confirm-question {
-  font-size: 1.3rem;
+  font-size: 1.3em;
   color: $clay;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.5em;
   line-height: 1.4;
 }
 
 .modal-actions {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 1em;
 }
 
 .rect-toast {
@@ -330,37 +330,38 @@ const handleInventoryDeduction = async (deductionList) => {
   background-color: $true-white; 
   color: $black;
   width: 350px;
-  border-radius: 12px;
+  border-radius: 1em;
   z-index: 4000;
   border: 2px solid $brown;
   overflow: hidden;
 
   .toast-header {
     background-color: $green;
-    padding: 0.5rem 1rem;
+    padding: 0.5em 1em;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba($black, 0.05);
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.75em;
     }
 
     strong {
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: bold;
+      font-size: 1em;
       color: $brown;
     }
   }
+
   .toast-body {
-    padding: 1rem;
+    padding: 1em;
     
     p {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1em;
       line-height: 1.4;
       color: $black;
     }
@@ -370,7 +371,7 @@ const handleInventoryDeduction = async (deductionList) => {
     background-size: 0.8rem;
     box-shadow: none;
     opacity: 0.6;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease-in-out;
     
     &:hover {
       opacity: 1;

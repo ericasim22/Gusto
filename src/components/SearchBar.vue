@@ -108,13 +108,13 @@ const selectItem = (item) => {
   flex: 1;
   max-width: 800px;
   background: $tan;
-  border-radius: 20px;
-  padding: 0.5rem 1.5rem;
+  border-radius: 1.5em;
+  padding: 0.5em 1.5em;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.5em;
   border: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease-in-out;
 
   &:focus-within {
     border-color: rgba($black, 0.1);
@@ -131,7 +131,7 @@ const selectItem = (item) => {
     background: transparent;
     width: 100%;
     outline: none;
-    font-size: 0.95rem;
+    font-size: 0.95em;
     color: $black;
 
     &::placeholder {
@@ -141,7 +141,7 @@ const selectItem = (item) => {
 }
 
 .dropdown-menu {
-  border-radius: 12px;
+  border-radius: 1em;
   max-height: 250px;
   overflow-y: auto;
 }

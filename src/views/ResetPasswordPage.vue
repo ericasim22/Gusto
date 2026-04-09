@@ -110,7 +110,7 @@
 .logo-text {
   color: $gusto-green;
   font-weight: bold;
-  font-size: 2.5rem;
+  font-size: 2.5em;
   text-align: center;
 }
 
@@ -127,7 +127,7 @@
   width: 45em;
   height: 27em;
   background-color: $tan;
-  border-radius: 40px 40px;
+  border-radius: 2.5em 2.5em;
 }
 
 .reset-header {
@@ -143,8 +143,8 @@
 #userform {
   display: block;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 15px;
+  gap: 1em;
+  margin-top: 1em;
 }
 
 .label-input-wrap {
@@ -159,7 +159,7 @@
   font-weight: bold;
   color: $darker-grey;
   text-align: left;
-  margin-right: 1rem;
+  margin-right: 1em;
 }
 
 .label-input-wrap input {
@@ -167,14 +167,14 @@
   max-width: 400px;
   height: 2.5em;
   font-size: 1.25em;
-  margin-right: 1rem;
-  border-radius: 25px 25px;
+  margin-right: 1em;
+  border-radius: 1.5em 1.5em;
   border: solid $dark-grey;
   padding: 0.8em;
 }
 
 input:hover {
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s ease-in-out;
   box-shadow: 0.1em 0.1em $dark-grey;
 }
 
@@ -194,9 +194,9 @@ input:hover {
   color: $black;
   font-size: 1.5em;
   font-weight: bold;
-  border-radius: 30px 30px;
+  border-radius: 1.5em 1.5em;
   margin-top: 1.25em;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
 
   &:hover {
     filter: brightness(90%);

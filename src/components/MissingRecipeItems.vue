@@ -55,7 +55,7 @@ defineEmits(['close', 'cook-anyway']);
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba($black, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,9 +65,10 @@ defineEmits(['close', 'cook-anyway']);
 .modal-content {
   background: $true-white;
   border: 6px solid $brown;
-  border-radius: 24px;
+  border-radius: 1.5em;
   padding: 2.5em 3em;
   width: 95%;
+  min-width: 600px;
   max-width: 750px;
 }
 
@@ -80,14 +81,15 @@ defineEmits(['close', 'cook-anyway']);
 
 .missing-form-table {
   width: 100%;
+  min-width: 400px;
   max-width: 650px;
-  border-radius: 10px;
+  border-radius: 1em;
   background-color: $true-white;
 }
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 2fr 120px 120px; 
+  grid-template-columns: 2fr 7.5em 7.5em; 
   gap: 1em;
   align-items: center;
 }
@@ -95,16 +97,9 @@ defineEmits(['close', 'cook-anyway']);
 .form-header {
   background-color: $green;
   padding: 1em;
-  padding-right: calc(1em + 15px);
-  font-weight: 700;
-  border-radius: 10px 10px 0 0;
+  font-weight: bold;
+  border-radius: 1em 1em 0 0;
   color: $brown;
-}
-
-.table-body {
-  max-height: 30vh;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
 }
 
 .form-row {
@@ -112,9 +107,17 @@ defineEmits(['close', 'cook-anyway']);
   border-bottom: solid 2px $grey;
 }
 
+
+.table-body {
+  max-height: 30vh;
+  min-width: 20em;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 .pill-display {
   background-color: $light-beige;
-  border-radius: 20px;
+  border-radius: 1.5em;
   padding: 0.5em;
   text-align: center;
   font-weight: 600;
@@ -129,18 +132,28 @@ defineEmits(['close', 'cook-anyway']);
 }
 
 .btn-cancel, .btn-cook {
-  border-radius: 20px;
+  border-radius: 1.5em;
   padding: 0.75em 2em;
-  font-weight: 700;
+  font-weight: bold;
   border: none;
-  cursor: pointer;
-  transition: transform 0.1s;
-  
-  &:hover { transform: scale(1.05); }
+  transition: background-color 0.2s ease-in-out;
 }
 
-.btn-cancel { background: $grey; color: $black; }
-.btn-cook { background: $yellow; color: $black; }
+.btn-cancel {
+  background-color: $red;
+
+  &:hover {
+    background-color: color.adjust($red, $lightness: -5%);
+  }
+}
+
+.btn-cook {
+  background-color: $yellow;
+
+  &:hover {
+    background-color: color.adjust($yellow, $lightness: -5%);
+  }
+}
 
 .text-truncate {
   white-space: nowrap;

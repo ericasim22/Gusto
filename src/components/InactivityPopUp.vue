@@ -12,10 +12,10 @@
 
 <script>
 export default {
-    name:"InactivityPopUp",
-    props:{
-        countdown: Number
-    }
+  name:"InactivityPopUp",
+  props:{
+    countdown: Number
+  }
 }
 </script>
 
@@ -36,29 +36,29 @@ export default {
 
 .popup-box {
   background-color: $white;
-  padding: 2rem;
-  border-radius: 16px;
+  padding: 2em;
+  border-radius: 1em;
   width: 400px;
   max-width: 90%;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0.25em 1.25em rgba($black, 0.2);
 }
 
 .popup-title {
-  margin-bottom: 1rem;
-  font-size: 1.4rem;
+  margin-bottom: 1em;
+  font-size: 1.4em;
   font-weight: bold;
 }
 
 .popup-text {
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
+  margin-bottom: 1.5em;
+  font-size: 1em;
 }
 
 
 .popup-hint {
-  margin-top: 1rem;
-  font-size: 0.9rem;
+  margin-top: 1em;
+  font-size: 0.9em;
   color: $darker-grey;
 }
 
