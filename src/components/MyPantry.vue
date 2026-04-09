@@ -6,6 +6,15 @@
       <SearchBar class="search-bar-custom" v-model="searchQuery"/>
       
       <div class="filters">
+        <button class="filter-btn green-tint" @click="$emit('open-custom-meal')">
+          Cook Custom Meal
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+            <path d="M7 2v20"></path>
+            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+          </svg>
+        </button>
+
         <button class="filter-btn" :class="hasExpired ? 'red-tint' : 'yellow-tint'" @click="$emit('open-clear-expired')">
           Clear Expired
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
@@ -14,35 +23,12 @@
           </svg>
         </button>
 
-        <button class="filter-btn blue-tint" @click="toggleSort('expiry')">
-          Expiry <svg 
-              class="chevron-svg btn-chevron" 
-              :class="{'rotated': sortMode === 'expiry' && !sortAscending}" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              stroke-width="2" 
-              stroke-linecap="round" 
-              stroke-linejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-        <button class="filter-btn green-tint" @click="toggleSort('az')">
-          A – Z
-          <svg 
-            class="chevron-svg btn-chevron" 
-            :class="{'rotated': sortMode === 'az' && !sortAscending}" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            stroke-width="2" 
-            stroke-linecap="round" 
-            stroke-linejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
+        <select class="filter-btn blue-tint sort-dropdown" v-model="currentSort">
+          <option value="expiry-asc">Expiry (Soonest)</option>
+          <option value="expiry-desc">Expiry (Latest)</option>
+          <option value="az-asc">Name (A - Z)</option>
+          <option value="az-desc">Name (Z - A)</option>
+        </select>
       </div>
     </div>
 
@@ -145,22 +131,13 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['open-edit', 'open-delete', 'open-clear-expired']);
+const emit = defineEmits(['open-edit', 'open-delete', 'open-clear-expired', 'open-custom-meal']);
 const emitEdit = (item) => emit('open-edit', item);
 const emitDelete = (item) => emit('open-delete', item);
 
 const searchQuery = ref('');
-const sortMode = ref('expiry');
-const sortAscending = ref(true);
-
-const toggleSort = (mode) => {
-  if (sortMode.value === mode) {
-    sortAscending.value = !sortAscending.value;
-  } else {
-    sortMode.value = mode;
-    sortAscending.value = true;
-  }
-};
+// Replaced toggle tracking with a single state for the dropdown
+const currentSort = ref('expiry-asc');
 
 const getUrgentDetails = (item) => {
   if (!item.subItems || item.subItems.length === 0) {
@@ -183,14 +160,12 @@ const displayedItems = computed(() => {
     item.name.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 
-  if (sortMode.value === 'az') {
+  if (currentSort.value.startsWith('az')) {
+    const modifier = currentSort.value === 'az-asc' ? 1 : -1;
+    result.sort((a, b) => a.name.localeCompare(b.name) * modifier);
+  } else if (currentSort.value.startsWith('expiry')) {
+    const modifier = currentSort.value === 'expiry-asc' ? 1 : -1;
     result.sort((a, b) => {
-      const modifier = sortAscending.value ? 1 : -1;
-      return a.name.localeCompare(b.name) * modifier;
-    });
-  } else if (sortMode.value === 'expiry') {
-    result.sort((a, b) => {
-      const modifier = sortAscending.value ? 1 : -1;
       let daysA = parseInt(getUrgentDetails(a).days);
       let daysB = parseInt(getUrgentDetails(b).days);
       if (isNaN(daysA)) daysA = 9999;
@@ -234,9 +209,18 @@ const displayedItems = computed(() => {
   font-size: 1rem;
   
   &.blue-tint { background-color: $light-blue; color: $black; }
-  &.green-tint { background-color: $tan; color: $black; }
+  &.green-tint { background-color: $green; color: $black; }
   &.yellow-tint { background-color: $yellow; color: $black; }
   &.red-tint { background-color: $red; color: $black; }
+}
+
+/* Added styling to make the select element look like the other buttons */
+.sort-dropdown {
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  /* Slightly adjusts padding for standard select dropdown arrow */
+  padding-right: 1rem;
 }
 
 .pantry-table {
@@ -308,12 +292,6 @@ const displayedItems = computed(() => {
 
 .font-bold {
   font-weight: 700;
-}
-
-.flex-align {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 .status-dot {

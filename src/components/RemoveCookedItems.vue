@@ -115,13 +115,18 @@ const getStockForIngredient = (ing) => {
     .reduce((sum, sub) => sum + (Number(sub.qty) || 0), 0);
 };
 
-const localIngredients = reactive(
-  (props.recipe?.extendedIngredients || props.recipe?.ingredients || []).map(ing => ({
-    name: ing.name || ing.originalName || "Unknown Item",
-    requiredQty: ing.amount || 0,
-    unit: ing.unit || 'pc',
-  }))
-);
+// Check if there are any ingredients passed in. If not, start with an empty row.
+let initialIngredients = (props.recipe?.extendedIngredients || props.recipe?.ingredients || []).map(ing => ({
+  name: ing.name || ing.originalName || "Unknown Item",
+  requiredQty: ing.amount || 0,
+  unit: ing.unit || 'pc',
+}));
+
+if (initialIngredients.length === 0) {
+  initialIngredients.push({ name: '', requiredQty: 0, unit: 'pc' });
+}
+
+const localIngredients = reactive(initialIngredients);
 
 const getCumulativeLeftover = (currentIndex) => {
   const targetIng = localIngredients[currentIndex];
@@ -154,7 +159,7 @@ const isValid = computed(() => {
   return localIngredients.length > 0 && localIngredients.every((ing, index) => {
     return (
       ing.name.trim() !== '' && 
-      ing.requiredQty >= 0 && 
+      ing.requiredQty > 0 && 
       isItemInPantry(ing.name) &&
       isUnitMatch(ing) &&
       getCumulativeLeftover(index) >= 0

@@ -6,6 +6,7 @@
         @open-edit="openEditModal" 
         @open-delete="openDeleteModal" 
         @open-clear-expired="openConfirmClearModal"
+        @open-custom-meal="openCustomMealModal"
       />
 
     <DeleteAllExpired 
@@ -161,6 +162,15 @@ const openEditModal = (item) => {
 const openDeleteModal = (item) => {
   selectedItem.value = item;
   showDeleteModal.value = true;
+};
+
+// Initializes the modal with a blank meal slate
+const openCustomMealModal = () => {
+  recipeToCook.value = {
+    name: 'Custom Meal',
+    ingredients: []
+  };
+  showRemoveModal.value = true;
 };
 
 const handleSave = async (updatedItemData) => {
