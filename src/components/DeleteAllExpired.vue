@@ -3,7 +3,7 @@
     <div class="custom-modal-content">
       <div class="modal-header">
         <h2>Delete All Expired</h2>
-        <button class="btn-close" @click="$emit('close')"></button>
+        <button class="btn-close position-absolute top-0 end-0 m-4" @click="$emit('close')"></button>
       </div>
       <p class="warning-text">This action cannot be undone</p>
       

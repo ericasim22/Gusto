@@ -2,7 +2,7 @@
   <div class="modal-overlay" @click.self="$emit('close')">
     <div class="modal-content text-center">
       <h2 class="modal-title">Missing Ingredients</h2>
-      <p class="subtitle mt-3 mb-1">You don't have enough of the following items in your pantry:</p>
+      <p class="subtitle mt-3 mb-4">You don't have enough of the following items in your pantry:</p>
       
       <div class="missing-form-table mx-auto mt-2 mb-4">
         <div class="form-header">
@@ -13,7 +13,7 @@
         
         <div class="table-body">
           <div v-for="(item, index) in missingItems" :key="index" class="form-row">
-            <div class="text-start fw-bold ps-3 text-truncate" :title="item.name">
+            <div class="text-start ps-3 text-truncate" :title="item.name">
               {{ item.name }}
             </div>
             
@@ -64,61 +64,58 @@ defineEmits(['close', 'cook-anyway']);
 
 .modal-content {
   background: $true-white;
-  border: 6px solid $clay;
+  border: 6px solid $brown;
   border-radius: 24px;
-  padding: 2.5rem 3rem;
+  padding: 2.5em 3em;
   width: 95%;
   max-width: 750px;
 }
 
 .modal-title {
-  color: $clay;
-  font-size: 2.5rem;
-  border-bottom: solid 3px $clay;
-  padding-bottom: 0.5rem;
+  color: $brown;
+  font-size: 2.5em;
+  border-bottom: solid 3px $brown;
+  padding-bottom: 0.2em;
 }
 
 .missing-form-table {
   width: 100%;
   max-width: 650px;
-  border-radius: 5px;
-  border: 2px solid $grey; 
+  border-radius: 10px;
   background-color: $true-white;
 }
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr; 
-  gap: 1.5rem;
+  grid-template-columns: 2fr 120px 120px; 
+  gap: 1em;
   align-items: center;
 }
 
 .form-header {
   background-color: $green;
-  padding: 1rem;
+  padding: 1em;
+  padding-right: calc(1em + 15px);
   font-weight: 700;
   border-radius: 10px 10px 0 0;
   color: $brown;
 }
 
 .table-body {
-  max-height: 40vh;
+  max-height: 30vh;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .form-row {
-  padding: 0.75rem 1rem;
+  padding: 1em;
   border-bottom: solid 2px $grey;
-  
-  &:last-child {
-    border-bottom: none;
-  }
 }
 
 .pill-display {
   background-color: $light-beige;
   border-radius: 20px;
-  padding: 0.5rem 1rem;
+  padding: 0.5em;
   text-align: center;
   font-weight: 600;
   color: $black;
@@ -133,7 +130,7 @@ defineEmits(['close', 'cook-anyway']);
 
 .btn-cancel, .btn-cook {
   border-radius: 20px;
-  padding: 0.75rem 2rem;
+  padding: 0.75em 2em;
   font-weight: 700;
   border: none;
   cursor: pointer;
