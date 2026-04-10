@@ -49,15 +49,13 @@
         <DropdownCheckbox title="Dietary Restriction(s)" :options="dietary" v-model="selectedDietary" />
         <DropdownCheckbox title="Time (mins)" :options="times" v-model="selectedTime" :is-single="true" />
 
-        <button class="btn btn-carrot mt-1" @click="handleRecipeSearch">
-          Search Recipe!
+        <button class="btn btn-carrot mt-1" @click="handleRecipeSearch" :disabled="isLoading">
+          <span v-if="isLoading">
+            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+            Finding recipes...
+          </span>
+          <span v-else>Search Recipe!</span>
         </button>
-        <div v-if="isLoading" class="text-center mt-2">
-          <div class="spinner-border spinner-border-sm text-secondary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-          <span class="ms-2 text-muted small">Finding recipes...</span>
-        </div>
       </div>
     </div>
 
@@ -334,6 +332,8 @@ const handleRecipeSearch = async () => {
 - Dietary requirements: ${dietaryList}
 - Time: ${timeConstraint}
 
+For each recipe, break down the recipe into granular steps. Be detailed in each de
+
 Return ONLY a valid JSON array with no explanation, no markdown, no backticks. Each recipe must follow this exact format:
 [
   {
@@ -366,7 +366,7 @@ Rules:
       body: JSON.stringify({
         model: 'gpt-4o-mini',
         messages: [{ role: 'user', content: prompt }],
-        temperature: 0.7
+        temperature: 1
       })
     });
 
