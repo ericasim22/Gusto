@@ -52,6 +52,12 @@
         <button class="btn btn-carrot mt-1" @click="handleRecipeSearch">
           Search Recipe!
         </button>
+        <div v-if="isLoading" class="text-center mt-2">
+          <div class="spinner-border spinner-border-sm text-secondary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <span class="ms-2 text-muted small">Finding recipes...</span>
+        </div>
       </div>
     </div>
 
@@ -109,6 +115,7 @@ const showMissingModal = ref(false);        // toggles visibility of missing ing
 const missingIngredientsList = ref([]);     // list of ingredients missing / insufficient
 const availableIngredientsList = ref([]);   // list of ingredient in stock
 const pendingRecipe = ref(null);            // temporarily hold recipe data while checking pantry stock
+const isLoading = ref(false);              // toggles spinner visibility during API call
 
 // Filters State
 const selectedCuisines = ref([]);
@@ -302,6 +309,7 @@ watch(
 
 // Builds a prompt, calls OpenAI, parses JSON, and caches results into recipes
 const handleRecipeSearch = async () => {
+  isLoading.value = true;
   try {
     // Build prompt
     const ingredientList = selectedIngredients.value.length > 0
@@ -377,6 +385,8 @@ Rules:
     console.log(`DEBUG [RecipesPage]: Got ${recipes.value.length} recipes from OpenAI.`);
   } catch (error) {
     console.error("Error fetching recipes from OpenAI:", error);
+  } finally {
+    isLoading.value = false;
   }
 };
 

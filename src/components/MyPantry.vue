@@ -10,20 +10,11 @@
       <div class="col-12 col-lg d-flex justify-content-lg-end">
         <div class="filter">
           <button class="filter-btn green-tint" @click="$emit('open-custom-meal')">
-            Cook Custom Meal
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
-              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-              <path d="M7 2v20"></path>
-              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-            </svg>
+            Remove Multiple Items
           </button>
 
           <button class="filter-btn" :class="hasExpired ? 'red-tint' : 'yellow-tint'" @click="$emit('open-clear-expired')">
-            Clear Expired
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-            </svg>
+            Clear Expired Items
           </button>
 
           <select class="filter-btn grey-tint sort-dropdown" v-model="currentSort">
