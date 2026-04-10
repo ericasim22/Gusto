@@ -381,7 +381,7 @@ const handleInventoryDeduction = async (deductionList) => {
   position: fixed;
   bottom: 30px;
   right: 30px;
-  background-color: $true-white; 
+  background-color: $true-white;
   color: $black;
   width: 350px;
   border-radius: 1em;
