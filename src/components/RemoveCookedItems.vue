@@ -15,8 +15,27 @@
         
         <div v-for="(ing, index) in localIngredients" :key="index" class="form-row">
           <div class="text-start position-relative">
-            <input type="text" class="pill-input name-input" v-model="ing.name" placeholder="Item Name" />
-            <div v-if="ing.name && !isItemInPantry(ing.name)" class="error-text">Item not found</div>
+            <input 
+              type="text" 
+              class="pill-input name-input" 
+              v-model="ing.name" 
+              placeholder="Search item..."
+              @focus="ing.showSuggestions = true"
+              @blur="ing.showSuggestions = false"
+              @input="ing.showSuggestions = true"
+            />
+            
+            <ul v-if="ing.showSuggestions && filteredPantry(ing.name).length" class="suggestions-list">
+              <li 
+                v-for="item in filteredPantry(ing.name)" 
+                :key="item.name"
+                @mousedown.prevent="selectIngredient(ing, item)"
+              >
+                {{ item.name }}
+              </li>
+            </ul>
+
+            <div v-if="ing.name && !isItemInPantry(ing.name) && !ing.showSuggestions" class="error-text">Item not found</div>
           </div>
           
           <div class="qty-group-wrapper position-relative">
@@ -118,15 +137,41 @@ const getStockForIngredient = (ing) => {
     .reduce((sum, sub) => sum + (Number(sub.qty) || 0), 0);
 };
 
+// Autocomplete logic
+const pantryOptions = computed(() => {
+  return props.pantry.map(p => ({
+    name: p.name,
+    subItems: p.subItems
+  }));
+});
+
+const filteredPantry = (query) => {
+  if (!query) return pantryOptions.value;
+  const lowerQuery = query.toLowerCase();
+  return pantryOptions.value.filter(p => p.name.toLowerCase().includes(lowerQuery));
+};
+
+const selectIngredient = (ing, selectedPantryItem) => {
+  ing.name = selectedPantryItem.name;
+  
+  // Autofill the unit based on the first sub-item in the pantry to prevent mismatch
+  if (selectedPantryItem.subItems && selectedPantryItem.subItems.length > 0) {
+    ing.unit = selectedPantryItem.subItems[0].unit;
+  }
+  
+  ing.showSuggestions = false;
+};
+
 // Check if there are any ingredients passed in. If not, start with an empty row.
 let initialIngredients = (props.recipe?.extendedIngredients || props.recipe?.ingredients || []).map(ing => ({
-  name: ing.name || ing.originalName || "Unknown Item",
+  name: ing.name || ing.originalName || "",
   requiredQty: ing.amount || 0,
   unit: ing.unit || 'pc',
+  showSuggestions: false
 }));
 
 if (initialIngredients.length === 0) {
-  initialIngredients.push({ name: '', requiredQty: 0, unit: 'pc' });
+  initialIngredients.push({ name: '', requiredQty: 0, unit: 'pc', showSuggestions: false });
 }
 
 const localIngredients = reactive(initialIngredients);
@@ -150,7 +195,7 @@ const getCumulativeLeftover = (currentIndex) => {
 
 // add row
 const addRow = () => {
-  localIngredients.push({ name: '', requiredQty: 0, unit: 'pc' });
+  localIngredients.push({ name: '', requiredQty: 0, unit: 'pc', showSuggestions: false });
 };
 
 // delete row
@@ -252,7 +297,7 @@ const handleCancel = () => {
   box-sizing: border-box;
   transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 
-  &:hover {
+  &:hover:not(.disabled) {
     background-color: color.adjust($white, $lightness: -2.5%);
     box-shadow: 0.1em 0.1em $dark-grey;
   }
@@ -271,6 +316,40 @@ const handleCancel = () => {
 
 .name-input {
   text-align: left;
+  padding-left: 1em;
+}
+
+/* Dropdown styling */
+.suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: $true-white;
+  border: 2px solid $dark-grey;
+  border-radius: 1em;
+  margin-top: 0.25em;
+  padding: 0;
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+  li {
+    padding: 0.75em 1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid rgba($dark-grey, 0.1);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: $light-beige;
+    }
+  }
 }
 
 .qty-group-wrapper {
@@ -324,7 +403,6 @@ const handleCancel = () => {
 .text-danger {
   color: $red;
   font-weight: bold;
-
 }
 
 .btn-add-row,
