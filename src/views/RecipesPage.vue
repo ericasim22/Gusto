@@ -326,36 +326,55 @@ const handleRecipeSearch = async () => {
       ? `ready in ${selectedTime.value[0]} minutes`
       : 'any cook time';
 
-    const prompt = `You are a recipe assistant. Suggest 3 recipes based on the following criteria:
-- Ingredients available: ${ingredientList}
-- Cuisine(s): ${cuisineList}
-- Dietary requirements: ${dietaryList}
-- Time: ${timeConstraint}
+    const prompt = `You are a professional chef and recipe writer. Generate exactly 3 recipes based on the criteria below.
 
-For each recipe, break down the recipe into granular steps. Be detailed in each de
+      CRITERIA:
+      - Ingredients available: ${ingredientList}
+      - Cuisine(s): ${cuisineList}
+      - Dietary requirements: ${dietaryList}
+      - Time constraint: ${timeConstraint}
 
-Return ONLY a valid JSON array with no explanation, no markdown, no backticks. Each recipe must follow this exact format:
-[
-  {
-    "name": "Recipe Name",
-    "cuisine": "Cuisine Type",
-    "time_mins": 30,
-    "ingredients": [
-      { "name": "Ingredient Name", "amount": 100, "unit": "g" }
-    ],
-    "steps": [
-      "Step 1 description.",
-      "Step 2 description."
-    ]
-  }
-]
+      DIETARY REQUIREMENTS — CRITICAL:
+      The dietary requirements above are hard constraints. Before returning each recipe, verify every single ingredient against them.
+      Examples of violations to avoid:
+      - "No Dairy" means zero butter, cream, milk, cheese, yoghurt, ghee, or any dairy derivative in any quantity.
+      - "Vegan" means no meat, fish, eggs, honey, or any animal product whatsoever.
+      - "No Gluten" means no wheat, flour, soy sauce (use tamari), pasta, bread, or any gluten-containing ingredient.
+      - "Halal" means no pork, no alcohol including wine, beer, mirin, or sake used in cooking, and no non-halal meat.
+      If a traditional version of a dish cannot be made without violating a dietary requirement, suggest a completely different dish instead. Do not suggest the dish and silently omit or substitute the offending ingredient without saying so.
 
-Rules:
-- "unit" should be a standard cooking unit (g, ml, pc, tbsp, tsp, cup, etc.)
-- "amount" must be a number
-- "time_mins" must be a number
-- Strictly respect all dietary requirements
-- Return exactly 3 recipes`;
+      INGREDIENT RATIOS:
+      Use quantities a professional chef would actually write in a published recipe for 4 servings.
+      Cross-check that no single seasoning or spice dominates the total ingredient weight.
+
+      STEPS:
+      Each step must be a complete, specific instruction. For example:
+      - Too vague: "Cook the onions."
+      - Good: "Heat 2 tbsp oil in a heavy-bottomed pan over medium heat. Add the sliced onions and cook for 8–10 minutes, stirring occasionally, until softened and golden at the edges."
+
+      Aim for 8–12 steps per recipe. Include exact temperatures, timing, and sensory cues throughout.
+
+      Return ONLY a valid JSON array with no explanation, no markdown, no backticks. Each recipe must follow this exact format:
+      [
+        {
+          "name": "Recipe Name",
+          "cuisine": "Cuisine Type",
+          "time_mins": 30,
+          "ingredients": [
+            { "name": "Ingredient Name", "amount": 100, "unit": "g" }
+          ],
+          "steps": [
+            "Step 1 description.",
+            "Step 2 description."
+          ]
+        }
+      ]
+
+      Rules:
+      - "unit" must be a standard cooking unit (g, ml, pc, tbsp, tsp, cup)
+      - "amount" must be a number
+      - "time_mins" must be a number
+      - Return exactly 3 recipes`;
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
