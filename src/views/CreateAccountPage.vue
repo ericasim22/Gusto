@@ -102,7 +102,7 @@
 .logo-text {
   color: $gusto-green;
   font-weight: bold;
-  font-size: 2.5rem;
+  font-size: 2.5em;
   text-align: center;
 }
 
@@ -119,7 +119,7 @@
   width: 45em;
   height: 27em;
   background-color: $tan;
-  border-radius: 40px 40px;
+  border-radius: 2.5em 2.5em;
 }
 
 .signup-header {
@@ -135,36 +135,36 @@
 #userform {
   display: block;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 15px;
+  gap: 1em;
+  margin-top: 1em;
 }
 
 .label-input-wrap {
   display: flex;
   align-items: center;
   margin-bottom: 1em;
-}
 
-.label-input-wrap label {
-  width: 9em;
-  font-size: 1.25em;
-  font-weight: bold;
-  color: $darker-grey;
-  text-align: left;
-  margin-right: 1rem;
-}
+  label {
+    width: 9em;
+    font-size: 1.25em;
+    font-weight: bold;
+    color: $darker-grey;
+    text-align: left;
+    margin-right: 1em;
+  }
 
-.label-input-wrap input {
-  width: 20em;
-  height: 2.5em;
-  font-size: 1.25em;
-  border-radius: 25px 25px;
-  border: solid $dark-grey;
-}
+  input {
+    width: 20em;
+    height: 2.5em;
+    font-size: 1.25em;
+    border-radius: 1.5em 1.5em;
+    border: solid $dark-grey;
 
-input:hover {
-  transition: box-shadow 0.2s;
-  box-shadow: 0.1em 0.1em $dark-grey;
+    &:hover {
+      transition: box-shadow 0.2s ease-in-out;
+      box-shadow: 0.1em 0.1em $dark-grey;
+    }
+  }
 }
 
 .back-to-login {
@@ -178,9 +178,9 @@ input:hover {
   font-size: 1.5em;
   font-weight: bold;
   border: 0;
-  border-radius: 30px 30px;
+  border-radius: 1.5em 1.5em;
   margin-top: 1.25em;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
 
   &:hover {
     filter: brightness(90%);

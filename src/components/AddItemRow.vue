@@ -68,7 +68,7 @@ defineEmits(['remove']);
   width: 100%;
   padding: 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0.5em;
   color: $black;
   background-color: $grey;
   outline: none;
@@ -82,6 +82,11 @@ defineEmits(['remove']);
   min-width: 200px;
 }
 
+tbody td,
+thead th {
+  min-width: 120px;
+}
+
 tbody td {
   padding: 0.25em;
 }
@@ -91,7 +96,6 @@ tbody td {
   width: 100%;
   background: none;
   border: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;

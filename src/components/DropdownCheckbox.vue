@@ -69,16 +69,15 @@ const toggleOption = (option) => {
   padding: 12px 20px;
   color: $brown;
   font-weight: bold;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s ease-in-out;
   &:hover { opacity: 0.9; }
 }
 .count-badge {
-    font-family: 'Inter', sans-serif;
     font-weight: 600;
 }
 .dropdown-menu {
     max-height: 300px;
     overflow-y: auto;
-    border-radius: 15px;
+    border-radius: 1em;
 }
 </style>

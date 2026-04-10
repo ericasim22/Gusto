@@ -82,14 +82,14 @@ const titleCase = (str) => {
 .recipe-modal {
   width: 90%;
   max-width: 850px;
-  border: 4px solid $brown;
+  border: 0.25em solid $brown;
 }
 
 .modal-scroll-area {
   &::-webkit-scrollbar { width: 6px; }
   &::-webkit-scrollbar-thumb {
     background: $brown;
-    border-radius: 10px;
+    border-radius: 0.625em;
   }
 }
 
@@ -117,12 +117,11 @@ const titleCase = (str) => {
   border: none;
   font-size: 1.4em;
   font-weight: bold;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease-in-out;
 
   &:hover {
     background-color: color.adjust($green, $lightness: -10%);
     color: $black;
-    cursor: pointer;
   }
 
   &:active {

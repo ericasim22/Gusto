@@ -3,7 +3,7 @@
     <div class="custom-modal-content">
       <div class="modal-header">
         <h2>Delete All Expired</h2>
-        <button class="btn-close" @click="$emit('close')"></button>
+        <button class="btn-close position-absolute top-0 end-0 m-4" @click="$emit('close')"></button>
       </div>
       <p class="warning-text">This action cannot be undone</p>
       
@@ -105,8 +105,7 @@ defineEmits(['close', 'confirm']);
   padding: 0.75em 2em;
   font-weight: bold;
   font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($grey, $lightness: -10%); }
 }
@@ -119,8 +118,7 @@ defineEmits(['close', 'confirm']);
   padding: 0.75em 2em;
   font-weight: bold;
   font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }

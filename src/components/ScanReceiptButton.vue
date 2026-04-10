@@ -27,10 +27,10 @@ export default {
   font-weight: bold;
   border: none;
   border-radius: 1.5em;
-  padding: 0.75rem 1.5rem;
-  gap: 0.5rem;
+  padding: 0.75em 1.5em;
+  gap: 0.5em;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($light-blue, $lightness: -10%); }
 }

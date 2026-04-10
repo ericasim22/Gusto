@@ -125,12 +125,11 @@ defineEmits(['close', 'confirm']);
   background-color: $red;
   color: $black;
   border: none;
-  border-radius: 25px;
+  border-radius: 1.5em;
   padding: 0.75em 2em;
   font-weight: bold;
   font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
   
   &:hover { background-color: color.adjust($red, $lightness: -10%); }
 }

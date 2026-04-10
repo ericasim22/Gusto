@@ -72,7 +72,7 @@ npm run build       # Build for production
 ## Before pushing commits (IMPORTANT!)
 ### Ensure Local Git Repository is in sync with Remote Git Repository
 ```sh
-git branch -M main          # To ensure you're in main branch
+git branch -m main          # To ensure you're in main branch
 git pull origin main        # Pull any recent commits from other developers
 ```
 
@@ -99,6 +99,8 @@ scss: {
 To use a variable in a component, specify SCSS in the style tag:
 ```vue
 <style lang="scss" scoped>
+@use "sass:color";
+
 .my-component {
   background-color: $gusto-brown;
 }

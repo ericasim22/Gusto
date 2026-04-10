@@ -181,7 +181,7 @@ const handleCook = () => {
   position: fixed;
   top: 0; left: 0;
   width: 100vw; height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba($black, 0.4);
   backdrop-filter: blur(2px);
   z-index: 2100;
 }
@@ -194,7 +194,7 @@ const handleCook = () => {
 
 .recipe-title {
     color: $brown;
-    font-size: 2.5rem;
+    font-size: 2.5em;
 }
 .custom-hr {
     border: 2px solid $brown;
@@ -206,9 +206,9 @@ const handleCook = () => {
 .btn-download {
   background-color: $orange;
   color: $brown;
-  font-size: 1.5rem;
+  font-size: 1.5em;
   border: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
   
   &:disabled {
     background-color: $dark-grey;
@@ -225,9 +225,9 @@ const handleCook = () => {
 .btn-cook {
   background-color: $green;
   color: $brown;
-  font-size: 1.5rem;
+  font-size: 1.5em;
   border: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
 
   &:hover { background-color: color.adjust($green, $lightness: -10%); }
   &:active { background-color: $light-green; }
@@ -241,14 +241,14 @@ const handleCook = () => {
   background-color: $white; 
   color: $black;
   width: 350px;
-  border-radius: 12px;
+  border-radius: 1em;
   z-index: 4000;
   border: 2px solid $brown;
   overflow: hidden;
 
   .toast-header {
     background-color: $green;
-    padding: 0.5rem 1rem;
+    padding: 0.5em 1em;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -263,39 +263,39 @@ const handleCook = () => {
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.75em;
     }
 
     strong {
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: bold;
+      font-size: 1em;
       color: $brown;
     }
   }
 
   .toast-body {
-    padding: 1rem;
+    padding: 1em;
     text-align: left;
     
     p {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1em;
       line-height: 1.2;
       color: $black;
     }
   }
 
   .btn-close {
-    background-size: 0.8rem;
+    background-size: 0.8em;
     box-shadow: none;
     opacity: 0.6;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease-in-out;
     &:hover { opacity: 1; }
   }
 }
 
 .progress-bar {
-  transition: width 0.4s ease;
+  transition: width 0.4s ease-in-out;
 }
 
 /* Toast transition */

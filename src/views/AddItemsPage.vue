@@ -1,7 +1,7 @@
 <template>
-  <div class="add-items-container">
+  <div class="p-4 p-lg-5 add-items-container">
     
-    <div class="p-4 p-lg-5 header-container">
+    <div class="header-container mb-5">
       <div class="header-text">
         <PageTitle>Add Items</PageTitle>
         <p class="description">Enter the details of the items you wish to add to your pantry below or use the scanner.</p>
@@ -34,7 +34,7 @@
       </table>
     </div>
 
-    <div class="button-group">
+    <div class="button-group mt-5">
       <button @click="addRow" class="btn add-row-btn">+ Add Row</button>
       <button @click="saveToDatabase" class="btn save-btn" :disabled="!isBatchValid">Save</button>
     </div>
@@ -273,7 +273,7 @@ const onFileSelected = async (event) => {
 }
 
 .description {
-  font-size: 1.2rem;
+  font-size: 1.2em;
   color: $brown;
   margin-bottom: 0; 
 }
@@ -282,7 +282,6 @@ const onFileSelected = async (event) => {
   border-radius: 0.5em;
   overflow: hidden; 
   margin-bottom: 1.25em;
-  margin: 0 3em;
   box-shadow: 0 0.1em 0.1em 0 color.adjust($black, $lightness: 60%);
 }
 
@@ -297,25 +296,24 @@ const onFileSelected = async (event) => {
   tbody tr {
     height: 3.5em;
     background-color: $true-white;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease-in-out;
   }
 
   th {
-    padding: 10px;
+    padding: 0.625em;
   }
   
   .col-qty {
-    width: 100px;
+    width: 6.25em;
   }
   
   .col-unit {
-    width: 120px;
+    width: 7.5em;
   }
 }
 
 .button-group {
   text-align: right;
-  margin: 1.5em 3em;
 }
 
 .save-btn,
@@ -323,14 +321,14 @@ const onFileSelected = async (event) => {
   color: $black;
   font-weight: bold;
   border: none;
-  border-radius: 8px;
+  border-radius: 0.5em;
   padding: 0.65em 1.5em;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
 }
 
 .add-row-btn {
   background-color: $tan;
-  margin-right: 1em;
+  margin-right: 2em;
 
   &:hover { background-color: color.adjust($tan, $lightness: -10%); }
 }
@@ -340,7 +338,7 @@ const onFileSelected = async (event) => {
   
   &:disabled {
     background-color: $light-green;
-    color: rgba($black, 0.5);
+    color: rgba($black, 0.8);
     cursor: not-allowed;
   }
   

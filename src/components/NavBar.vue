@@ -39,14 +39,14 @@
 .logo-text {
   color: $gusto-green;
   font-weight: bold;
-  font-size: 2.5rem;
+  font-size: 2.5em;
 }
 
 .nav-link {
   color: $tan !important;
-  padding: 1.5rem 2rem;
+  padding: 1.5em 2em;
   font-weight: 500;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
 
   &:hover { background-color: rgba($true-white, 0.1); }
 }

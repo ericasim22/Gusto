@@ -134,12 +134,9 @@ const saveProfile = async () => {
 // Send password reset email to current user
 const handleChangePassword = () => {
   if (!userEmail.value) return;
-  sendPasswordResetEmail(auth, userEmail.value).then(() => {
-    saveMsg.value = 'Password reset email sent!';
-    setTimeout(() => { saveMsg.value = ''; }, 3000);
-  }).catch((error) => {
-    console.error('Error sending password reset:', error);
-  });
+  signOut(auth).then(() => {
+    router.push('/request-link');
+  })
 };
 
 // Sign out and redirect to login
@@ -175,7 +172,6 @@ const handleSignOut = () => {
   padding: 0.5em 1.5em;
   font-size: 1em;
   font-weight: bold;
-  cursor: pointer;
   
   &:hover {
     filter: brightness(90%);
@@ -197,7 +193,6 @@ const handleSignOut = () => {
   padding: 0.5em 1.5em;
   font-size: 1em;
   font-weight: bold;
-  cursor: pointer;
 
   &:hover {
     filter: brightness(90%);

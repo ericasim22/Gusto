@@ -50,7 +50,7 @@
             <input type="date" class="pill-input" v-model="formData.expiry" />
           </div>
           <div class="days-display">
-            <div class="pill-input-disabled">{{ formData.days }}</div>
+            <div class="pill-input disabled">{{ formData.days }}</div>
           </div>
         </div>
       </div>
@@ -178,7 +178,6 @@ function handleSave() {
   align-items: center;
   justify-content: center;
   z-index: 2000;
-  font-family: 'Inter', sans-serif;
 }
 
 .modal-content {
@@ -188,6 +187,7 @@ function handleSave() {
   padding: 2em 3em;
   width: 95%;
   max-width: 1400px;
+  min-width: 800px;
 }
 
 .modal-title {
@@ -205,7 +205,13 @@ function handleSave() {
 
 .form-header, .form-row {
   display: grid;
-  grid-template-columns: 2.5fr 2fr 1.5fr 1.5fr 1.5fr 1fr;
+  grid-template-columns:
+    minmax(180px, 2.5fr)
+    minmax(130px, 2fr)
+    minmax(130px, 1.5fr)
+    minmax(130px, 1.5fr)
+    minmax(130px, 1.5fr)
+    minmax(90px, 1fr);
   gap: 1em;
   align-items: center;
   text-align: center;
@@ -231,26 +237,25 @@ function handleSave() {
   border: 2px solid $dark-grey;
   border-radius: 1.5em;
   padding: 0.5em;
-  font-family: 'Inter', sans-serif;
   text-align: center;
   box-sizing: border-box;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 
   &:hover {
     background-color: color.adjust($white, $lightness: -2.5%);
     box-shadow: 0.1em 0.1em $dark-grey;
   }
-}
 
-.pill-input-disabled {
-  width: 100%;
-  background-color: $light-beige;
-  border: 2px solid $dark-grey;
-  border-radius: 1.25em;
-  border-color: transparent;
-  padding: 0.5em;
-  font-family: 'Inter', sans-serif;
-  text-align: center;
+  &.disabled {
+    width: 100%;
+    background-color: $light-beige;
+    border: 2px solid $dark-grey;
+    border-radius: 1.25em;
+    border-color: transparent;
+    padding: 0.5em;
+    text-align: center;
+    pointer-events: none;
+  }
 }
 
 .qty-group {
@@ -269,29 +274,23 @@ function handleSave() {
   margin-top: 1em;
 }
 
-.btn-cancel {
-  background-color: $yellow;
+.btn-cancel,
+.btn-save {
   color: $black;
   border: none;
   border-radius: 1.25em;
-  padding: 0.75rem 2rem;
+  padding: 0.75em 2em;
   font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
+}
 
+.btn-cancel {
+  background-color: $yellow;
   &:hover { background-color: color.adjust($yellow, $lightness: -10%); }
 }
 
 .btn-save {
   background-color: $green;
-  color: $black;
-  border: none;
-  border-radius: 1.25em;
-  padding: 0.75em 2.5em;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
-
   &:hover { background-color: color.adjust($green, $lightness: -10%); }
 }
 
