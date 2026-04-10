@@ -374,7 +374,46 @@ const handleRecipeSearch = async () => {
       - "unit" must be a standard cooking unit (g, ml, pc, tbsp, tsp, cup)
       - "amount" must be a number
       - "time_mins" must be a number
+      - 
       - Return exactly 3 recipes`;
+
+    const recipeSchema = {
+      type: 'object',
+      properties: {
+        recipes: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              name:      { type: 'string' },
+              cuisine:   { type: 'string', enum: cuisines },
+              time_mins: { type: 'number' },
+              ingredients: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    name:   { type: 'string' },
+                    amount: { type: 'number' },
+                    unit:   { type: 'string', enum: ['g', 'ml', 'pc', 'tbsp', 'tsp', 'cup'] }
+                  },
+                  required: ['name', 'amount', 'unit'],
+                  additionalProperties: false
+                }
+              },
+              steps: {
+                type: 'array',
+                items: { type: 'string' }
+              }
+            },
+            required: ['name', 'cuisine', 'time_mins', 'ingredients', 'steps'],
+            additionalProperties: false
+          }
+        }
+      },
+      required: ['recipes'],
+      additionalProperties: false
+    };
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -385,15 +424,22 @@ const handleRecipeSearch = async () => {
       body: JSON.stringify({
         model: 'gpt-4o-mini',
         messages: [{ role: 'user', content: prompt }],
-        temperature: 1
+        temperature: 0.7,
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
+            name: 'recipes_response',
+            strict: true,
+            schema: recipeSchema
+          }
+        }
       })
     });
 
     const data = await response.json();
-    const rawText = data.choices[0].message.content.replace(/```json|```/g, '').trim();
-    const parsed = JSON.parse(rawText);
+    const parsedRecipes = JSON.parse(data.choices[0].message.content).recipes;
 
-    recipes.value = parsed.map((r, index) => ({
+    recipes.value = parsedRecipes.map((r, index) => ({
       id: index,
       name: r.name,
       time: r.time_mins,
@@ -401,7 +447,7 @@ const handleRecipeSearch = async () => {
       fullData: r
     }));
 
-    console.log(`DEBUG [RecipesPage]: Got ${recipes.value.length} recipes from OpenAI.`);
+    console.log(`DEBUG [RecipesPage]: Got ${recipes.value.length} recipes from OpenAI (structured output).`);
   } catch (error) {
     console.error("Error fetching recipes from OpenAI:", error);
   } finally {
