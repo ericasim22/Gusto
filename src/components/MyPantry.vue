@@ -18,7 +18,7 @@
           </button>
 
           <select class="filter-btn grey-tint sort-dropdown" v-model="currentSort">
-            <option value="expiry-asc">Expiry (Soonest)</option>
+            <option value="expiry-asc">Expiry (Earliest)</option>
             <option value="expiry-desc">Expiry (Latest)</option>
             <option value="az-asc">Name (A - Z)</option>
             <option value="az-desc">Name (Z - A)</option>
@@ -200,6 +200,7 @@ const displayedItems = computed(() => {
   overflow: hidden;
   white-space:nowrap;
   transition: background-color 0.2s ease;
+  max-width: 800px;
 
   &.grey-tint { 
     background-color: $grey;
@@ -238,15 +239,16 @@ const displayedItems = computed(() => {
     flex-direction: column;
     width: 100%;
   }
-
-  .filter .filter-btn {
-    width: 100%;
-  }
 }
 
 .sort-dropdown {
-  outline: none;
-  padding-right: 1em;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2em center; 
+  background-size: 1.5em;
   text-align: center;
 }
 

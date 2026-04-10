@@ -80,14 +80,14 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-add-row" @click="addRow">+ Add Row</button>
+        <button class="btn-add-row" @click="addRow">+ Add Table Row</button>
         <button class="btn-cancel" @click="handleCancel">Cancel</button>
         <button 
           class="btn-del" 
           :disabled="!isValid || isProcessing" 
           @click="handleConfirmDelete"
         >
-          {{ isProcessing ? 'Processing...' : 'Delete' }}
+          {{ isProcessing ? 'Processing...' : 'Delete All' }}
         </button>
       </div>
     </div>
