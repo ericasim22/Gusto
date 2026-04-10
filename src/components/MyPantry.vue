@@ -14,7 +14,7 @@
           </button>
 
           <button class="filter-btn" :class="hasExpired ? 'red-tint' : 'yellow-tint'" @click="$emit('open-clear-expired')">
-            Clear Expired
+            Clear Expired Items
           </button>
 
           <select class="filter-btn grey-tint sort-dropdown" v-model="currentSort">
