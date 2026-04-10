@@ -164,7 +164,6 @@ const openDeleteModal = (item) => {
   showDeleteModal.value = true;
 };
 
-// Initializes the modal with a blank meal slate
 const openCustomMealModal = () => {
   recipeToCook.value = {
     name: 'Custom Meal',
@@ -290,6 +289,61 @@ const handleInventoryDeduction = async (deductionList) => {
   if (!user) return;
 
   try {
+    const logsRef = collection(db, `users/${user.uid}/inventoryLogs`);
+
+    for (const deduction of deductionList) {
+      const targetName = deduction.name.toLowerCase();
+      const targetUnit = deduction.unit;
+      let remainingRequiredQty = Number(deduction.requiredQty);
+
+      // Find matching item group in pantry array
+      const group = pantryItems.value.find(g => g.name.toLowerCase() === targetName);
+      if (!group) continue;
+
+      // Filter subItems by exact unit match
+      // These subItems are naturally ordered by expiryDate (soonest first) because of the snapshot query
+      const matchingSubItems = group.subItems.filter(item => item.unit === targetUnit);
+
+      for (const item of matchingSubItems) {
+        if (remainingRequiredQty <= 0) break;
+
+        const currentQty = Number(item.qty);
+        const itemRef = doc(db, `users/${user.uid}/pantryItems`, item.id);
+
+        if (currentQty <= remainingRequiredQty) {
+          // If required amount is more than or equal to this document's quantity, delete the document
+          await deleteDoc(itemRef);
+          
+          await addDoc(logsRef, {
+            type: 'Consumed', 
+            category: item.category || 'Misc / Others',
+            itemName: item.name, 
+            unit: item.unit,
+            dateOfAction: Timestamp.fromDate(new Date()), 
+            quantity: currentQty
+          });
+
+          remainingRequiredQty -= currentQty;
+        } else {
+          // If document has enough quantity to cover the requirement, subtract and update
+          await updateDoc(itemRef, {
+            quantity: currentQty - remainingRequiredQty
+          });
+          
+          await addDoc(logsRef, {
+            type: 'Consumed', 
+            category: item.category || 'Misc / Others',
+            itemName: item.name, 
+            unit: item.unit,
+            dateOfAction: Timestamp.fromDate(new Date()), 
+            quantity: remainingRequiredQty
+          });
+
+          remainingRequiredQty = 0;
+        }
+      }
+    }
+
     showRemoveModal.value = false;
 
     showSuccessToast.value = true;
@@ -298,7 +352,7 @@ const handleInventoryDeduction = async (deductionList) => {
     }, 3000);
 
   } catch (error) {
-    console.error(error);
+    console.error("Error deducting inventory:", error);
   }
 };
 </script>
