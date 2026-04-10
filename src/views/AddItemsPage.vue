@@ -144,6 +144,7 @@ const saveToDatabase = async () => {
   }
 };
 
+//scanning receipt logic
 const receiptInput = ref(null);
 
 const handleScan = () => {
@@ -153,8 +154,14 @@ const handleScan = () => {
 const toBase64 = (file) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
-    reader.onerror = reject;
+    reader.onload = () => {
+      const result = reader.result;
+      const base64Data = result.split(',')[1];
+      resolve(base64Data);
+    }
+    reader.onerror = (error) => {
+      reject(error);
+    };
     reader.readAsDataURL(file);
   });
 };
