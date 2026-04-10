@@ -245,6 +245,7 @@ const displayedItems = computed(() => {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+  padding-right: 3em;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1.2em center; 

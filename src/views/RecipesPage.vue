@@ -115,7 +115,7 @@ const showMissingModal = ref(false);        // toggles visibility of missing ing
 const missingIngredientsList = ref([]);     // list of ingredients missing / insufficient
 const availableIngredientsList = ref([]);   // list of ingredient in stock
 const pendingRecipe = ref(null);            // temporarily hold recipe data while checking pantry stock
-const isLoading = ref(false);              // toggles spinner visibility during API call
+const isLoading = ref(false);               // toggles spinner visibility during API call
 
 // Filters State
 const selectedCuisines = ref([]);

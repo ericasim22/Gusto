@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import MyPantry from '../components/MyPantry.vue';
 import EditItem from '../components/EditItem.vue';
@@ -76,6 +76,8 @@ const showRemoveModal = ref(false);
 const showConfirmClearModal = ref(false);
 const showSuccessToast = ref(false);
 const selectedItem = ref(null);
+
+
 const isPantryExpired = computed(() => {
   return pantryItems.value.some(group => 
     group.subItems.some(item => item.status === 'red')
@@ -355,6 +357,21 @@ const handleInventoryDeduction = async (deductionList) => {
     console.error("Error deducting inventory:", error);
   }
 };
+
+const isAnyModalActive = computed(() => {
+  return showEditModal.value || showDeleteModal.value || showRemoveModal.value;
+});
+
+watch(isAnyModalActive, (active) => {
+  if (active) {
+    document.body.style.overflow = 'hidden';
+    // Optional: Add padding-right to prevent "layout jump" from scrollbar disappearing
+    document.body.style.paddingRight = '15px'; 
+  } else {
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+  }
+});
 </script>
 
 <style lang="scss" scoped>
