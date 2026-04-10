@@ -179,36 +179,55 @@ const scanReceipt = async (base64Image, mimeType) => {
             }
           },
           {
-            text: `You are a receipt scanner. Your only job is to extract all line items from this receipt exactly as they appear.
+            text: `You are a receipt scanner and food item classifier for a pantry app.
+
+Your jobs are:
+1. Extract all line items from this receipt
+2. Determine if each item is a food item or not
+3. If it IS a food item, generalize the name and assign a category
+4. If it is NOT a food item (e.g. plastic bags, tax, delivery fee, loyalty points, vouchers, discounts, toilet paper), exclude it entirely
 
 Return ONLY a valid JSON array, no explanation, no markdown, no backticks. Example:
 [
   {
-    "inputName": "COLLAB SHABU SHABU",
+    "generalizedName": "COLLAB SHABU SHABU",
     "quantity": 500,
     "unit": "g",
     "purchaseDate": "${getTodayDate()}",
     "expiryDate": null,
+    "category": "Meat & Poultry"
   }
 ]
 
-Rules:
-- Extract ALL line items exactly as printed, do not skip anything yet
-- "inputName" must be copied exactly from the receipt, do not modify or interpret
-- "purchaseDate" is today if not on receipt: ${getTodayDate()}
+Generalization rules:
+- Remove store-specific prefixes like "PSR", "COLLAB", "FP", "NTU" from names
+- Convert brand names to generic food names:
+  e.g. "PSR SEA CUCUMBER" → "Sea Cucumber"
+  e.g. "PSR YONG TAU FOO" → "Yong Tau Foo"
+  e.g. "CHOBANI Yogurt" → "Yogurt"
+  e.g. "SKIPPY" → "Peanut Butter"
+- Use proper title case for generalized names
+
+Unit rules:
 - "unit" must be one of: "g", "ml", "pc", "tsp", "tbsp", "cup"
-- Assign unit based on the item type:
-  - "g"    → weight-based foods: meat, seafood, produce, grains, cheese (e.g. Chicken Breast, Rice, Broccoli)
-  - "ml"   → all liquids and beverages: cooking oil, sauces, milk, juice, soft drinks, water, alcohol (e.g. Olive Oil, Orange Juice, Soy Sauce, Coke, Milo, Beer)
-  - "pc"   → count-based foods: whole items, packaged snacks, eggs, canned goods, bread (e.g. Eggs, Bread Loaf, Biscuits, Instant Noodles)
-  - "tsp"  → small volume spices/condiments used in teaspoon amounts (e.g. Salt, Baking Powder, Vanilla Extract)
-  - "tbsp" → medium volume condiments used in tablespoon amounts (e.g. Peanut Butter, Mayonnaise, Tomato Paste)
-  - "cup"  → dry or liquid ingredients measured in cups (e.g. Flour, Sugar, Rolled Oats)
-- When in doubt between "g" and "pc", prefer "pc" for packaged items and "g" for raw/loose items
-- When in doubt between "ml" and "pc", prefer "pc" if the beverage comes in a countable container (bottle, can, carton)
+  - "g"    → weight-based foods: meat, seafood, produce, grains, cheese
+  - "ml"   → all liquids and beverages: cooking oil, sauces, milk, juice, soft drinks, water, alcohol
+  - "pc"   → count-based foods: whole items, packaged snacks, eggs, canned goods, bread
+  - "tsp"  → small volume spices/condiments (e.g. Salt, Baking Powder)
+  - "tbsp" → medium volume condiments (e.g. Peanut Butter, Mayonnaise)
+  - "cup"  → dry or liquid ingredients measured in cups (e.g. Flour, Sugar)
+- Prefer "pc" for packaged items, "g" for raw/loose items
+- Always prefer "ml" for any drinkable or pourable liquid
+
+Category rules:
+- "category" must be EXACTLY one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Spices and Condiments", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "Misc / Others"
+- If unsure, default to "Misc / Others"
+
+Other rules:
+- "purchaseDate" is today if not on receipt: ${getTodayDate()}
 - "expiryDate" is null if not printed on receipt
-- Quantity must be a number
-- Do not filter or categorise at this stage`
+- quantity must be a number
+- Only include food items in the output`
           }
         ]
       }]
@@ -225,61 +244,6 @@ Rules:
   return JSON.parse(rawText);
 };
 
-//2nd api call
-const processScannedInput = async (scannedItems) => {
-  const response = await axios.post(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`,
-    {
-      contents: [{
-        parts: [{
-          text: `You are a food item classifier for a pantry app. You will receive a list of raw receipt line item names.
-
-Your jobs are:
-1. Determine if each item is a food item or not
-2. If it IS a food item, generalized the name and assign a category
-3. If it is NOT a food item (e.g. plastic bags, tax, delivery fee, loyalty points, vouchers, discounts, ToiletPaper), exclude it entirely
-
-Input items: ${JSON.stringify(scannedItems.map(i => i.inputName))}
-
-Return ONLY a valid JSON array of food items only, no explanation, no markdown, no backticks:
-[
-  {
-    "originalName": "COLLAB SHABU SHABU",
-    "generalizedName": "Shabu Shabu Meat",
-    "category": "Meat & Poultry",
-    "isFood": true
-  }
-]
-
-Generalization rules:
-- Remove store-specific prefixes like "PSR", "COLLAB", "FP", "NTU" from names
-- Convert brand names to generic food names:
-  e.g. "PSR SEA CUCUMBER" → "Sea Cucumber"
-  e.g. "PSR YONG TAU FOO" → "Yong Tau Foo"
-  e.g. CHOBANI Yogurt → "Yogurt"
-- Use proper title case for generalized names
-
-Category rules:
-- "category" must be EXACTLY one of: "Produce", "Meat & Poultry", "Seafood", "Dairy & Eggs", "Grains & Carbs", "Spices and Condiments", "Pantry Staples", "Snacks & Sweets", "Beverages & Alcohol", "Frozen Foods", "Misc / Others"
-- If unsure, default to "Misc / Others"
-
-Important:
-- Only include items where "isFood" is true in the output array
-- Return items in the SAME ORDER as the input list (excluding non-food items)`
-        }]
-      }]
-    },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': import.meta.env.VITE_GEMINI_API_KEY
-      }
-    }
-  );
-
-  const rawText = response.data.candidates[0].content.parts[0].text;
-  return JSON.parse(rawText);
-};
 
 const isScanning = ref(false);
 const onFileSelected = async (event) => {
@@ -291,10 +255,10 @@ const onFileSelected = async (event) => {
   try {
     const base64 = await toBase64(file);
     const scannedItems = await scanReceipt(base64, file.type);
-
+    
     if (scannedItems.length > 0) {
       inventoryBatch.value = scannedItems.map(item => ({
-        name: item.itemName,
+        name: item.generalizedName,
         quantity: item.quantity,
         unit: item.unit.toLowerCase(),
         purchaseDate: item.purchaseDate ?? getTodayDate(),
@@ -306,8 +270,15 @@ const onFileSelected = async (event) => {
     }
   } catch (err) {
     console.error("Receipt scan failed:", err);
+    if (err.response?.status === 503) {
+    alert("The AI service is temporarily unavailable. Please wait a moment and try again.");
+  } else if (err.response?.status === 429) {
+    alert("Too many requests. Please wait a moment and try again.");
+  } else if (err.response?.status === 404) {
+    alert("AI model not found. Please contact support.");
+  } else {
     alert("Failed to scan receipt. Please try again or add items manually.");
-  } finally {
+  }} finally {
     isScanning.value = false;
   }
 };

@@ -4,7 +4,10 @@
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
           <circle cx="12" cy="13" r="4"></circle>
         </svg>
-        {{ disabled ? 'Scanning...' : 'Scan Receipt' }}
+        <span v-if="disabled">
+          Scanning<span class="dots"><span>.</span><span>.</span><span>.</span></span>
+        </span>
+        <span v-else>Scan Receipt</span>
       </button>
 </template>
 
@@ -32,7 +35,11 @@ export default {
   cursor: pointer;
   transition: background-color 0.2s ease-in-out;
   
-  &:hover { background-color: color.adjust($light-blue, $lightness: -10%); }
+  &:hover:not(:disabled) { background-color: color.adjust($light-blue, $lightness: -10%); }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 
 .camera-icon {
@@ -40,4 +47,20 @@ export default {
   height: 1.25em;;
 }
 
+.dots {
+  display: inline-flex;
+
+  span {
+    animation: blink 1.2s infinite;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40%           { opacity: 1; }
+}
 </style>
