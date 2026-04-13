@@ -58,7 +58,7 @@ export default {
       } else if (unit == 'g'){
         // to be edited
         return quantity / 150;
-      } else if (unit == 'pcs'){
+      } else if (unit == 'pc'){
         // to be edited
         return quantity / 5;
       } else {

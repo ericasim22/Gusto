@@ -158,6 +158,7 @@
     height: 2.5em;
     font-size: 1.25em;
     border-radius: 1.5em 1.5em;
+    padding: 0.8em;
     border: solid $dark-grey;
 
     &:hover {

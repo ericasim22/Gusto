@@ -28,7 +28,6 @@
       <div v-if="showToast" class="rect-toast shadow-lg">
         <div class="toast-header" :class="{ 'bg-downloading': isDownloading }">
           <div class="header-left">
-            <span class="party-icon">{{ isDownloading ? '📄' : '🎉' }}</span>
             <strong>{{ isDownloading ? 'Downloading...' : 'Success!' }}</strong>
           </div>
           <button type="button" class="btn-close" @click="showToast = false"></button>
