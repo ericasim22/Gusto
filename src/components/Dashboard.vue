@@ -148,7 +148,7 @@ export default {
           let normalizedQuantity = this.normalization(logData.quantity, logData.unit);
           if(logData.type == "Wastage"){
             trendMap[stringDate].waste += normalizedQuantity;
-          } else if (logData.type == "Consume"){
+          } else if (logData.type == "Consumed"){
             trendMap[stringDate].consume += normalizedQuantity;
           }
         });
