@@ -80,91 +80,98 @@ const downloadPdf = () => {
     
     if (progress.value >= 100) {
       clearInterval(interval);
-      
-      // generate pdf
-      const doc = new jsPDF();
-      const pageWidth = doc.internal.pageSize.getWidth();
-      let cursorY = 25; // for vertical tracking
+      try {
+        // generate pdf
+        const doc = new jsPDF();
+        const pageWidth = doc.internal.pageSize.getWidth();
+        let cursorY = 25; // for vertical tracking
 
-      // Gusto
-      const logoWidth = 10;
-      const logoHeight = 10;
-      doc.addImage(
-        '/G_logo.png', 
-        'PNG', 
-        pageWidth - logoWidth - 20,
-        15,
-        logoWidth, 
-        logoHeight
-      );
+        // Gusto
+        const logoWidth = 10;
+        const logoHeight = 10;
+        doc.addImage(
+          '/G_logo.png', 
+          'PNG', 
+          pageWidth - logoWidth - 20,
+          15,
+          logoWidth, 
+          logoHeight
+        );
 
-      // Title
-      doc.setFontSize(22);  
-      doc.setTextColor("#4B3131");
-      doc.text(props.recipe.name, 20, cursorY);
-      cursorY += 3;
+        // Title
+        doc.setFontSize(22);  
+        doc.setTextColor("#4B3131");
+        doc.text(props.recipe.name, 20, cursorY);
+        cursorY += 3;
 
-      // Horizontal Line under Name
-      doc.setDrawColor("#4B3131");
-      doc.setLineWidth(0.5);
-      doc.line(20, cursorY, pageWidth - 20, cursorY);
-      cursorY += 12;
+        // Horizontal Line under Name
+        doc.setDrawColor("#4B3131");
+        doc.setLineWidth(0.5);
+        doc.line(20, cursorY, pageWidth - 20, cursorY);
+        cursorY += 12;
 
-      // Cuisine & Time
-      doc.setFontSize(12);
-      doc.setFont("helvetica", "normal");
-      doc.setTextColor(100);
-      doc.text(`${props.recipe.cuisine}  |  ${props.recipe.time_mins} mins`, 20, cursorY);
-      cursorY += 15;
+        // Cuisine & Time
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(100);
+        doc.text(`${props.recipe.cuisine}  |  ${props.recipe.time_mins} mins`, 20, cursorY);
+        cursorY += 15;
 
-      // Ingredients Section
-      doc.setTextColor(0);
-      doc.setFontSize(16);
-      doc.setFont("helvetica", "bold");
-      doc.text("Ingredients", 20, cursorY);
-      cursorY += 10;
+        // Ingredients Section
+        doc.setTextColor(0);
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Ingredients", 20, cursorY);
+        cursorY += 10;
 
-      doc.setFontSize(11);
-      doc.setFont("helvetica", "normal");
-      props.recipe.ingredients.forEach((ing) => {
-        const text = `• ${ing.amount} ${ing.unit} ${ing.name}`;
-        doc.text(text, 25, cursorY);
-        cursorY += 7;
-      });
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
+        props.recipe.ingredients.forEach((ing) => {
+          const text = `• ${ing.amount} ${ing.unit} ${ing.name}`;
+          doc.text(text, 25, cursorY);
+          cursorY += 7;
+        });
 
-      // Instructions Section
-      cursorY += 10;
-      doc.setFontSize(16);
-      doc.setFont("helvetica", "bold");
-      doc.text("Instructions", 20, cursorY);
-      cursorY += 10;
+        // Instructions Section
+        cursorY += 10;
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Instructions", 20, cursorY);
+        cursorY += 10;
 
-      doc.setFontSize(11);
-      doc.setFont("helvetica", "normal");
-      
-      props.recipe.steps.forEach((step, index) => {
-        const stepNumber = `${index + 1}. `;
-        const stepText = step;
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
         
-        const splitText = doc.splitTextToSize(stepText, 160); 
-        // check if new page needed
-        if (cursorY + (splitText.length * 7) > 280) {
-          doc.addPage();
-          cursorY = 20;
-        }
+        props.recipe.steps.forEach((step, index) => {
+          const stepNumber = `${index + 1}. `;
+          const stepText = step;
+          
+          const splitText = doc.splitTextToSize(stepText, 160); 
+          // check if new page needed
+          if (cursorY + (splitText.length * 7) > 280) {
+            doc.addPage();
+            cursorY = 20;
+          }
 
-        doc.text(stepNumber, 20, cursorY);
-        doc.text(splitText, 28, cursorY);
-        cursorY += (splitText.length * 7) + 3; 
-      });
+          doc.text(stepNumber, 20, cursorY);
+          doc.text(splitText, 28, cursorY);
+          cursorY += (splitText.length * 7) + 3; 
+        });
 
-      // Save the file
-      doc.save(`${props.recipe.name.replace(/\s+/g, '_')}_Recipe.pdf`);
+        // Save the file
+        doc.save(`${props.recipe.name.replace(/\s+/g, '_')}_Recipe.pdf`);
 
-      isDownloading.value = false;
-      downloadStatus.value = 'Download successful!';
-      setTimeout(() => { showToast.value = false; }, 3000);
+        isDownloading.value = false;
+        downloadStatus.value = 'Download successful!';
+        setTimeout(() => { showToast.value = false; }, 3000);
+      } catch (error) {
+      
+        isDownloading.value = false;
+        downloadStatus.value = 'Error generating PDF. Please try again.';
+        setTimeout(() => { showToast.value = false; }, 3000);
+        console.error("PDF Generation Error:", error);
     }
+  }
   }, 200);
 };
 
