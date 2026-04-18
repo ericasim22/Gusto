@@ -197,9 +197,16 @@ const handleSave = async (updatedItemData) => {
       purchaseDate: Timestamp.fromDate(pDate),
       expiryDate: Timestamp.fromDate(eDate)
     });
+
+    showEditModal.value = false;
+    showSuccessToast.value = true;
+    setTimeout(() => {
+      showSuccessToast.value = false;
+    }, 3000);
     
   } catch (error) {
     console.error(error);
+    alert("Failed to update item. Please try again.");
   }
   
   showEditModal.value = false;

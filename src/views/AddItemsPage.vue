@@ -269,16 +269,9 @@ const onFileSelected = async (event) => {
       alert("No food items detected on the receipt.");
     }
   } catch (err) {
-    console.error("Receipt scan failed:", err);
-    if (err.response?.status === 503) {
-    alert("The AI service is temporarily unavailable. Please wait a moment and try again.");
-  } else if (err.response?.status === 429) {
-    alert("Too many requests. Please wait a moment and try again.");
-  } else if (err.response?.status === 404) {
-    alert("AI model not found. Please contact support.");
-  } else {
+    console.error("Error scanning receipt: ", err);
     alert("Failed to scan receipt. Please try again or add items manually.");
-  }} finally {
+  } finally {
     isScanning.value = false;
   }
 };
