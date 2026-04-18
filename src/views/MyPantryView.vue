@@ -208,8 +208,6 @@ const handleSave = async (updatedItemData) => {
     console.error(error);
     alert("Failed to update item. Please try again.");
   }
-  
-  showEditModal.value = false;
 };
 
 const openConfirmClearModal = () => {
