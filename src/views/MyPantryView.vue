@@ -198,8 +198,10 @@ const handleSave = async (updatedItemData) => {
       expiryDate: Timestamp.fromDate(eDate)
     });
 
-    showEditModal.value = false;
     showSuccessToast.value = true;
+    setTimeout(() => {
+      showEditModal.value = false;
+    }, 100)
     setTimeout(() => {
       showSuccessToast.value = false;
     }, 3000);
