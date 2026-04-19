@@ -56,6 +56,7 @@ export default {
   },
 
   methods: {
+    //calculate days to expiry for each item and filter out items that are expired or expiring within the user's threshold, then sort by expiry date and limit to top K results
     async displayExpiring() {
       try{
         const auth = getAuth();
