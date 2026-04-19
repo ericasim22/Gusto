@@ -39,5 +39,9 @@ __screenshots__/
 *.timestamp-*-*.mjs
 
 .env
-.firebase
+
+# Firebase
+.firebase/
 *.cache
+.firebaserc
+firebase.json
