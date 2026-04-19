@@ -91,7 +91,7 @@ const isBatchValid = computed(() => {
     item.category !== '' &&
     item.quantity !== '' && item.quantity > 0 &&
     item.purchaseDate !== '' &&
-    item.expiryDate !== ''
+    item.expiryDate !== '' && item.expiryDate >= item.purchaseDate
   );
 });
 
