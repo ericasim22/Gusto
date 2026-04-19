@@ -53,19 +53,16 @@ export default {
   methods :{
     normalization(quantity, unit){
       if(unit == 'ml'){
-        // to be edited
         return quantity / 250;
       } else if (unit == 'g'){
-        // to be edited
         return quantity / 150;
       } else if (unit == 'pc'){
-        // to be edited
         return quantity / 5;
       } else {
         return 0;
       }
     },
-
+    //display distribution of food categories in the pantry
     async displayCategoryData() {
       try{
         const auth = getAuth();
@@ -117,6 +114,7 @@ export default {
       return days;
     },
 
+    //display trend of wastage and consumption in the past 7 days
     async displayActionTrendData() {
       try{
         const auth = getAuth();

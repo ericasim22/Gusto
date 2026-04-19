@@ -1,5 +1,6 @@
 <template>
   <div class="p-4 p-lg-5 home-page">
+    <!--home page consists of 2 main sections: expiring table and dashboard, with the dashboard showing food category distribution and food waste trends in the past week-->
     <PageTitle>Home Page</PageTitle>
     <div class="row g-5">
       <div class="col-lg-5">
