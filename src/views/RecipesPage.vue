@@ -201,12 +201,12 @@ const closeAllModals = () => {
 const proceedToPantrySync = (recipePayload) => {
   closeAllModals();
   showMissingModal.value = false;
+
+  const recipe = JSON.parse(JSON.stringify(recipePayload));
   router.push({ 
     name: 'pantry', 
-    query: { 
-      showRemoveModal: 'true',
-      recipeData: JSON.stringify(recipePayload)
-    } 
+    query: { showRemoveModal: 'true' },
+    state: { recipeData: recipe }
   });
 };
 

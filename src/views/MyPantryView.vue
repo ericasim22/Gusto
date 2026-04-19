@@ -85,13 +85,9 @@ const isPantryExpired = computed(() => {
 });
 
 onMounted(() => {
-  if (route.query.showRemoveModal === 'true' && route.query.recipeData) {
-    try {
-      recipeToCook.value = JSON.parse(route.query.recipeData);
-      showRemoveModal.value = true;
-    } catch (error) {
-      console.error(error)
-    }
+  if (route.query.showRemoveModal === 'true' && window.history.state?.recipeData) {
+    recipeToCook.value = window.history.state.recipeData;
+    showRemoveModal.value = true;
   }
 
   onAuthStateChanged(auth, async (user) => {
@@ -275,7 +271,7 @@ const handleConfirmDelete = async () => {
       const logsRef = collection(db, `users/${user.uid}/inventoryLogs`);
       
       await addDoc(logsRef, {
-        type: 'Wastage', 
+        type: 'Manual', 
         category: selectedItem.value.category || 'Misc / Others',
         itemName: selectedItem.value.name || 'Unnamed Item', 
         unit: selectedItem.value.unit,
