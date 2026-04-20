@@ -131,8 +131,6 @@ onMounted(() => {
   onAuthStateChanged(auth, async (user) => {
     if (user) {
       try {
-        //const profileRef = doc(db, 'users', user.uid, 'profile', 'data');
-        //const profileSnap = await getDoc(profileRef);
         const profileRef = doc(db, 'users', user.uid);
         const profileSnap = await getDoc(profileRef);
 

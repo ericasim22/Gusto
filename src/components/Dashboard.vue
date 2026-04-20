@@ -57,9 +57,13 @@ export default {
       } else if (unit == 'g'){
         return quantity / 150;
       } else if (unit == 'pc'){
-        return quantity / 5;
-      } else {
-        return 0;
+        return quantity / 1;
+      } else if (unit == 'tsp'){
+        return quantity / 48;
+      } else if (unit == 'tbsp'){
+        return quantity / 16;
+      } else if (unit == 'cup'){
+        return quantity / 1;
       }
     },
     //display distribution of food categories in the pantry

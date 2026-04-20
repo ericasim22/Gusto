@@ -98,6 +98,7 @@ onMounted(() => {
       const pantryCollection = collection(db, `users/${user.uid}/pantryItems`);
       const orderedPantryCollection = query(pantryCollection, orderBy("expiryDate", "asc"));
 
+      // Listen for real-time updates to pantry items and group them by item name
       onSnapshot(orderedPantryCollection, (snapshot) => {
         const rawItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         const grouped = {};
@@ -152,15 +153,18 @@ onMounted(() => {
   });
 });
 
+// edit item modal handlers
 const openEditModal = (item) => {
   selectedItem.value = { ...item }; 
   showEditModal.value = true;
 };
 
+// delete item modal handlers
 const openDeleteModal = (item) => {
   selectedItem.value = item;
   showDeleteModal.value = true;
 };
+
 
 const openCustomMealModal = () => {
   recipeToCook.value = {
@@ -170,6 +174,7 @@ const openCustomMealModal = () => {
   showRemoveModal.value = true;
 };
 
+// save changes from edit item modal to Firebase, then show success toast
 const handleSave = async (updatedItemData) => {
   const user = auth.currentUser;
   if (!user) return;
@@ -221,6 +226,7 @@ const openConfirmClearModal = () => {
   showConfirmClearModal.value = true;
 };
 
+// Permanently delete all expired items and log the action in inventoryLogs, then show success toast
 const executeClearExpired = async () => {
   const user = auth.currentUser;
   if (!user) return;
